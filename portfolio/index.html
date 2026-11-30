@@ -125,6 +125,7 @@
 
   .card{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:14px}
   .card+.card{margin-top:9px}
+  .card > .trow:first-child{border-top:0}
 
   /* ── 비중 행 ── */
   .wrow{padding:12px 14px 11px;border-radius:16px;background:var(--card);border:1px solid var(--line2);margin-bottom:8px}
@@ -437,7 +438,7 @@
   <header class="topbar">
     <div class="brand">
       <b>내 투자 대시보드</b>
-      <span id="asOf">2026.11.24 17:12 기준</span>
+      <span id="asOf">2026.11.30 18:09 기준</span>
     </div>
     <button class="iconbtn" id="btnLock" aria-label="지금 잠그기" title="지금 잠그기">
       <svg viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10.5" rx="2.6"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
@@ -455,37 +456,46 @@
           <span class="eyebrow">총 평가자산</span>
           <span class="badge">5년+ 중장기 · 지수 중심 적립식</span>
         </div>
-        <div class="amount num" id="heroAmount">6,328<small>만 원</small></div>
-        <div class="amount-sub num" id="heroSub">63,281,815원 · 5개 계좌</div>
+        <div class="amount num" id="heroAmount">6,400<small>만 원</small></div>
+        <div class="amount-sub num" id="heroSub">64,004,144원 · 5개 계좌</div>
 
         <div class="goal">
-          <div class="goal-top"><span>1억 원 목표</span><b id="goalPct">63.3%</b></div>
+          <div class="goal-top"><span>1억 원 목표</span><b id="goalPct">64.0%</b></div>
           <div class="goal-track">
-            <div class="goal-fill" id="goalFill" style="width:63.3%"></div>
-            <div class="goal-dot" id="goalDot" style="left:63.3%"></div>
+            <div class="goal-fill" id="goalFill" style="width:64%"></div>
+            <div class="goal-dot" id="goalDot" style="left:64%"></div>
           </div>
-          <div class="goal-foot"><span>현재 6,328만</span><span>남은 3,672만</span><span>목표 1억</span></div>
+          <div class="goal-foot"><span>현재 6,400만</span><span>남은 3,600만</span><span>목표 1억</span></div>
         </div>
 
         <div class="kpis">
-          <div class="kpi"><span>평가손익</span><b class="neg num" id="kpiPnl">−858만</b><i class="neg" id="kpiPnlPct">−11.9%</i></div>
-          <div class="kpi"><span>총 매입원금</span><b class="num" id="kpiCost">7,187만</b><i>넣은 돈</i></div>
-          <div class="kpi"><span>목표까지</span><b class="num" id="kpiLeft">3,672만</b><i>남은 금액</i></div>
+          <div class="kpi"><span>평가손익</span><b class="neg num" id="kpiPnl">−792만</b><i class="neg" id="kpiPnlPct">−11.0%</i></div>
+          <div class="kpi"><span>총 매입원금</span><b class="num" id="kpiCost">7,192만</b><i>넣은 돈</i></div>
+          <div class="kpi"><span>목표까지</span><b class="num" id="kpiLeft">3,600만</b><i>남은 금액</i></div>
         </div>
       </div>
 
+      <div class="sect"><h2>11월에 바뀐 것</h2><span class="hint">11/24 → 11/30</span></div>
+      <div class="card">
+        <div class="trow"><span class="tn">총 평가금액</span><b class="num pos">+72만 2,329원</b></div>
+        <div class="trow"><span class="tn">평가손실</span><b class="num pos">66만 4,849원 줄었어요</b></div>
+        <div class="trow"><span class="tn">1억 달성률</span><b class="num">63.3% → 64.0%</b></div>
+        <div class="trow"><span class="tn">IRP</span><b class="num">현금 26만 5,522원 → S&amp;P500 11주</b></div>
+      </div>
+      <p class="note">종합계좌는 캡처 위쪽 총액이 잘려 종목 합계로 계산했어요. 원화 예수금이 따로 있으면 실제 총액은 조금 더 클 수 있어요.</p>
+
       <div class="sect"><h2>누적 원금 vs 현재 자산</h2><span class="hint">넣은 돈 · 지금 가치</span></div>
       <div class="card">
-        <div class="pv-line"><span>넣은 돈 (누적 원금)</span><b class="num" id="pvCost">7,187만 원</b></div>
+        <div class="pv-line"><span>넣은 돈 (누적 원금)</span><b class="num" id="pvCost">7,192만 원</b></div>
         <div class="pv-track"><i style="width:100%;background:linear-gradient(90deg,#4d8dff,#8b6bff)"></i></div>
-        <div class="pv-line"><span>지금 가치 (평가금액)</span><b class="num" id="pvEval">6,328만 원</b></div>
-        <div class="pv-track"><i id="pvEvalBar" style="width:88.1%;background:linear-gradient(90deg,#2ec4a6,#1fa985)"></i></div>
+        <div class="pv-line"><span>지금 가치 (평가금액)</span><b class="num" id="pvEval">6,400만 원</b></div>
+        <div class="pv-track"><i id="pvEvalBar" style="width:89.0%;background:linear-gradient(90deg,#2ec4a6,#1fa985)"></i></div>
         <div class="pv-diff" id="pvDiff"></div>
 
         <div class="traj">
           <div class="traj-head"><b>매달 250만 원씩 넣으면</b><span>수익 0% 가정</span></div>
           <div class="traj-res" id="trajRes"><span>1억 원까지</span><b>15개월 뒤 <em>2028년 2월경</em></b></div>
-          <svg id="traj" viewBox="0 0 320 138" role="img" aria-label="지금 6,328만 원에서 매달 250만 원씩 넣으면 15개월 뒤 1억 원을 넘는 궤적 그래프"></svg>
+          <svg id="traj" viewBox="0 0 320 138" role="img" aria-label="지금 6,400만 원에서 매달 250만 원씩 넣으면 15개월 뒤 1억 원을 넘는 궤적 그래프"></svg>
           <div class="traj-cap" id="trajCap"></div>
         </div>
       </div>
@@ -508,7 +518,7 @@
           <div class="gr-track"><i style="width:100%;background:linear-gradient(90deg,#1fa985,#3ddcb0)"></i></div>
           <div class="gr-foot"><span>2,000만 / 2,000만 원</span><em>100%</em></div>
         </div>
-        <div class="gauge-note">12월엔 <b>일반계좌에서 미국 직투(VOO·QQQM)</b>, 1월에 새 한도가 열리면 <b>다시 여기부터</b>!</div>
+        <div class="gauge-note">12월엔 <b>일반계좌에서 미국 직투(SPLG·VOO·QQQM)</b>, 1월에 새 한도가 열리면 <b>다시 여기부터</b>!</div>
         <p class="gauge-sub">* 한도와 세액공제는 해마다 조금씩 바뀌어요. 연말에 한 번 더 확인해요.</p>
       </div>
 
@@ -518,12 +528,12 @@
       <div class="sect"><h2>4대 행동 원칙</h2><span class="hint">이것만 지키면 돼요</span></div>
       <div class="card">
         <div class="pr"><div class="no">1</div><div class="tx"><b>손절 없는 자연 리밸런싱</b><p>한국주식은 그대로 두고, 매달 새 돈만 부족한 미국지수·채권에 넣어요.</p></div></div>
-        <div class="pr"><div class="no">2</div><div class="tx"><b>세금 최적화 순서</b><p>연금저축 → IRP → ISA 한도를 먼저 채우고, 한도가 차면 일반계좌 VOO·SPLG·QQQM.</p></div></div>
+        <div class="pr"><div class="no">2</div><div class="tx"><b>세금 최적화 순서</b><p>연금저축 → IRP → ISA 한도를 먼저 채우고, 한도가 차면 일반계좌 SPLG·VOO·QQQM.</p></div></div>
         <div class="pr"><div class="no">3</div><div class="tx"><b>IRP 안전자산 30% 유지</b><p>푸본현대생명으로 30%가 채워져 있어요. 위험자산 70% 한도 안에서만 지수 ETF.</p></div></div>
         <div class="pr"><div class="no">4</div><div class="tx"><b>변동성에는 손대지 않기</b><p>정해 둔 날 정액 적립. 출렁일 때 매매로 반응하지 않는 게 수익의 핵심이에요.</p></div></div>
       </div>
 
-      <p class="note"><b>데이터</b> 2026.11.24 17:12 M-STOCK 5개 계좌 화면 · <b>다음 점검</b> 11/30(월) 18:00<br>실명·계좌번호는 표시하지 않아요.</p>
+      <p class="note"><b>데이터</b> 2026.11.30 18:09 M-STOCK 5개 계좌 화면 · <b>다음 점검</b> 12/31(목) 18:00<br>실명·계좌번호는 표시하지 않아요.</p>
     </section>
 
     <!-- ② 이번 달 매수 계산기 -->
@@ -553,15 +563,21 @@
         <div class="step"><div class="sn">1</div><div><b>연금저축<em>세액공제</em></b><p>연 900만 원(연금저축+IRP 합산) 한도 중 남은 만큼. TIGER&nbsp;미국S&amp;P500·나스닥100.</p></div></div>
         <div class="step"><div class="sn">2</div><div><b>개인형IRP<em>위험자산 70%</em></b><p>안전자산 30%가 이미 채워져 있어요. 한도 안에서 TIGER&nbsp;미국S&amp;P500.</p></div></div>
         <div class="step"><div class="sn">3</div><div><b>ISA<em>연 2,000만</em></b><p>남은 한도만큼 TIGER&nbsp;미국S&amp;P500·배당다우존스. 세금이 가벼워요.</p></div></div>
-        <div class="step"><div class="sn">4</div><div><b>일반계좌<em>한도 소진 뒤</em></b><p>VOO·SPLG·QQQM을 달러로 소수점 매수. 12월에 한도가 차면 이 순서예요.</p></div></div>
+        <div class="step"><div class="sn">4</div><div><b>일반계좌<em>한도 소진 뒤</em></b><p>SPLG·VOO·QQQM을 달러로 소수점 매수. 12월엔 여기서만 삼니다.</p></div></div>
       </div>
 
-      <p class="note">1,000원 단위로 반올림하고 차액은 큰 금액에서 맞춰요. 한도·세제는 해마다 바뀔 수 있어 확인이 필요해요.<br><b>한국주식 0원</b>은 이미 목표(18%)보다 18.7%p 많아서, 새 돈을 넣지 않는 게 원칙이에요.</p>
+      <p class="note">1,000원 단위로 반올림하고 차액은 큰 금액에서 맞춰요. 한도·세제는 해마다 바뀔 수 있어 확인이 필요해요.<br><b>한국주식 0원</b>은 이미 목표(18%)보다 19.0%p 많아서, 새 돈을 넣지 않는 게 원칙이에요.</p>
+
+      <div class="sect"><h2>12월엔 어디서 사나요</h2><span class="hint">절세계좌 한도가 다 찼어요</span></div>
+      <div class="alloc-total"><span>12월에 실제로 사는 돈</span><b class="num" id="decNow">1,637,000원</b></div>
+      <div class="alloc" id="decList"></div>
+      <div class="alloc-total" style="margin-top:12px;border-bottom:0"><span>1월 새 한도로 넘기는 돈</span><b class="num" id="decHold">902,000원</b></div>
+      <div class="why"><b>12월 실행</b> 종합계좌에서 <em>SPLG·VOO</em>와 <em>QQQM</em>, 업비트 BTC만 삽니다. 배당·채권 몫은 1월 새 한도가 열릴 때까지 현금으로 두었다가 <em>ISA·연금저축</em>에서 사요. 일반계좌에서 배당 ETF를 사면 배당세 15.4%를 내니까요.</div>
     </section>
 
     <!-- ③ 계좌·종목 -->
     <section class="tab" id="tab-acc">
-      <div class="sect" style="margin-top:8px"><h2>5개 계좌</h2><span class="hint" id="accTotalHint">총 6,328만 원</span></div>
+      <div class="sect" style="margin-top:8px"><h2>5개 계좌</h2><span class="hint" id="accTotalHint">총 6,400만 원</span></div>
       <div class="accbar" id="accbar"></div>
       <div id="accounts"></div>
       <div class="card totalcard" id="accTotal" style="margin-top:11px"></div>
@@ -576,7 +592,7 @@
         <div class="dvfoot">배당이 올해 비용의 <b id="dvPct">92%</b>를 메웠어요 · 남은 차이는 <b id="dvGap">3만 552원</b></div>
         <div class="dvfoot" style="color:var(--muted2)">가만히 들고만 있어도 1년치 수수료·세금이 거의 정리된 셈이에요.</div>
       </div>
-      <p class="note">계좌번호와 실명은 넣지 않았어요. 종목 수익률은 11/24 M-STOCK 화면 기준이고, 연금저축·IRP는 계좌 단위 수익률만 표시했어요.</p>
+      <p class="note">계좌번호와 실명은 넣지 않았어요. 종목 수익률은 11/30 M-STOCK 화면 기준이에요.</p>
     </section>
 
     <!-- ④ 매매 복기·원칙 -->
@@ -600,7 +616,7 @@
       <div class="sect"><h2>꼭 지킬 3원칙</h2><span class="hint">2027년에도</span></div>
       <div class="card">
         <div class="pr"><div class="no">1</div><div class="tx"><b>사기 전에 팔 때를 정한다</b><p>손절 −8~10%, 목표 +15~20%, 최소 3개월 보유. 손실 상위 3건은 모두 3~5주 안에 판 매매였어요.</p></div></div>
-        <div class="pr"><div class="no">2</div><div class="tx"><b>한 종목 20%, 한 섹터 30% 상한</b><p>지금 국내 반도체가 종합계좌의 38%. 넘으면 다음 달 적립으로 눌러 담아요.</p></div></div>
+        <div class="pr"><div class="no">2</div><div class="tx"><b>한 종목 20%, 한 섹터 30% 상한</b><p>국내 반도체가 종합계좌의 32%(삼성전자 25%). 넘으면 다음 달 적립으로 눌러 담아요.</p></div></div>
         <div class="pr"><div class="no">3</div><div class="tx"><b>매매는 정한 날에만</b><p>매월 첫 영업일 한 번. 3월 74건·5월 45건이 성과를 깎았고, 8월 이후 줄이자 손실도 멈췄어요.</p></div></div>
       </div>
 
@@ -701,12 +717,12 @@
 
 <script>
 /* ────────────────────────────────────────────────────────────
-   데이터 — 2026.11.24 17:12 M-STOCK 5개 계좌 화면 기준
+   데이터 — 2026.11.30 18:09 M-STOCK 5개 계좌 화면 기준
    (실명·계좌번호 없음 / 금액 단위: 원)
    ──────────────────────────────────────────────────────────── */
 const DATA = {
-  asOf: '2026.11.24',
-  updated: '17:12',
+  asOf: '2026.11.30',
+  updated: '18:09',
   goal: 100000000,
   monthlyDefault: 2500000,
   classes: [
@@ -718,37 +734,38 @@ const DATA = {
     {k:'crypto', n:'가상자산',           t:1.5, c:'#ff9f43'}
   ],
   accounts: [
-    {id:'gen', name:'종합계좌', tag:'국내·해외 주식·ETF', loss:-6015943, items:[
-      {n:'삼성전자',        cls:'korea',  v:8518500,  cost:10880098},
-      {n:'TIGER 200',       cls:'korea',  v:6039880,  cost:6813590},
-      {n:'KB금융',          cls:'korea',  v:2560200,  cost:2911000},
-      {n:'한국콜마',        cls:'korea',  v:848400,   cost:692681},
-      {n:'피에스케이',      cls:'korea',  v:2517000,  cost:4259333},
-      {n:'VANGUARD S&P500', cls:'sp500',  v:13482038, cost:14425259},
-      {n:'달러 예수금',     cls:'safe',   v:105520,   cost:105520}
+    {id:'gen', name:'종합계좌', tag:'국내·해외 주식·ETF', loss:-5476770, items:[
+      {n:'삼성전자',              cls:'korea',  v:8550000,  cost:10880098},
+      {n:'TIGER 200',             cls:'korea',  v:6357390,  cost:6889010},
+      {n:'KB금융',                cls:'korea',  v:2476900,  cost:2911000},
+      {n:'한국콜마',              cls:'korea',  v:910000,   cost:692681},
+      {n:'피에스케이',            cls:'korea',  v:2619000,  cost:4259333},
+      {n:'VANGUARD S&P500 15주',  cls:'sp500',  v:13536011, cost:14290815},
+      {n:'VANGUARD S&P500 소수',  cls:'sp500',  v:72392,    cost:75526},
+      {n:'달러 예수금',           cls:'safe',   v:105089,   cost:105089}
     ]},
-    {id:'isa', name:'ISA', tag:'중개형 · 국내 주식·ETF', loss:-1705645, items:[
-      {n:'TIGER 미국S&P500',         cls:'sp500',  v:8086900, r:-6.86},
-      {n:'TIGER 미국나스닥100',      cls:'nasdaq', v:5570075, r:-5.20},
-      {n:'TIGER 미국배당다우존스',   cls:'div',    v:2473315, r:0.31},
-      {n:'삼성전자',                 cls:'korea',  v:1702800, r:-27.75},
-      {n:'TIGER 200',                cls:'korea',  v:1019720, r:-10.18},
-      {n:'예수금',                   cls:'safe',   v:2206,    r:0}
+    {id:'isa', name:'ISA', tag:'중개형 · 국내 주식·ETF', loss:-1600760, items:[
+      {n:'TIGER 미국S&P500',         cls:'sp500',  v:8101975, cost:8683938},
+      {n:'TIGER 미국나스닥100',      cls:'nasdaq', v:5560450, cost:5871960},
+      {n:'TIGER 미국배당다우존스',   cls:'div',    v:2525705, cost:2467392},
+      {n:'삼성전자',                 cls:'korea',  v:1710000, cost:2391750},
+      {n:'TIGER 200',                cls:'korea',  v:1059565, cost:1143415},
+      {n:'예수금',                   cls:'safe',   v:43615,   r:0}
     ]},
-    {id:'pen', name:'연금저축', tag:'ETF 2종', loss:-378722, items:[
-      {n:'TIGER 미국S&P500',    cls:'sp500',  v:4538320},
-      {n:'TIGER 미국나스닥100', cls:'nasdaq', v:2068885},
+    {id:'pen', name:'연금저축', tag:'ETF 2종', loss:-373837, items:[
+      {n:'TIGER 미국S&P500',    cls:'sp500',  v:4546780, cost:4716022},
+      {n:'TIGER 미국나스닥100', cls:'nasdaq', v:2065310, cost:2269905},
       {n:'예수금',              cls:'safe',   v:12727,   r:0}
     ]},
-    {id:'irp', name:'개인형IRP', tag:'ETF·보험·현금', loss:-136289, items:[
-      {n:'TIGER 미국S&P500',           cls:'sp500', v:1179250},
-      {n:'PLUS 미국채30년액티브',      cls:'safe',  v:276960},
-      {n:'푸본현대생명 이율보증형 1년', cls:'safe',  v:868073},
-      {n:'현금성자산',                 cls:'safe',  v:539428, r:0}
+    {id:'irp', name:'개인형IRP', tag:'ETF·보험·현금', loss:-101705, items:[
+      {n:'TIGER 미국S&P500',           cls:'sp500', v:1480165, cost:1545795},
+      {n:'PLUS 미국채30년액티브',      cls:'safe',  v:275550,  cost:322350},
+      {n:'푸본현대생명 이율보증형 1년', cls:'safe',  v:868674,  cost:860000},
+      {n:'현금성자산',                 cls:'safe',  v:273906,  r:0}
     ]},
-    {id:'crypto', name:'가상자산', tag:'BTC · ETH', loss:-346821, items:[
-      {n:'비트코인 (BTC)', cls:'crypto', v:856741, r:-28.5},
-      {n:'이더리움 (ETH)', cls:'crypto', v:14114,  r:-26.0},
+    {id:'crypto', name:'가상자산', tag:'BTC · ETH', loss:-365499, items:[
+      {n:'비트코인 (BTC)', cls:'crypto', v:838498, cost:1198598},
+      {n:'이더리움 (ETH)', cls:'crypto', v:13679,  cost:19078},
       {n:'원화 예치금',    cls:'safe',   v:763,    r:0}
     ]}
   ],
@@ -873,6 +890,30 @@ function paintAlloc(){
   }).join('');
 
   $('#allocSum').textContent = fmt(alloc.reduce((s,a) => s + a.amount, 0)) + '원';
+
+  /* 12월엔 어디서 사나요 — 배당·채권은 1월로 */
+  const WHERE = {
+    sp500:  ['종합계좌 · SPLG / VOO', '12월 매수'],
+    nasdaq: ['종합계좌 · QQQM',        '12월 매수'],
+    crypto: ['업비트 · BTC',           '12월 매수'],
+    div:    ['ISA · 배당다우존스',     '1월로 넘김'],
+    safe:   ['연금저축·IRP · 채권혼합50', '1월로 넘김'],
+    korea:  ['종합계좌 · 보유 유지',   '0원']
+  };
+  if ($('#decList')) {
+    $('#decList').innerHTML = alloc.map(a => {
+      const c = clsOf(a.k), w = WHERE[a.k] || [c.n, ''];
+      return `<div class="arow${a.amount === 0 ? ' zero' : ''}">
+        <div class="dot" style="background:${c.c}"></div>
+        <div class="an"><b>${w[0]}</b><span>${c.n}</span></div>
+        <div class="av"><b class="num">${a.amount === 0 ? '0원' : won(a.amount)}</b><span>${w[1]}</span></div>
+      </div>`;
+    }).join('');
+    const now = alloc.filter(a => ['sp500','nasdaq','crypto'].includes(a.k)).reduce((s,a) => s + a.amount, 0);
+    const hold = alloc.reduce((s,a) => s + a.amount, 0) - now;
+    $('#decNow').textContent = fmt(now) + '원';
+    $('#decHold').textContent = fmt(hold) + '원';
+  }
   document.querySelectorAll('#amtChips button').forEach(b => {
     b.classList.toggle('on', +b.dataset.amt === monthly);
   });
@@ -996,11 +1037,11 @@ $('#amtChips').addEventListener('click', e => {
 
   const monthlyAmt = DATA.monthlyDefault;
   const step = monthlyAmt / 10000;                  // 만 원 단위
-  const cur  = ev / 10000;                          // 6,328만
+  const cur  = ev / 10000;                          // 6,400만
   const goal = DATA.goal / 10000;                   // 10,000만 (=1억)
   const need = Math.ceil((goal - cur) / step);      // 15개월
 
-  const start = new Date(2026, 10, 24);             // 데이터 기준일 2026-11-24
+  const start = new Date(2026, 10, 1);              // 데이터 기준일 2026-11-30
   const goalDay = new Date(start.getFullYear(), start.getMonth() + need, start.getDate());
   $('#trajRes').innerHTML = `<span>1억 원까지</span><b>${need}개월 뒤 <em>${goalDay.getFullYear()}년 ${goalDay.getMonth()+1}월경</em></b>`;
   $('#trajCap').textContent = `매달 ${man(monthlyAmt)} 원을 넣는 것만으로 계산했어요. 수익이 붙으면 더 빨라지고, 하락하면 늦어져요.`;
