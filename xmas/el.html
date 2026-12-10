@@ -257,6 +257,7 @@
       if (!b) return;
       new MutationObserver(sync).observe(b, { attributes: true, attributeFilter: ['data-state'] });
     });
+    window.addEventListener('load', function () { setTimeout(sync, 300); });
   })();
   </script>
 
