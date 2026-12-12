@@ -3,109 +3,141 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>📊 성탄 초대장 방문자 통계</title>
-<meta name="robots" content="noindex, nofollow">
+<title>📊 성탄 초대장 현황</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#0b1738">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
 <style>
   :root{
     --night:#0b1738; --card:#ffffff; --ink:#161d2e; --ink-soft:#5a6480;
     --line:#e4e8f2; --green:#1f7a43; --blue:#2b4b9b; --red:#c62828; --gold:#f5b301;
-    --radius:20px;
+    --radius:18px;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0; background:#f1f4fb; color:var(--ink);
     font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
-    font-size:17px; line-height:1.6; letter-spacing:-0.01em;
+    font-size:17px; line-height:1.5; letter-spacing:-0.01em;
     word-break:keep-all; overflow-wrap:break-word;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:560px; margin:0 auto; padding:0 16px calc(32px + env(safe-area-inset-bottom));}
+  .wrap{max-width:600px; margin:0 auto; padding:0 14px calc(28px + env(safe-area-inset-bottom));}
 
   header{
-    margin:0 -16px 18px; padding:26px 20px 24px; text-align:center; color:#fff;
+    margin:0 -14px 12px; padding:18px 18px 16px; text-align:center; color:#fff;
     background:var(--night);
     background-image:radial-gradient(900px 400px at 50% -20%, #24407f 0%, rgba(36,64,127,0) 65%),
                      linear-gradient(#0b1738, #142654);
-    border-radius:0 0 26px 26px;
+    border-radius:0 0 22px 22px;
   }
-  header h1{margin:0; font-size:27px; line-height:1.3; font-weight:900; letter-spacing:-0.03em;}
-  header .today{margin:10px 0 0; font-size:18px; font-weight:800; color:#ffe9a8;}
-
-  .sums{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 0 18px;}
-  .sum{
-    background:var(--card); border-radius:var(--radius); padding:16px 14px; text-align:center;
-    box-shadow:0 8px 20px rgba(11,23,56,.10); border:1px solid var(--line);
-  }
-  .sum .lb{display:block; font-size:17px; font-weight:900; color:var(--ink-soft); margin-bottom:6px;}
-  .sum .num{display:block; font-size:40px; line-height:1.1; font-weight:900; letter-spacing:-0.02em; font-variant-numeric:tabular-nums;}
-  .sum.today .num{color:var(--red);}
-  .sum.all .num{color:var(--blue);}
-  .sum .unit{font-size:19px; font-weight:900; margin-left:2px;}
+  header h1{margin:0; font-size:23px; line-height:1.25; font-weight:900; letter-spacing:-0.03em;}
+  header .today{margin:6px 0 0; font-size:16px; font-weight:800; color:#ffe9a8;}
 
   .card{
-    background:var(--card); border-radius:var(--radius); padding:18px 16px 16px; margin:0 0 16px;
-    box-shadow:0 8px 20px rgba(11,23,56,.10); border:1px solid var(--line);
+    background:var(--card); border-radius:var(--radius); padding:14px 14px 12px; margin:0 0 12px;
+    box-shadow:0 6px 16px rgba(11,23,56,.09); border:1px solid var(--line);
   }
   .card h2{
-    margin:0 0 4px; font-size:21px; font-weight:900; letter-spacing:-0.02em; line-height:1.35;
+    margin:0 0 10px; font-size:19px; font-weight:900; letter-spacing:-0.02em; line-height:1.3;
+    display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;
   }
-  .card .sub{margin:0 0 12px; font-size:15px; font-weight:700; color:var(--ink-soft);}
-  .card h2 .tag{
-    display:inline-block; margin-right:8px; padding:2px 9px; border-radius:999px;
-    background:#eef2ff; color:#29407f; font-size:14px; font-weight:900; vertical-align:middle;
-  }
+  .card h2 .cnt{font-size:14.5px; font-weight:800; color:var(--ink-soft);}
 
+  /* ── 한눈에 보기 ── */
+  .tiles{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;}
+  .tile{
+    background:#f7f9ff; border:1px solid #e2e8f7; border-radius:14px; padding:11px 6px 10px; text-align:center;
+  }
+  .tile .lb{display:block; font-size:13.5px; font-weight:900; color:var(--ink-soft); line-height:1.25;}
+  .tile .num{display:block; font-size:33px; line-height:1.1; font-weight:900; font-variant-numeric:tabular-nums; letter-spacing:-0.03em;}
+  .tile .num .u{font-size:14px; font-weight:900; margin-left:1px;}
+  .tile .sub{display:block; margin-top:2px; font-size:12.5px; font-weight:800; color:#7b86a2;}
+  .tile.today .num{color:var(--red)}
+  .tile.all .num{color:var(--blue)}
+  .tile.people{background:#f3faf5; border-color:#d6e9dc}
+  .tile.people .num{color:var(--green)}
+
+  .sec-lb{margin:13px 0 6px; font-size:14px; font-weight:900; color:#33405f;}
+  .chips{display:flex; flex-wrap:wrap; gap:6px;}
+  .chip{
+    display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:999px;
+    background:#eef2ff; color:#243a72; font-size:14.5px; font-weight:800; border:1px solid #dde3f6;
+  }
+  .chip b{font-size:16px; font-weight:900; font-variant-numeric:tabular-nums;}
+  .chip.zero{background:#f6f7fb; color:#98a1ba; border-color:#e8ebf4;}
+  .chip.zero b{color:#98a1ba}
+
+  /* ── 신청 명단 ── */
+  .list{list-style:none; margin:0; padding:0;}
+  .app{
+    display:grid; grid-template-columns:26px 1fr; column-gap:9px; row-gap:4px;
+    padding:11px 2px; border-bottom:1px solid var(--line);
+  }
+  .app:last-child{border-bottom:0}
+  .app .no{
+    grid-row:1 / span 2; align-self:start; padding-top:1px;
+    font-size:14px; font-weight:900; color:#98a1ba; font-variant-numeric:tabular-nums; text-align:right;
+  }
+  .app .who{display:flex; align-items:center; gap:7px; flex-wrap:wrap; min-width:0;}
+  .app .name{font-size:17.5px; font-weight:900; letter-spacing:-0.02em;}
+  .app .grp{font-size:12.5px; font-weight:900; padding:2px 7px; border-radius:999px; white-space:nowrap;}
+  .grp.g-x{background:#eaf0ff; color:#26418c;}
+  .grp.g-el{background:#e8f6ec; color:#1c6b3c;}
+  .app .when{font-size:13px; font-weight:800; color:#8b95ad; white-space:nowrap;}
+  .app .memo{display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:14.5px; min-width:0;}
+  .b-place{font-weight:900; color:#243a72; background:#eef2ff; border-radius:8px; padding:2px 8px; font-size:14px;}
+  .b-note{font-weight:800; color:#5a6480; background:#f3f5fa; border-radius:8px; padding:2px 8px; font-size:14px;}
+  .b-alg{
+    font-weight:900; color:#8f1d16; background:#fdeae8; border:1.5px solid #f3b6b0;
+    border-radius:8px; padding:2px 8px; font-size:14.5px;
+  }
+  .empty{padding:16px 4px; font-size:15px; font-weight:700; color:var(--ink-soft);}
+
+  .warnline{
+    margin:8px 0 10px; padding:11px 12px; border-radius:12px; font-size:14.5px; font-weight:800; line-height:1.55;
+    background:#fff4e5; border:1px solid #ffd9a8; color:#7a4a00;
+  }
+  .warnline a{color:#7a4a00}
+  .warnline.bad{background:#fdecec; border-color:#f5c2c2; color:#8f1d16;}
+  .warnline.bad a{color:#8f1d16}
+
+  /* ── 방문 통계 표 ── */
   table{width:100%; border-collapse:collapse;}
-  caption{caption-side:top; text-align:left; padding:0 0 8px; font-size:15px; font-weight:800; color:var(--ink-soft);}
-  th,td{padding:12px 6px; text-align:right; border-bottom:1px solid var(--line);}
-  thead th{
-    font-size:15px; font-weight:900; color:#33405f; padding-bottom:10px;
-    border-bottom:2px solid #ccd4ea;
-  }
+  th,td{padding:9px 5px; text-align:right; border-bottom:1px solid var(--line);}
+  thead th{font-size:13.5px; font-weight:900; color:#33405f; padding-bottom:7px; border-bottom:2px solid #ccd4ea;}
   thead th:first-child{text-align:left}
-  tbody th{
-    text-align:left; font-size:18px; font-weight:900; color:var(--ink); white-space:nowrap;
-  }
-  tbody th .ico{font-size:19px; margin-right:6px;}
-  td{font-size:24px; font-weight:900; font-variant-numeric:tabular-nums; letter-spacing:-0.02em;}
-  td .u{font-size:15px; font-weight:800; color:var(--ink-soft); margin-left:2px;}
+  tbody th{text-align:left; font-size:16px; font-weight:900; white-space:nowrap;}
+  tbody th .ico{margin-right:5px;}
+  td{font-size:21px; font-weight:900; font-variant-numeric:tabular-nums; letter-spacing:-0.02em;}
   tbody tr:last-child th, tbody tr:last-child td{border-bottom:0}
-  tr.total th, tr.total td{
-    background:#f6f8ff; font-weight:900;
-  }
+  tr.total th, tr.total td{background:#f6f8ff;}
   tr.total th{color:#233a7a}
-  tr.total td{color:#233a7a; font-size:26px}
+  tr.total td{color:#233a7a; font-size:23px}
   td.dim{color:#98a1ba}
 
-  .actions{margin:4px 0 0; display:grid; gap:10px;}
+  .actions{margin:2px 0 0; display:grid; gap:8px;}
   .refresh{
-    display:block; width:100%; padding:18px 16px; border:0; border-radius:18px; cursor:pointer;
-    font-family:inherit; font-size:20px; font-weight:900; color:#fff;
+    display:block; width:100%; padding:15px 16px; border:0; border-radius:16px; cursor:pointer;
+    font-family:inherit; font-size:18px; font-weight:900; color:#fff;
     background:linear-gradient(135deg,#2b4b9b,#1b3070);
-    box-shadow:0 10px 22px rgba(27,48,112,.30);
+    box-shadow:0 8px 18px rgba(27,48,112,.28);
   }
   .refresh:active{transform:translateY(1px)}
   .refresh[disabled]{opacity:.6}
-  .stamp{margin:12px 0 0; text-align:center; font-size:15.5px; font-weight:700; color:var(--ink-soft);}
-  .warn{
-    display:none; margin:0 0 14px; padding:14px 16px; border-radius:14px;
-    background:#fff4e5; border:1px solid #ffd9a8; color:#7a4a00; font-size:16px; font-weight:800; line-height:1.5;
-  }
-  .warn.on{display:block}
+  .stamp{margin:2px 0 0; text-align:center; font-size:14px; font-weight:700; color:var(--ink-soft);}
   .note{
-    margin:18px 0 0; padding:16px; border-radius:16px; background:#eef2fb; color:#3a4665;
-    font-size:15.5px; font-weight:700; line-height:1.65;
+    margin:10px 0 0; padding:13px 14px; border-radius:14px; background:#eef2fb; color:#3a4665;
+    font-size:14.5px; font-weight:700; line-height:1.6;
   }
   .note b{color:#1e2a4a}
-  footer{margin:18px 0 0; text-align:center; font-size:14.5px; color:#8b95ad; font-weight:700; line-height:1.7}
+  footer{margin:14px 0 0; text-align:center; font-size:13.5px; color:#8b95ad; font-weight:700; line-height:1.6}
   @media (max-width:360px){
-    header h1{font-size:24px}
-    .sum .num{font-size:34px}
-    td{font-size:22px}
-    tbody th{font-size:17px}
+    header h1{font-size:21px}
+    .tile .num{font-size:29px}
+    td{font-size:19px}
+    tr.total td{font-size:21px}
+    .app .name{font-size:16.5px}
   }
 </style>
 </head>
@@ -113,53 +145,55 @@
 <div class="wrap">
 
   <header>
-    <h1>📊 성탄 초대장 방문자 통계</h1>
+    <h1>📊 성탄 초대장 현황</h1>
     <p class="today" id="today">오늘 날짜를 확인하는 중…</p>
   </header>
 
-  <div class="warn" id="warn" role="alert">
-    숫자를 불러오지 못했어요. 인터넷 연결을 확인하고 아래 ‘새로고침’을 한 번 더 눌러 주세요.
-  </div>
+  <!-- 한눈에 보기 -->
+  <section class="card" aria-labelledby="glance-h">
+    <h2 id="glance-h">한눈에 보기</h2>
+    <div class="tiles">
+      <div class="tile today">
+        <span class="lb">오늘 방문</span>
+        <span class="num" id="sum-today">–</span>
+      </div>
+      <div class="tile all">
+        <span class="lb">누적 방문</span>
+        <span class="num" id="sum-all">–</span>
+      </div>
+      <div class="tile people">
+        <span class="lb">총 신청</span>
+        <span class="num" id="sum-people">–</span>
+        <span class="sub" id="sum-people-sub">신청 인원</span>
+      </div>
+    </div>
 
-  <section class="sums">
-    <div class="sum today">
-      <span class="lb">오늘 모두</span>
-      <span class="num" id="sum-today">–</span>
+    <p class="sec-lb">오는 방법별 인원</p>
+    <div class="chips" id="place-chips">
+      <span class="chip zero">불러오는 중…</span>
     </div>
-    <div class="sum all">
-      <span class="lb">누적 모두</span>
-      <span class="num" id="sum-all">–</span>
-    </div>
+    <div class="warnline" id="sheet-warn" style="display:none"></div>
   </section>
 
-  <section class="card">
-    <h2><span class="tag">1</span>새소식반 초대장</h2>
-    <p class="sub">주소: outgo70.github.io/clark/xmas/</p>
-    <table>
-      <thead>
-        <tr><th scope="col">접속한 기기</th><th scope="col">오늘</th><th scope="col">누적</th></tr>
-      </thead>
-      <tbody id="body-xmas">
-        <tr><th scope="row"><span class="ico">📱</span>스마트폰</th><td class="dim" id="xmas-mobile-today">–</td><td class="dim" id="xmas-mobile-all">–</td></tr>
-        <tr><th scope="row"><span class="ico">📲</span>태블릿</th><td class="dim" id="xmas-tablet-today">–</td><td class="dim" id="xmas-tablet-all">–</td></tr>
-        <tr><th scope="row"><span class="ico">💻</span>컴퓨터</th><td class="dim" id="xmas-pc-today">–</td><td class="dim" id="xmas-pc-all">–</td></tr>
-        <tr class="total"><th scope="row">합계</th><td id="xmas-today-total">–</td><td id="xmas-all-total">–</td></tr>
-      </tbody>
-    </table>
+  <!-- 통합 신청 명단 -->
+  <section class="card" aria-labelledby="list-h">
+    <h2 id="list-h">📋 통합 신청명단 <span class="cnt" id="list-cnt"></span></h2>
+    <ul class="list" id="list">
+      <li class="empty">명단을 불러오는 중…</li>
+    </ul>
   </section>
 
-  <section class="card">
-    <h2><span class="tag">2</span>유초등부 초대장</h2>
-    <p class="sub">주소: outgo70.github.io/clark/xmas/el.html</p>
+  <!-- 방문 통계 -->
+  <section class="card" aria-labelledby="visit-h">
+    <h2 id="visit-h">📈 방문 통계 <span class="cnt">기기 구분 없이 합산</span></h2>
     <table>
       <thead>
-        <tr><th scope="col">접속한 기기</th><th scope="col">오늘</th><th scope="col">누적</th></tr>
+        <tr><th scope="col">초대장</th><th scope="col">오늘</th><th scope="col">누적</th></tr>
       </thead>
-      <tbody id="body-el">
-        <tr><th scope="row"><span class="ico">📱</span>스마트폰</th><td class="dim" id="el-mobile-today">–</td><td class="dim" id="el-mobile-all">–</td></tr>
-        <tr><th scope="row"><span class="ico">📲</span>태블릿</th><td class="dim" id="el-tablet-today">–</td><td class="dim" id="el-tablet-all">–</td></tr>
-        <tr><th scope="row"><span class="ico">💻</span>컴퓨터</th><td class="dim" id="el-pc-today">–</td><td class="dim" id="el-pc-all">–</td></tr>
-        <tr class="total"><th scope="row">합계</th><td id="el-today-total">–</td><td id="el-all-total">–</td></tr>
+      <tbody>
+        <tr><th scope="row"><span class="ico">1</span>새소식반</th><td class="dim" id="xmas-today-total">–</td><td class="dim" id="xmas-all-total">–</td></tr>
+        <tr><th scope="row"><span class="ico">2</span>유초등부</th><td class="dim" id="el-today-total">–</td><td class="dim" id="el-all-total">–</td></tr>
+        <tr class="total"><th scope="row">합계</th><td id="all-today-total">–</td><td id="all-all-total">–</td></tr>
       </tbody>
     </table>
   </section>
@@ -171,9 +205,9 @@
 
   <p class="note">
     <b>알아 두세요.</b><br>
-    · 같은 분이 같은 날 여러 번 새로 열면 한 번만 세어요. 대신 다른 날에 다시 오면 또 세어요.<br>
-    · ‘오늘’은 한국 시간 밤 12시에 0부터 다시 시작해요. ‘누적’은 처음부터 지금까지 모두 더한 수예요.<br>
-    · 화면이 낡은 숫자를 보여 줄 때가 있어요. 그때는 ‘새로고침’을 눌러 주세요.
+    · 방문 수는 같은 분이 같은 날 여러 번 열어도 하루 한 번만 세요(‘오늘’은 한국 시간 밤 12시에 새로 시작).<br>
+    · 신청 명단은 두 초대장의 구글폼 응답을 합쳐 실시간으로 보여 줍니다. 알레르기·특이사항은 <span class="b-alg" style="font-size:13px;padding:1px 6px">빨간 배지</span>로 표시돼요.<br>
+    · 이 화면은 검색에 나오지 않지만, 주소를 아는 사람은 볼 수 있으니 링크는 가족·교사에게만 보내 주세요.
   </p>
 
   <footer>
@@ -183,18 +217,21 @@
 
 <script>
 (function () {
+  /* ================= 방문 집계 (기기 3종을 합산해 보여 줌) ================= */
   var API = 'https://abacus.jasoncameron.dev';
   var NS = 'outgo70.github.io';
   var VERSION = 'v1';
   var PAGES = ['xmas', 'el'];
-  var DEVICES = [
-    { id: 'mobile', name: '스마트폰' },
-    { id: 'tablet', name: '태블릿' },
-    { id: 'pc', name: '컴퓨터' }
-  ];
-  var WEEKDAY = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+  var DEVICES = ['mobile', 'tablet', 'pc'];
+  var WD = { Sun: '일요일', Mon: '월요일', Tue: '화요일', Wed: '수요일', Thu: '목요일', Fri: '금요일', Sat: '토요일' };
 
-  var warn = document.getElementById('warn');
+  /* ================= 신청 명단 (구글폼 응답 시트) ================= */
+  var SHEETS = [
+    { id: '1Er-6TT1Ur7ht-Cjqcux61stbDEeV5pk_uP_yDakYIK8', group: '새소식반', cls: 'g-x' },
+    { id: '1J2zmEL-fyMOUdFzNnIZ63qFc_GiKxsnjyH9Ywla-ys8', group: '유초등부', cls: 'g-el' }
+  ];
+  var PLACE_ORDER = ['창영어린이공원', '염전공원', '차량 픽업 문의', '교회로 직접', '부모님과 함께(교회로)', '기타'];
+
   var stamp = document.getElementById('stamp');
   var btn = document.getElementById('refresh');
 
@@ -205,21 +242,15 @@
         timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
         hour: '2-digit', minute: '2-digit', weekday: 'short', hour12: false
       }).formatToParts(new Date());
-    } catch (e) {
-      return null;
-    }
+    } catch (e) { return null; }
     var o = {};
     for (var i = 0; i < parts.length; i++) o[parts[i].type] = parts[i].value;
     return {
       year: o.year, month: o.month, day: o.day,
       hour: Number(o.hour) === 24 ? 0 : Number(o.hour), minute: o.minute,
-      weekday: o.weekday,
-      ymd: o.year + o.month + o.day
+      weekday: o.weekday, ymd: o.year + o.month + o.day
     };
   }
-
-  var WD = { Sun: '일요일', Mon: '월요일', Tue: '화요일', Wed: '수요일', Thu: '목요일', Fri: '금요일', Sat: '토요일' };
-
   function prettyDate(t) {
     if (!t) return '오늘';
     return t.year + '년 ' + Number(t.month) + '월 ' + Number(t.day) + '일 (' + (WD[t.weekday] || '') + ')';
@@ -230,82 +261,285 @@
     var hh = h % 12; if (hh === 0) hh = 12;
     return ampm + ' ' + hh + '시 ' + m + '분';
   }
-  function num(n) {
-    return Number(n || 0).toLocaleString('ko-KR');
+  function num(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
   }
 
+  /* ---------- 방문 수 읽기 ---------- */
   function getValue(key) {
     return fetch(API + '/get/' + NS + '/' + key, { mode: 'cors', cache: 'no-store' })
       .then(function (r) {
-        if (r.status === 404) return 0;          // 아직 아무도 안 왔을 때
+        if (r.status === 404) return 0;
         if (!r.ok) return null;
         return r.json().then(function (j) { return Number(j.value) || 0; });
       })
       .catch(function () { return null; });
   }
 
-  function setCell(id, value, isTotal) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    if (value === null) { el.textContent = '–'; el.classList.add('dim'); return; }
-    el.classList.remove('dim');
-    el.innerHTML = num(value) + (isTotal ? '' : '<span class="u">명</span>');
-  }
-
-  function load() {
-    btn.disabled = true;
-    btn.textContent = '불러오는 중…';
-    warn.classList.remove('on');
-
-    var now = seoulNow();
+  function loadVisits(now) {
     var ymd = now ? now.ymd : '';
-    document.getElementById('today').textContent = '오늘 ' + prettyDate(now);
-
     var jobs = [];
     PAGES.forEach(function (p) {
       DEVICES.forEach(function (d) {
-        jobs.push({ page: p, dev: d.id, kind: 'today', key: VERSION + '-' + p + '-' + d.id + '-day-' + ymd });
-        jobs.push({ page: p, dev: d.id, kind: 'all', key: VERSION + '-' + p + '-' + d.id + '-total' });
+        jobs.push({ page: p, kind: 'today', key: VERSION + '-' + p + '-' + d + '-day-' + ymd });
+        jobs.push({ page: p, kind: 'all', key: VERSION + '-' + p + '-' + d + '-total' });
       });
     });
 
-    Promise.all(jobs.map(function (j) {
+    return Promise.all(jobs.map(function (j) {
       return getValue(j.key).then(function (v) { j.value = v; return j; });
     })).then(function (list) {
-      var failed = 0;
-      var sumToday = 0, sumAll = 0;
       var per = { xmas: { today: 0, all: 0 }, el: { today: 0, all: 0 } };
+      var miss = { xmas: false, el: false };
 
       list.forEach(function (j) {
-        if (j.value === null) { failed++; return; }
-        setCell(j.page + '-' + j.dev + '-' + j.kind, j.value, false);
-        if (j.kind === 'today') { per[j.page].today += j.value; }
-        else { per[j.page].all += j.value; }
+        if (j.value === null) { miss[j.page] = true; return; }
+        per[j.page][j.kind] += j.value;
       });
 
-      // 한 기기라도 못 읽었으면 그 페이지 합계는 '–'
-      var missX = list.some(function (j) { return j.page === 'xmas' && j.value === null; });
-      var missE = list.some(function (j) { return j.page === 'el' && j.value === null; });
+      function put(id, v) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        if (v === null) { el.textContent = '–'; el.classList.add('dim'); return; }
+        el.classList.remove('dim');
+        el.textContent = num(v);
+      }
 
-      setCell('xmas-today-total', missX ? null : per.xmas.today, true);
-      setCell('xmas-all-total', missX ? null : per.xmas.all, true);
-      setCell('el-today-total', missE ? null : per.el.today, true);
-      setCell('el-all-total', missE ? null : per.el.all, true);
+      put('xmas-today-total', miss.xmas ? null : per.xmas.today);
+      put('xmas-all-total', miss.xmas ? null : per.xmas.all);
+      put('el-today-total', miss.el ? null : per.el.today);
+      put('el-all-total', miss.el ? null : per.el.all);
 
-      sumToday = per.xmas.today + per.el.today;
-      sumAll = per.xmas.all + per.el.all;
+      var okToday = !miss.xmas && !miss.el;
+      var t = per.xmas.today + per.el.today, a = per.xmas.all + per.el.all;
+      put('all-today-total', okToday ? t : null);
+      put('all-all-total', okToday ? a : null);
 
       var s1 = document.getElementById('sum-today');
       var s2 = document.getElementById('sum-all');
-      if (missX || missE) {
-        s1.textContent = '–'; s2.textContent = '–';
+      if (okToday) {
+        s1.innerHTML = num(t) + '<span class="u">명</span>';
+        s2.innerHTML = num(a) + '<span class="u">명</span>';
       } else {
-        s1.innerHTML = num(sumToday) + '<span class="unit">명</span>';
-        s2.innerHTML = num(sumAll) + '<span class="unit">명</span>';
+        s1.textContent = '–'; s2.textContent = '–';
       }
+    });
+  }
 
-      if (failed) warn.classList.add('on');
+  /* ---------- CSV 파서 (따옴표·줄바꿈 처리) ---------- */
+  function parseCSV(text) {
+    var rows = [], row = [], cell = '', q = false, i = 0, ch;
+    text = String(text || '').replace(/^\uFEFF/, '');
+    while (i < text.length) {
+      ch = text[i];
+      if (q) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') { cell += '"'; i += 2; continue; }
+          q = false; i++; continue;
+        }
+        cell += ch; i++; continue;
+      }
+      if (ch === '"') { q = true; i++; continue; }
+      if (ch === ',') { row.push(cell); cell = ''; i++; continue; }
+      if (ch === '\r') { i++; continue; }
+      if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; i++; continue; }
+      cell += ch; i++;
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+
+  function colIndex(head, words) {
+    for (var i = 0; i < head.length; i++) {
+      for (var k = 0; k < words.length; k++) {
+        if (head[i].indexOf(words[k]) !== -1) return i;
+      }
+    }
+    return -1;
+  }
+
+  /* ---------- 오는 방법 짧은 이름 ---------- */
+  function shortPlace(v) {
+    var s = String(v || '').replace(/\s+/g, ' ').trim();
+    if (!s) return '기타';
+    if (s.indexOf('창영') !== -1) return '창영어린이공원';
+    if (s.indexOf('염전') !== -1) return '염전공원';
+    if (/픽업.*필요|차량\s*픽업이\s*필요/.test(s)) return '차량 픽업 문의';
+    if (s.indexOf('부모님') !== -1) return '부모님과 함께(교회로)';
+    if (s.indexOf('직접') !== -1 || s.indexOf('교회') !== -1) return '교회로 직접';
+    return '기타';
+  }
+
+  /* ---------- 알레르기 낱말 찾기 ---------- */
+  var ALG = /(알레르기|알러지|계란|달걀|우유|유제품|땅콩|견과|호두|아몬드|새우|게|조개|해산물|생선|복숭아|키위|메밀|대두|콩|밀가루|글루텐|참깨|오이|토마토|딸기|아토피|천식|과민)/;
+
+  /* ---------- 신청 시각 정렬용 ---------- */
+  function timeKey(s) {
+    var m = String(s || '').match(/(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\s*(오전|오후)?\s*(\d{1,2}):(\d{2}):?(\d{2})?/);
+    if (!m) return 0;
+    var h = Number(m[5]);
+    if (m[4] === '오후' && h < 12) h += 12;
+    if (m[4] === '오전' && h === 12) h = 0;
+    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), h, Number(m[6]), Number(m[7] || 0)).getTime();
+  }
+  function shortWhen(s) {
+    var m = String(s || '').match(/(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\s*(오전|오후)?\s*(\d{1,2}):(\d{2})/);
+    if (!m) return '';
+    var h = Number(m[5]);
+    if (m[4] === '오후' && h < 12) h += 12;
+    if (m[4] === '오전' && h === 12) h = 0;
+    return Number(m[2]) + '/' + ('0' + m[3]).slice(-2) + ' ' +
+      (h < 12 ? '오전 ' : '오후 ') + (h % 12 === 0 ? 12 : h % 12) + ':' + m[6];
+  }
+
+  /* ---------- 시트 하나 읽기 ---------- */
+  function loadSheet(sh) {
+    var url = 'https://docs.google.com/spreadsheets/d/' + sh.id + '/gviz/tq?tqx=out:csv';
+    return fetch(url, { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) return { sheet: sh, ok: false, status: r.status, rows: [] };
+        return r.text().then(function (t) {
+          var table = parseCSV(t);
+          if (!table.length) return { sheet: sh, ok: true, rows: [] };
+          var head = table[0];
+          var iName = colIndex(head, ['이름']);
+          var iPlace = colIndex(head, ['참여 방법', '어디서', '만날']);
+          var iNote = colIndex(head, ['알레르기', '학년']);
+          var iTime = colIndex(head, ['타임스탬프']);
+          var rows = [];
+          for (var r2 = 1; r2 < table.length; r2++) {
+            var line = table[r2];
+            if (!line.join('').trim()) continue;
+            var name = iName >= 0 ? String(line[iName] || '').trim() : '';
+            if (!name) continue;
+            rows.push({
+              name: name,
+              place: iPlace >= 0 ? String(line[iPlace] || '').trim() : '',
+              note: iNote >= 0 ? String(line[iNote] || '').trim() : '',
+              time: iTime >= 0 ? String(line[iTime] || '').trim() : ''
+            });
+          }
+          return { sheet: sh, ok: true, rows: rows };
+        });
+      })
+      .catch(function () { return { sheet: sh, ok: false, status: 0, rows: [] }; });
+  }
+
+  /* ---------- 명단 그리기 ---------- */
+  function headcount(name) {
+    var parts = String(name || '').split(/[\s,·\/()]+/).filter(function (x) { return x; });
+    return Math.max(1, parts.length);
+  }
+
+  function renderSheetResult(resList) {
+    var all = [];
+    var bad = [];
+
+    resList.forEach(function (res) {
+      if (!res.ok) { bad.push(res.sheet); return; }
+      res.rows.forEach(function (r) {
+        r.group = res.sheet.group;
+        r.cls = res.sheet.cls;
+        r.t = timeKey(r.time);
+        all.push(r);
+      });
+    });
+
+    // 최근 신청이 위로
+    all.sort(function (a, b) { return b.t - a.t; });
+
+    var people = 0, count = all.length, perGroup = {};
+    all.forEach(function (r) { people += headcount(r.name); perGroup[r.group] = (perGroup[r.group] || 0) + headcount(r.name); });
+
+    /* --- 총 신청 타일 --- */
+    var pEl = document.getElementById('sum-people');
+    var pSub = document.getElementById('sum-people-sub');
+    pEl.innerHTML = num(people) + '<span class="u">명</span>';
+    var extra = bad.length ? ' (' + bad.map(function (s) { return s.group; }).join(',') + ' 미포함)' : '';
+    pSub.textContent = count + '건 신청' + extra;
+
+    /* --- 오는 방법별 인원 --- */
+    var placeCount = {};
+    all.forEach(function (r) {
+      var k = shortPlace(r.place);
+      placeCount[k] = (placeCount[k] || 0) + headcount(r.name);
+    });
+    var chips = document.getElementById('place-chips');
+    var keys = PLACE_ORDER.filter(function (k) { return placeCount[k]; });
+    PLACE_ORDER.forEach(function (k) { if (keys.indexOf(k) === -1) keys.push(k); });
+    if (!all.length) {
+      chips.innerHTML = '<span class="chip zero">아직 신청이 없어요</span>';
+    } else {
+      chips.innerHTML = keys.map(function (k) {
+        var n = placeCount[k] || 0;
+        return '<span class="chip' + (n ? '' : ' zero') + '">' + esc(k) + ' <b>' + n + '</b>명</span>';
+      }).join('');
+    }
+
+    /* --- 못 읽은 시트 안내 --- */
+    var warn = document.getElementById('sheet-warn');
+    if (bad.length) {
+      warn.style.display = 'block';
+      warn.className = 'warnline bad';
+      warn.innerHTML = bad.map(function (s) {
+        return '<b>' + esc(s.group) + '</b> 응답 시트가 비공개라 명단을 불러오지 못했어요. ' +
+          '구글 시트에서 <b>공유 → 링크가 있는 모든 사용자(뷰어)</b>로 바꾸면 자동으로 함께 나옵니다. ' +
+          '<a href="https://docs.google.com/spreadsheets/d/' + esc(s.id) + '/edit" target="_blank" rel="noopener">시트 열기</a>';
+      }).join('<br>');
+    } else {
+      warn.style.display = 'none';
+    }
+
+    /* --- 명단 --- */
+    var list = document.getElementById('list');
+    var cnt = document.getElementById('list-cnt');
+    var grpTxt = Object.keys(perGroup).map(function (g) { return g + ' ' + perGroup[g] + '명'; }).join(' · ');
+    cnt.textContent = count ? '총 ' + people + '명 · ' + grpTxt : '';
+
+    if (!count) {
+      list.innerHTML = '<li class="empty">' +
+        (bad.length ? '지금은 불러온 신청이 없어요. (위 안내를 참고해 주세요)' : '아직 신청한 분이 없어요.') +
+        '</li>';
+      return;
+    }
+
+    list.innerHTML = all.map(function (r, i) {
+      var noteTxt = r.note;
+      var alg = noteTxt && ALG.test(noteTxt);
+      var memo = '<span class="b-place">📍 ' + esc(shortPlace(r.place)) + '</span>';
+      if (alg) memo += '<span class="b-alg">⚠ 알레르기 · ' + esc(noteTxt) + '</span>';
+      else if (noteTxt) memo += '<span class="b-note">' + esc(noteTxt) + '</span>';
+      else memo += '<span class="b-note">특이사항 없음</span>';
+      return '<li class="app">' +
+        '<span class="no">' + (count - i) + '</span>' +
+        '<div class="who"><span class="name">' + esc(r.name) + '</span>' +
+        '<span class="grp ' + esc(r.cls) + '">' + esc(r.group) + '</span>' +
+        (r.time ? '<span class="when">' + esc(shortWhen(r.time)) + '</span>' : '') +
+        '</div>' +
+        '<div class="memo">' + memo + '</div>' +
+        '</li>';
+    }).join('');
+  }
+
+  /* ---------- 전체 새로고침 ---------- */
+  function load() {
+    btn.disabled = true;
+    btn.textContent = '불러오는 중…';
+
+    var now = seoulNow();
+    document.getElementById('today').textContent = '오늘 ' + prettyDate(now);
+
+    loadVisits(now);
+    Promise.all(SHEETS.map(loadSheet)).then(function (res) {
+      renderSheetResult(res);
       stamp.textContent = '마지막 확인: ' + prettyDate(now) + ' ' + prettyTime(now);
+      btn.disabled = false;
+      btn.textContent = '🔄 새로고침';
+    }).catch(function () {
+      stamp.textContent = '마지막 확인: ' + prettyDate(now) + ' ' + prettyTime(now) + ' (명단 일부를 못 불러옴)';
       btn.disabled = false;
       btn.textContent = '🔄 새로고침';
     });
