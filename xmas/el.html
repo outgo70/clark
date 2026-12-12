@@ -67,20 +67,12 @@
   .video-frame{
     position:relative; background:#000; border-radius:var(--radius); overflow:hidden;
     box-shadow:0 14px 30px rgba(0,0,0,.45), 0 0 0 2px rgba(255,255,255,.14) inset;
+    /* 세로(9:16) 영상이 화면 높이에 맞춰 폭을 줄입니다 */
+    max-width:100%; margin:0 auto;
+    max-width:min(100%, calc(76dvh * 9 / 16));
   }
-  video{display:block; width:100%; height:auto; max-height:70vh; aspect-ratio:9/16; background:#000; object-fit:contain;}
-  /* 게임(iframe) 영역 */
-  .game-frame{
-    height:clamp(600px, 92dvh, 860px); background:#241105;
-    box-shadow:0 14px 30px rgba(0,0,0,.5), 0 0 0 2px rgba(255,214,140,.28) inset;
-  }
-  /* 게임 첫 화면(메뉴)은 세로로 길어서 버튼이 다 보이도록 더 높게 */
-  .game-frame.game-frame-tall{height:900px;}
-  .game-frame.game-frame-taller{height:1010px;}
-  .game-frame iframe{display:block; width:100%; height:100%; border:0; background:#241105;}
+  video{display:block; width:100%; height:auto; background:#000;}
   .hint{margin:10px 0 0; font-size:15px; color:#cfd9f7; font-weight:600;}
-  .game-more{margin:8px 0 0; font-size:15px;}
-  .game-more a{color:#ffe9a8; font-weight:800; text-decoration:underline; text-underline-offset:4px;}
 
   /* ---------- cards ---------- */
   .card{
@@ -232,46 +224,12 @@
   </section>
 
   <section class="video-card">
-    <div class="video-frame game-frame">
-      <iframe src="game.html" title="공룡알의 크리스마스 파티 찾아가기 게임" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    <div class="video-frame">
+      <video src="invite-20261212.mp4" poster="poster-20261212.jpg" controls playsinline preload="metadata"
+             width="720" height="1280" title="공룡알이 찾아가는 크리스마스 파티 초대 영상"></video>
     </div>
-    <p class="hint">🎮 아래 화면에서 공룡알 게임을 직접 놀거나 구경해 보세요!</p>
-    <p class="game-more"><a href="game.html">전체 화면으로 크게 열기 ↗</a></p>
+    <p class="hint">▶ 영상을 눌러 재생해 보세요 (소리를 켜면 더 신나요!)</p>
   </section>
-
-  <script>
-  /* 게임 시작 화면(메뉴)일 때만 프레임을 더 높게 잡아 버튼이 모두 보이게 합니다. */
-  (function () {
-    var frame = document.querySelector('.game-frame');
-    var iframe = frame && frame.querySelector('iframe');
-    if (!iframe) return;
-    function sync() {
-      var b = null, info = null;
-      try {
-        var d = iframe.contentDocument;
-        b = d && d.body;
-        info = d && d.getElementById('infoBox');
-      } catch (e) { b = null; }
-      var state = b ? b.getAttribute('data-state') : 'menu';
-      var infoOpen = !!(info && !info.hasAttribute('hidden'));
-      frame.classList.toggle('game-frame-tall', state === 'menu' && !infoOpen);
-      frame.classList.toggle('game-frame-taller', state === 'menu' && infoOpen);
-    }
-    iframe.addEventListener('load', function () {
-      sync();
-      var b = null, info = null;
-      try {
-        var d = iframe.contentDocument;
-        b = d && d.body;
-        info = d && d.getElementById('infoBox');
-      } catch (e) { b = null; }
-      if (!b) return;
-      new MutationObserver(sync).observe(b, { attributes: true, attributeFilter: ['data-state'] });
-      if (info) new MutationObserver(sync).observe(info, { attributes: true, attributeFilter: ['hidden'] });
-    });
-    window.addEventListener('load', function () { setTimeout(sync, 300); });
-  })();
-  </script>
 
   <section class="card">
     <h2>📅 언제, 어디서 만나요?</h2>
