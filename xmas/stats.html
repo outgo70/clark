@@ -472,7 +472,10 @@
     });
     var chips = document.getElementById('place-chips');
     var keys = PLACE_ORDER.filter(function (k) { return placeCount[k]; });
-    PLACE_ORDER.forEach(function (k) { if (keys.indexOf(k) === -1) keys.push(k); });
+    // 모두 다 불러왔을 때만 '0명'인 곳까지 보여 줌 (일부 명단이 빠질 땐 0으로 오해하지 않게)
+    if (!bad.length) {
+      PLACE_ORDER.forEach(function (k) { if (keys.indexOf(k) === -1) keys.push(k); });
+    }
     if (!all.length) {
       chips.innerHTML = '<span class="chip zero">아직 신청이 없어요</span>';
     } else {
