@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>📊 성탄 초대장 방문자 통계</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1738">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+<style>
+  :root{
+    --night:#0b1738; --card:#ffffff; --ink:#161d2e; --ink-soft:#5a6480;
+    --line:#e4e8f2; --green:#1f7a43; --blue:#2b4b9b; --red:#c62828; --gold:#f5b301;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#f1f4fb; color:var(--ink);
+    font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    font-size:17px; line-height:1.6; letter-spacing:-0.01em;
+    word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:560px; margin:0 auto; padding:0 16px calc(32px + env(safe-area-inset-bottom));}
+
+  header{
+    margin:0 -16px 18px; padding:26px 20px 24px; text-align:center; color:#fff;
+    background:var(--night);
+    background-image:radial-gradient(900px 400px at 50% -20%, #24407f 0%, rgba(36,64,127,0) 65%),
+                     linear-gradient(#0b1738, #142654);
+    border-radius:0 0 26px 26px;
+  }
+  header h1{margin:0; font-size:27px; line-height:1.3; font-weight:900; letter-spacing:-0.03em;}
+  header .today{margin:10px 0 0; font-size:18px; font-weight:800; color:#ffe9a8;}
+
+  .sums{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 0 18px;}
+  .sum{
+    background:var(--card); border-radius:var(--radius); padding:16px 14px; text-align:center;
+    box-shadow:0 8px 20px rgba(11,23,56,.10); border:1px solid var(--line);
+  }
+  .sum .lb{display:block; font-size:17px; font-weight:900; color:var(--ink-soft); margin-bottom:6px;}
+  .sum .num{display:block; font-size:40px; line-height:1.1; font-weight:900; letter-spacing:-0.02em; font-variant-numeric:tabular-nums;}
+  .sum.today .num{color:var(--red);}
+  .sum.all .num{color:var(--blue);}
+  .sum .unit{font-size:19px; font-weight:900; margin-left:2px;}
+
+  .card{
+    background:var(--card); border-radius:var(--radius); padding:18px 16px 16px; margin:0 0 16px;
+    box-shadow:0 8px 20px rgba(11,23,56,.10); border:1px solid var(--line);
+  }
+  .card h2{
+    margin:0 0 4px; font-size:21px; font-weight:900; letter-spacing:-0.02em; line-height:1.35;
+  }
+  .card .sub{margin:0 0 12px; font-size:15px; font-weight:700; color:var(--ink-soft);}
+  .card h2 .tag{
+    display:inline-block; margin-right:8px; padding:2px 9px; border-radius:999px;
+    background:#eef2ff; color:#29407f; font-size:14px; font-weight:900; vertical-align:middle;
+  }
+
+  table{width:100%; border-collapse:collapse;}
+  caption{caption-side:top; text-align:left; padding:0 0 8px; font-size:15px; font-weight:800; color:var(--ink-soft);}
+  th,td{padding:12px 6px; text-align:right; border-bottom:1px solid var(--line);}
+  thead th{
+    font-size:15px; font-weight:900; color:#33405f; padding-bottom:10px;
+    border-bottom:2px solid #ccd4ea;
+  }
+  thead th:first-child{text-align:left}
+  tbody th{
+    text-align:left; font-size:18px; font-weight:900; color:var(--ink); white-space:nowrap;
+  }
+  tbody th .ico{font-size:19px; margin-right:6px;}
+  td{font-size:24px; font-weight:900; font-variant-numeric:tabular-nums; letter-spacing:-0.02em;}
+  td .u{font-size:15px; font-weight:800; color:var(--ink-soft); margin-left:2px;}
+  tbody tr:last-child th, tbody tr:last-child td{border-bottom:0}
+  tr.total th, tr.total td{
+    background:#f6f8ff; font-weight:900;
+  }
+  tr.total th{color:#233a7a}
+  tr.total td{color:#233a7a; font-size:26px}
+  td.dim{color:#98a1ba}
+
+  .actions{margin:4px 0 0; display:grid; gap:10px;}
+  .refresh{
+    display:block; width:100%; padding:18px 16px; border:0; border-radius:18px; cursor:pointer;
+    font-family:inherit; font-size:20px; font-weight:900; color:#fff;
+    background:linear-gradient(135deg,#2b4b9b,#1b3070);
+    box-shadow:0 10px 22px rgba(27,48,112,.30);
+  }
+  .refresh:active{transform:translateY(1px)}
+  .refresh[disabled]{opacity:.6}
+  .stamp{margin:12px 0 0; text-align:center; font-size:15.5px; font-weight:700; color:var(--ink-soft);}
+  .warn{
+    display:none; margin:0 0 14px; padding:14px 16px; border-radius:14px;
+    background:#fff4e5; border:1px solid #ffd9a8; color:#7a4a00; font-size:16px; font-weight:800; line-height:1.5;
+  }
+  .warn.on{display:block}
+  .note{
+    margin:18px 0 0; padding:16px; border-radius:16px; background:#eef2fb; color:#3a4665;
+    font-size:15.5px; font-weight:700; line-height:1.65;
+  }
+  .note b{color:#1e2a4a}
+  footer{margin:18px 0 0; text-align:center; font-size:14.5px; color:#8b95ad; font-weight:700; line-height:1.7}
+  @media (max-width:360px){
+    header h1{font-size:24px}
+    .sum .num{font-size:34px}
+    td{font-size:22px}
+    tbody th{font-size:17px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>📊 성탄 초대장 방문자 통계</h1>
+    <p class="today" id="today">오늘 날짜를 확인하는 중…</p>
+  </header>
+
+  <div class="warn" id="warn" role="alert">
+    숫자를 불러오지 못했어요. 인터넷 연결을 확인하고 아래 ‘새로고침’을 한 번 더 눌러 주세요.
+  </div>
+
+  <section class="sums">
+    <div class="sum today">
+      <span class="lb">오늘 모두</span>
+      <span class="num" id="sum-today">–</span>
+    </div>
+    <div class="sum all">
+      <span class="lb">누적 모두</span>
+      <span class="num" id="sum-all">–</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="tag">1</span>새소식반 초대장</h2>
+    <p class="sub">주소: outgo70.github.io/clark/xmas/</p>
+    <table>
+      <thead>
+        <tr><th scope="col">접속한 기기</th><th scope="col">오늘</th><th scope="col">누적</th></tr>
+      </thead>
+      <tbody id="body-xmas">
+        <tr><th scope="row"><span class="ico">📱</span>스마트폰</th><td class="dim" id="xmas-mobile-today">–</td><td class="dim" id="xmas-mobile-all">–</td></tr>
+        <tr><th scope="row"><span class="ico">📲</span>태블릿</th><td class="dim" id="xmas-tablet-today">–</td><td class="dim" id="xmas-tablet-all">–</td></tr>
+        <tr><th scope="row"><span class="ico">💻</span>컴퓨터</th><td class="dim" id="xmas-pc-today">–</td><td class="dim" id="xmas-pc-all">–</td></tr>
+        <tr class="total"><th scope="row">합계</th><td id="xmas-today-total">–</td><td id="xmas-all-total">–</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2><span class="tag">2</span>유초등부 초대장</h2>
+    <p class="sub">주소: outgo70.github.io/clark/xmas/el.html</p>
+    <table>
+      <thead>
+        <tr><th scope="col">접속한 기기</th><th scope="col">오늘</th><th scope="col">누적</th></tr>
+      </thead>
+      <tbody id="body-el">
+        <tr><th scope="row"><span class="ico">📱</span>스마트폰</th><td class="dim" id="el-mobile-today">–</td><td class="dim" id="el-mobile-all">–</td></tr>
+        <tr><th scope="row"><span class="ico">📲</span>태블릿</th><td class="dim" id="el-tablet-today">–</td><td class="dim" id="el-tablet-all">–</td></tr>
+        <tr><th scope="row"><span class="ico">💻</span>컴퓨터</th><td class="dim" id="el-pc-today">–</td><td class="dim" id="el-pc-all">–</td></tr>
+        <tr class="total"><th scope="row">합계</th><td id="el-today-total">–</td><td id="el-all-total">–</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="actions">
+    <button type="button" class="refresh" id="refresh">🔄 새로고침</button>
+    <p class="stamp" id="stamp">마지막 확인: 확인하는 중…</p>
+  </div>
+
+  <p class="note">
+    <b>알아 두세요.</b><br>
+    · 같은 분이 같은 날 여러 번 새로 열면 한 번만 세어요. 대신 다른 날에 다시 오면 또 세어요.<br>
+    · ‘오늘’은 한국 시간 밤 12시에 0부터 다시 시작해요. ‘누적’은 처음부터 지금까지 모두 더한 수예요.<br>
+    · 화면이 낡은 숫자를 보여 줄 때가 있어요. 그때는 ‘새로고침’을 눌러 주세요.
+  </p>
+
+  <footer>
+    금곡성결교회 · 2026년 12월 19일 크리스마스 파티 초대장
+  </footer>
+</div>
+
+<script>
+(function () {
+  var API = 'https://abacus.jasoncameron.dev';
+  var NS = 'outgo70.github.io';
+  var VERSION = 'v1';
+  var PAGES = ['xmas', 'el'];
+  var DEVICES = [
+    { id: 'mobile', name: '스마트폰' },
+    { id: 'tablet', name: '태블릿' },
+    { id: 'pc', name: '컴퓨터' }
+  ];
+  var WEEKDAY = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+
+  var warn = document.getElementById('warn');
+  var stamp = document.getElementById('stamp');
+  var btn = document.getElementById('refresh');
+
+  function seoulNow() {
+    var parts;
+    try {
+      parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', weekday: 'short', hour12: false
+      }).formatToParts(new Date());
+    } catch (e) {
+      return null;
+    }
+    var o = {};
+    for (var i = 0; i < parts.length; i++) o[parts[i].type] = parts[i].value;
+    return {
+      year: o.year, month: o.month, day: o.day,
+      hour: Number(o.hour) === 24 ? 0 : Number(o.hour), minute: o.minute,
+      weekday: o.weekday,
+      ymd: o.year + o.month + o.day
+    };
+  }
+
+  var WD = { Sun: '일요일', Mon: '월요일', Tue: '화요일', Wed: '수요일', Thu: '목요일', Fri: '금요일', Sat: '토요일' };
+
+  function prettyDate(t) {
+    if (!t) return '오늘';
+    return t.year + '년 ' + Number(t.month) + '월 ' + Number(t.day) + '일 (' + (WD[t.weekday] || '') + ')';
+  }
+  function prettyTime(t) {
+    if (!t) return '';
+    var h = t.hour, m = t.minute, ampm = h < 12 ? '오전' : '오후';
+    var hh = h % 12; if (hh === 0) hh = 12;
+    return ampm + ' ' + hh + '시 ' + m + '분';
+  }
+  function num(n) {
+    return Number(n || 0).toLocaleString('ko-KR');
+  }
+
+  function getValue(key) {
+    return fetch(API + '/get/' + NS + '/' + key, { mode: 'cors', cache: 'no-store' })
+      .then(function (r) {
+        if (r.status === 404) return 0;          // 아직 아무도 안 왔을 때
+        if (!r.ok) return null;
+        return r.json().then(function (j) { return Number(j.value) || 0; });
+      })
+      .catch(function () { return null; });
+  }
+
+  function setCell(id, value, isTotal) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (value === null) { el.textContent = '–'; el.classList.add('dim'); return; }
+    el.classList.remove('dim');
+    el.innerHTML = num(value) + (isTotal ? '' : '<span class="u">명</span>');
+  }
+
+  function load() {
+    btn.disabled = true;
+    btn.textContent = '불러오는 중…';
+    warn.classList.remove('on');
+
+    var now = seoulNow();
+    var ymd = now ? now.ymd : '';
+    document.getElementById('today').textContent = '오늘 ' + prettyDate(now);
+
+    var jobs = [];
+    PAGES.forEach(function (p) {
+      DEVICES.forEach(function (d) {
+        jobs.push({ page: p, dev: d.id, kind: 'today', key: VERSION + '-' + p + '-' + d.id + '-day-' + ymd });
+        jobs.push({ page: p, dev: d.id, kind: 'all', key: VERSION + '-' + p + '-' + d.id + '-total' });
+      });
+    });
+
+    Promise.all(jobs.map(function (j) {
+      return getValue(j.key).then(function (v) { j.value = v; return j; });
+    })).then(function (list) {
+      var failed = 0;
+      var sumToday = 0, sumAll = 0;
+      var per = { xmas: { today: 0, all: 0 }, el: { today: 0, all: 0 } };
+
+      list.forEach(function (j) {
+        if (j.value === null) { failed++; return; }
+        setCell(j.page + '-' + j.dev + '-' + j.kind, j.value, false);
+        if (j.kind === 'today') { per[j.page].today += j.value; }
+        else { per[j.page].all += j.value; }
+      });
+
+      // 한 기기라도 못 읽었으면 그 페이지 합계는 '–'
+      var missX = list.some(function (j) { return j.page === 'xmas' && j.value === null; });
+      var missE = list.some(function (j) { return j.page === 'el' && j.value === null; });
+
+      setCell('xmas-today-total', missX ? null : per.xmas.today, true);
+      setCell('xmas-all-total', missX ? null : per.xmas.all, true);
+      setCell('el-today-total', missE ? null : per.el.today, true);
+      setCell('el-all-total', missE ? null : per.el.all, true);
+
+      sumToday = per.xmas.today + per.el.today;
+      sumAll = per.xmas.all + per.el.all;
+
+      var s1 = document.getElementById('sum-today');
+      var s2 = document.getElementById('sum-all');
+      if (missX || missE) {
+        s1.textContent = '–'; s2.textContent = '–';
+      } else {
+        s1.innerHTML = num(sumToday) + '<span class="unit">명</span>';
+        s2.innerHTML = num(sumAll) + '<span class="unit">명</span>';
+      }
+
+      if (failed) warn.classList.add('on');
+      stamp.textContent = '마지막 확인: ' + prettyDate(now) + ' ' + prettyTime(now);
+      btn.disabled = false;
+      btn.textContent = '🔄 새로고침';
+    });
+  }
+
+  btn.addEventListener('click', load);
+  load();
+})();
+</script>
+</body>
+</html>
