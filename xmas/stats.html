@@ -48,7 +48,7 @@
   .tiles{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;}
   .tile{
     background:#f7f9ff; border:1px solid #e2e8f7; border-radius:14px; padding:11px 6px 10px; text-align:center;
-    display:flex; flex-direction:column; justify-content:center; min-height:86px;
+    display:flex; flex-direction:column; justify-content:flex-start; min-height:86px;
   }
   .tile .lb{display:block; font-size:13.5px; font-weight:900; color:var(--ink-soft); line-height:1.25;}
   .tile .num{display:block; font-size:33px; line-height:1.1; font-weight:900; font-variant-numeric:tabular-nums; letter-spacing:-0.03em;}
@@ -157,10 +157,12 @@
       <div class="tile today">
         <span class="lb">오늘 방문</span>
         <span class="num" id="sum-today">–</span>
+        <span class="sub">오늘 하루</span>
       </div>
       <div class="tile all">
         <span class="lb">누적 방문</span>
         <span class="num" id="sum-all">–</span>
+        <span class="sub">지금까지</span>
       </div>
       <div class="tile people">
         <span class="lb">총 신청</span>
@@ -192,8 +194,8 @@
         <tr><th scope="col">초대장</th><th scope="col">오늘</th><th scope="col">누적</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row"><span class="ico">1</span>새소식반</th><td class="dim" id="xmas-today-total">–</td><td class="dim" id="xmas-all-total">–</td></tr>
-        <tr><th scope="row"><span class="ico">2</span>유초등부</th><td class="dim" id="el-today-total">–</td><td class="dim" id="el-all-total">–</td></tr>
+        <tr><th scope="row">새소식반</th><td class="dim" id="xmas-today-total">–</td><td class="dim" id="xmas-all-total">–</td></tr>
+        <tr><th scope="row">유초등부</th><td class="dim" id="el-today-total">–</td><td class="dim" id="el-all-total">–</td></tr>
         <tr class="total"><th scope="row">합계</th><td id="all-today-total">–</td><td id="all-all-total">–</td></tr>
       </tbody>
     </table>
@@ -459,7 +461,7 @@
     var pEl = document.getElementById('sum-people');
     var pSub = document.getElementById('sum-people-sub');
     pEl.innerHTML = num(people) + '<span class="u">명</span>';
-    var extra = bad.length ? ' · ' + bad.map(function (s) { return s.group; }).join(',') + ' 미포함' : '';
+    var extra = bad.length ? ' · ' + bad.map(function (s) { return s.group; }).join(',') + ' 제외' : '';
     pSub.textContent = count + '건' + extra;
 
     /* --- 오는 방법별 인원 --- */
