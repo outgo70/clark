@@ -48,6 +48,7 @@
   .tiles{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;}
   .tile{
     background:#f7f9ff; border:1px solid #e2e8f7; border-radius:14px; padding:11px 6px 10px; text-align:center;
+    display:flex; flex-direction:column; justify-content:center; min-height:86px;
   }
   .tile .lb{display:block; font-size:13.5px; font-weight:900; color:var(--ink-soft); line-height:1.25;}
   .tile .num{display:block; font-size:33px; line-height:1.1; font-weight:900; font-variant-numeric:tabular-nums; letter-spacing:-0.03em;}
@@ -458,8 +459,8 @@
     var pEl = document.getElementById('sum-people');
     var pSub = document.getElementById('sum-people-sub');
     pEl.innerHTML = num(people) + '<span class="u">명</span>';
-    var extra = bad.length ? ' (' + bad.map(function (s) { return s.group; }).join(',') + ' 미포함)' : '';
-    pSub.textContent = count + '건 신청' + extra;
+    var extra = bad.length ? ' · ' + bad.map(function (s) { return s.group; }).join(',') + ' 미포함' : '';
+    pSub.textContent = count + '건' + extra;
 
     /* --- 오는 방법별 인원 --- */
     var placeCount = {};
@@ -496,8 +497,9 @@
     /* --- 명단 --- */
     var list = document.getElementById('list');
     var cnt = document.getElementById('list-cnt');
-    var grpTxt = Object.keys(perGroup).map(function (g) { return g + ' ' + perGroup[g] + '명'; }).join(' · ');
-    cnt.textContent = count ? '총 ' + people + '명 · ' + grpTxt : '';
+    var gKeys = Object.keys(perGroup);
+    var grpTxt = gKeys.map(function (g) { return g + ' ' + perGroup[g] + '명'; }).join(' · ');
+    cnt.textContent = count ? count + '건 · ' + people + '명' + (gKeys.length > 1 ? ' (' + grpTxt + ')' : '') : '';
 
     if (!count) {
       list.innerHTML = '<li class="empty">' +
