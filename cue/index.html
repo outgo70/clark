@@ -9,7 +9,7 @@
 <style>
   @font-face{
     font-family:"Pretendard Variable";
-    src:url("PretendardVariable.woff2") format("woff2-variations");
+    src:url("PretendardVariable.woff") format("woff");
     font-weight:45 920;
     font-style:normal;
     font-display:swap;
@@ -142,22 +142,23 @@
   .ans{color:var(--ink3); font-size:.94em;}
   .cue{color:var(--ink3); font-size:.94em;}
 
-  /* ── lyrics ── */
-  .lyr{margin:26px 0 0; border-top:1px solid var(--line); padding-top:2px;}
-  .lyrbtn{
-    border:0; background:none; color:var(--ink3); font-size:13.5px; font-weight:600;
-    padding:10px 0; cursor:pointer; letter-spacing:-.01em;
+  /* ── lyrics (접기 없이 처음부터 펼쳐 보인다) ── */
+  .lyr{
+    margin:32px 0 4px; padding:18px 20px 20px;
+    border:1px solid var(--line); border-radius:16px; background:var(--seg);
   }
-  .lyrbtn[aria-expanded="true"]{color:var(--gold);}
-  .lyrpanel{display:none; padding:2px 0 6px;}
-  .lyrpanel.open{display:block;}
-  .lyrmeta{font-size:12px; color:var(--ink3); margin:0 0 12px; font-variant-numeric:tabular-nums;}
-  .lyrblock + .lyrblock{margin-top:12px;}
-  .lyrlabel{font-size:11.5px; font-weight:800; letter-spacing:.06em; color:var(--gold); margin:0 0 2px;}
+  .lyrhead{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; margin:0 0 14px;}
+  .lyrtitle{font-size:12.5px; font-weight:800; letter-spacing:.06em; color:var(--gold);}
+  .lyrmeta{font-size:12px; color:var(--ink3); font-variant-numeric:tabular-nums;}
+  .lyrblock + .lyrblock{margin-top:18px;}
+  .lyrlabel{font-size:11.5px; font-weight:800; letter-spacing:.06em; color:var(--gold); margin:0 0 4px;}
   .lyrlabel .nt{color:var(--ink3); font-weight:600; letter-spacing:0;}
-  .lyrlines{font-size:calc(var(--fs) - 1px); line-height:1.85; color:var(--ink2);}
+  .lyrlines{font-size:calc(var(--fs) + 1px); line-height:1.95; color:var(--ink); font-weight:520; letter-spacing:-.01em;}
   .lyrlines p{margin:0;}
-  .lyrorder{font-size:12.5px; color:var(--ink3); margin-top:10px; line-height:1.6;}
+  .lyrorder{
+    font-size:13px; color:var(--ink2); margin-top:18px; padding-top:13px;
+    border-top:1px dashed var(--line); line-height:1.65;
+  }
 
   /* ── player dock ── */
   .dock{flex:none; padding:10px 18px 4px; border-top:1px solid var(--line); background:var(--bg);}
@@ -357,9 +358,9 @@
   function lyricsHtml(id){
     var L = DATA.lyrics[id];
     if(!L) return "";
-    var h = '<div class="lyr"><button class="lyrbtn" id="lyrbtn" type="button" aria-expanded="false">가사 보기</button>'
-          + '<div class="lyrpanel" id="lyrpanel">'
-          + '<div class="lyrmeta">' + esc(L.meta) + '</div>';
+    var h = '<div class="lyr">'
+          + '<div class="lyrhead"><span class="lyrtitle">♪ 노래 가사</span>'
+          + '<span class="lyrmeta">' + esc(L.meta) + '</span></div>';
     L.blocks.forEach(function(bl){
       h += '<div class="lyrblock">';
       if(bl.label){
@@ -371,7 +372,7 @@
          + '</div></div>';
     });
     if(L.order) h += '<div class="lyrorder">↻ ' + esc(L.order) + '</div>';
-    h += '</div></div>';
+    h += '</div>';
     return h;
   }
 
@@ -409,16 +410,6 @@
     if(c.lyr) html += lyricsHtml(c.lyr);
     scriptEl.innerHTML = '<div class="inner">' + html + '</div>';
     scriptEl.scrollTop = 0;
-
-    var lb = document.getElementById("lyrbtn");
-    if(lb){
-      lb.addEventListener("click", function(){
-        var open = lb.getAttribute("aria-expanded") !== "true";
-        lb.setAttribute("aria-expanded", open ? "true" : "false");
-        lb.textContent = open ? "가사 접기" : "가사 보기";
-        document.getElementById("lyrpanel").classList.toggle("open", open);
-      });
-    }
 
     renderList();
     renderDock(c);
