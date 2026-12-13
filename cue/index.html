@@ -441,6 +441,24 @@
 
   /* ── 재생 ── */
   var trkFor = function(key){ return DATA.tracks[key]; };
+  var atCueStart = true;    /* 지금 위치가 그 순서의 시작 지점에 대기 중인지 */
+  var seekTarget = null;    /* 이동 중인 위치(화면 표시용) */
+  var pendingSeek = null;   /* 아직 metadata가 없어 미뤄 둔 이동 위치 */
+
+  function cueStart(c){ return Math.max(0, (c && c.start) || 0); }
+
+  /* 위치를 옮기고 진행 막대·시간 표시도 그 위치로 맞춘다. */
+  function seekTo(sec, isStart){
+    sec = Math.max(0, sec || 0);
+    seekTarget = sec;
+    atCueStart = !!isStart || Math.abs(sec - cueStart(curCue())) < 0.75;
+    if(A.readyState >= 1){
+      try{ A.currentTime = sec; }catch(e){}
+    } else {
+      pendingSeek = sec;
+    }
+    syncTime();
+  }
 
   function loadAt(file, sec, loop, key){
     A.loop = !!loop;
@@ -451,12 +469,47 @@
     }
     curSrc = file;
     var go = function(){
-      try{ A.currentTime = Math.max(0, sec || 0); }catch(e){}
+      seekTo(sec, true);
       var p = A.play();
       if(p && p.catch) p.catch(function(){});
+      syncPlay();
     };
     if(A.readyState >= 1) go();
     else A.addEventListener("loadedmetadata", go, {once:true});
+    syncPlay();
+    syncTime();
+  }
+
+  /* 그 순서의 시작 지점에 걸어 두고 재생하지 않는다. */
+  function primeCue(c){
+    if(!c || !c.track) return;
+    var trk = trkFor(c.track), file = trk.file;
+    A.pause();
+    A.loop = !!c.loop;
+    curTrackKey = c.track;
+    if(A.getAttribute("src") !== file){
+      A.src = file;
+      A.load();
+    }
+    curSrc = file;
+    var set = function(){ seekTo(cueStart(c), true); syncPlay(); };
+    if(A.readyState >= 1) set();
+    else A.addEventListener("loadedmetadata", set, {once:true});
+    seekTarget = cueStart(c);
+    atCueStart = true;
+    syncPlay();
+    syncTime();
+  }
+
+  /* 재생 중에 멈추면 그 순서의 시작 지점으로 되돌린다. */
+  function stopToCueStart(){
+    var c = curCue();
+    if(!c || !c.track){ A.pause(); syncPlay(); return; }
+    if(curSrc !== trkFor(c.track).file){ primeCue(c); return; }
+    A.pause();
+    A.loop = !!c.loop;
+    curTrackKey = c.track;
+    seekTo(cueStart(c), true);
     syncPlay();
   }
 
@@ -464,12 +517,14 @@
     var c = curCue();
     if(!c.track) return;
     var trk = trkFor(c.track);
-    loadAt(trk.file, c.start || 0, c.loop, c.track);
+    loadAt(trk.file, cueStart(c), c.loop, c.track);
   }
 
   function syncPlay(){
-    var playing = A.src && !A.paused;
-    playEl.textContent = playing ? "⏸ 정지" : "▶ 음원 틀기";
+    var playing = !!(A.src && !A.paused);
+    playEl.textContent = playing ? "■ 정지" : "▶ 음원 틀기";
+    playEl.setAttribute("aria-label", playing ? "정지하고 이 순서 처음으로" : "음원 틀기");
+    playEl.title = playing ? "정지하고 이 순서 처음으로" : "이 순서 처음부터 재생";
   }
 
   function syncTime(){
@@ -478,7 +533,12 @@
     var trk = key ? DATA.tracks[key] : null;
     var same = !!(trk && curSrc === trk.file);
     var d = (same && isFinite(A.duration) && A.duration > 0) ? A.duration : (trk ? (trk.dur || 0) : 0);
-    var cur = same ? (A.currentTime || 0) : 0;
+    var cur;
+    if(same){
+      cur = (seekTarget != null) ? seekTarget : (A.currentTime || 0);
+    } else {
+      cur = (c && c.track) ? cueStart(c) : 0;   /* 아직 안 걸었으면 그 순서 시작 지점 */
+    }
     fillEl.style.width = (d > 0 ? (cur / d) * 100 : 0) + "%";
     timesEl.textContent = fmt(cur) + " / " + fmt(d);
   }
@@ -486,16 +546,16 @@
   playEl.addEventListener("click", function(){
     var c = curCue();
     if(!c.track) return;
-    if(A.src && !A.paused){
-      A.pause();
-      syncPlay();
-      return;
-    }
-    var finished = A.ended || (c.end && A.currentTime >= c.end - 0.5);
-    if(A.src && !finished && curSrc === trkFor(c.track).file && A.currentTime > 0.3){
+    /* 재생 중이면 일시정지가 아니라 그 순서 시작 지점으로 완전 정지 */
+    if(A.src && !A.paused){ stopToCueStart(); return; }
+    var finished = A.ended || !!(c.end && A.currentTime >= c.end - 0.5);
+    /* 진행 막대로 옮겨 둔 위치가 있으면 거기서 이어서 */
+    if(!finished && !atCueStart && curSrc === trkFor(c.track).file && A.readyState >= 1){
+      seekTarget = null;
       var p = A.play();
       if(p && p.catch) p.catch(function(){});
       syncPlay();
+      syncTime();
       return;
     }
     startCue();
@@ -509,13 +569,8 @@
       if(x.track === c.track && (x.start || 0) === c.jump.at) target = i;
     });
     if(target >= 0){
-      var go = function(){ startCue(); };
-      if(target !== state.idx){
-        state.idx = target;
-        lsSet("xmas_pos_" + state.dept, String(target));
-        render();
-      }
-      go();
+      if(target !== state.idx) select(target);
+      startCue();
       return;
     }
     loadAt(trkFor(c.track).file, c.jump.at, c.loop, c.track);
@@ -532,45 +587,49 @@
     var r = barEl.getBoundingClientRect();
     var ratio = (e.clientX - r.left) / r.width;
     ratio = Math.min(1, Math.max(0, ratio));
-    try{ A.currentTime = ratio * A.duration; }catch(err){}
-    syncTime();
+    seekTo(ratio * A.duration, false);
+    syncPlay();
   });
   barEl.addEventListener("keydown", function(e){
     if(!isFinite(A.duration)) return;
-    if(e.key === "ArrowRight"){ e.preventDefault(); A.currentTime = Math.min(A.duration, A.currentTime + 5); }
-    if(e.key === "ArrowLeft"){ e.preventDefault(); A.currentTime = Math.max(0, A.currentTime - 5); }
+    if(e.key === "ArrowRight"){ e.preventDefault(); seekTo(Math.min(A.duration, (A.currentTime || 0) + 5), false); }
+    if(e.key === "ArrowLeft"){ e.preventDefault(); seekTo(Math.max(0, (A.currentTime || 0) - 5), false); }
   });
 
   A.addEventListener("timeupdate", function(){
     var c = curCue();
+    seekTarget = null;
     if(c && c.end && A.currentTime >= c.end){
       A.pause();
     }
     syncTime();
   });
+  A.addEventListener("seeked", function(){ seekTarget = null; pendingSeek = null; syncTime(); });
   A.addEventListener("play", syncPlay);
   A.addEventListener("pause", syncPlay);
   A.addEventListener("ended", syncPlay);
-  A.addEventListener("loadedmetadata", syncTime);
+  A.addEventListener("loadedmetadata", function(){
+    if(pendingSeek != null){
+      try{ A.currentTime = pendingSeek; }catch(e){}
+      pendingSeek = null;
+    }
+    syncTime();
+  });
 
   /* ── 이동 ── */
-  function stop(){ A.pause(); }
-
   function select(i, save){
-    if(i < 0 || i >= cues().length || i === state.idx) {
-      if(i === state.idx) return;
-      return;
-    }
-    stop();
+    if(i < 0 || i >= cues().length || i === state.idx) return;
+    A.pause();
     curTrackKey = null;
     state.idx = i;
     if(save !== false) lsSet("xmas_pos_" + state.dept, String(i));
     render();
+    primeCue(curCue());   /* 새로 고른 순서의 시작 지점에 대기 */
   }
 
   function setDept(d){
     if(d === state.dept) return;
-    stop();
+    A.pause();
     curTrackKey = null;
     state.dept = d;
     lsSet("xmas_dept", d);
@@ -578,6 +637,7 @@
     state.idx = (isFinite(saved) && saved >= 0 && saved < depts[d].cues.length) ? saved : 0;
     tabs.forEach(function(t){ t.setAttribute("aria-selected", String(t.dataset.dept === d)); });
     render();
+    primeCue(curCue());
   }
 
   listEl.addEventListener("click", function(e){
@@ -609,11 +669,14 @@
     clearTimeout(armTimer);
     resetEl.dataset.armed = "0";
     resetEl.textContent = "처음부터";
-    stop();
+    A.pause();
+    curTrackKey = null;
+    seekTarget = null;
     try{ A.currentTime = 0; }catch(e){}
     lsDel("xmas_pos_" + state.dept);
     state.idx = 0;
     render();
+    primeCue(curCue());
   });
 
   /* ── 시작 ── */
