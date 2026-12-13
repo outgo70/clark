@@ -1070,7 +1070,7 @@
     var on = sw.getAttribute('aria-pressed') !== 'true';
     sw.setAttribute('aria-pressed', on ? 'true' : 'false');
     panel.classList.toggle('diffonly', on);
-    label.textContent = on ? '전체 항목 보기' : '달라진 항목만 보기';
+    label.textContent = on ? '달라진 항목만 보는 중' : '달라진 항목만 보기';
   });
 
   var toTop = document.getElementById('toTop');
