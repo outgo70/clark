@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c111d">
+<meta name="robots" content="noindex, nofollow">
+<title>성탄 전도파티 사회자 음원 큐시트</title>
+<style>
+  @font-face{
+    font-family:"Pretendard Variable";
+    src:url("PretendardVariable.woff2") format("woff2-variations");
+    font-weight:45 920;
+    font-style:normal;
+    font-display:swap;
+  }
+  :root{
+    --fs:19px;
+    --bg:#0c111d;
+    --bg-grad:#17213a;
+    --ink:#f3f5fb;
+    --ink2:#c6cee0;
+    --ink3:#8b96ae;
+    --gold:#f2c25e;
+    --goldink:#1b1508;
+    --line:rgba(255,255,255,.10);
+    --seg:rgba(255,255,255,.06);
+    --segOn:rgba(255,255,255,.15);
+    --sel:rgba(255,255,255,.06);
+    --btn:rgba(255,255,255,.05);
+    --btnhi:rgba(255,255,255,.11);
+    --track:rgba(255,255,255,.15);
+    --quote:rgba(242,194,94,.13);
+    --liveb:rgba(242,194,94,.55);
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#fbf8f1;
+      --bg-grad:#fffdf8;
+      --ink:#141b2b;
+      --ink2:#3d4860;
+      --ink3:#71798b;
+      --gold:#a26504;
+      --goldink:#ffffff;
+      --line:rgba(20,28,46,.13);
+      --seg:rgba(20,28,46,.05);
+      --segOn:#ffffff;
+      --sel:rgba(20,28,46,.05);
+      --btn:rgba(20,28,46,.045);
+      --btnhi:rgba(20,28,46,.1);
+      --track:rgba(20,28,46,.14);
+      --quote:rgba(162,101,4,.12);
+      --liveb:rgba(162,101,4,.45);
+      color-scheme: light;
+    }
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{height:100%; margin:0; max-width:100%; overflow:hidden;}
+  body{
+    background:radial-gradient(130% 70% at 50% -12%, var(--bg-grad) 0%, var(--bg) 58%) no-repeat, var(--bg);
+    color:var(--ink);
+    font-family:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    font-size:var(--fs);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  button{font-family:inherit;}
+
+  .app{height:100dvh; display:flex; flex-direction:column; max-width:1440px; margin:0 auto;}
+
+  /* ── header ── */
+  header{
+    flex:none; display:flex; align-items:center; gap:10px;
+    padding:calc(9px + env(safe-area-inset-top)) 16px 7px;
+  }
+  .tabs{display:flex; gap:2px; background:var(--seg); border-radius:999px; padding:3px;}
+  .tab{
+    border:0; background:transparent; color:var(--ink3); font-size:14.5px; font-weight:700;
+    letter-spacing:-.01em; padding:8px 15px; border-radius:999px; cursor:pointer; white-space:nowrap;
+  }
+  .tab[aria-selected="true"]{background:var(--segOn); color:var(--ink);}
+  .hmeta{margin-left:auto; display:flex; align-items:center; gap:8px;}
+  .pos{font-size:13px; font-weight:700; color:var(--ink3); font-variant-numeric:tabular-nums; letter-spacing:.02em;}
+  .reset{
+    border:0; background:none; color:var(--ink3); font-size:12px; padding:6px 2px; cursor:pointer;
+    letter-spacing:-.01em;
+  }
+  .reset[data-armed="1"]{color:var(--gold);}
+
+  /* ── layout ── */
+  main{flex:1; min-height:0; display:grid; grid-template-columns:1fr;}
+  .list{display:none;}
+
+  .stage{display:flex; flex-direction:column; min-height:0; min-width:0;}
+
+  .stagehead{flex:none; padding:2px 22px 0;}
+  #cueTitle{font-size:19px; font-weight:800; letter-spacing:-.03em; line-height:1.35; margin:0 0 2px;}
+
+  .script{
+    flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+    padding:14px 22px 26px;
+    overscroll-behavior:contain;
+    -webkit-mask-image:linear-gradient(180deg,#000 0, #000 calc(100% - 22px), transparent 100%);
+    mask-image:linear-gradient(180deg,#000 0, #000 calc(100% - 22px), transparent 100%);
+  }
+  .inner{max-width:33em; margin:0 auto;}
+
+  /* ── script typography ── */
+  .blk{margin:0 0 20px;}
+  .blk:last-child{margin-bottom:0;}
+  .who{
+    font-size:12.5px; font-weight:800; letter-spacing:.05em; color:var(--ink3);
+    margin:0 0 3px;
+  }
+  .ln{margin:0;}
+  .ln p{margin:0;}
+
+  .ln.live{
+    padding-left:15px; border-left:3px solid var(--liveb);
+    font-size:calc(var(--fs) + 3px); font-weight:650; line-height:1.68; color:var(--ink);
+    letter-spacing:-.02em;
+  }
+  .ln.live .who{color:var(--gold);}
+
+  .ln.rec{
+    padding-left:15px; border-left:3px solid transparent;
+    font-size:var(--fs); font-weight:450; line-height:1.68; color:var(--ink2);
+  }
+
+  .stage,.note{
+    padding-left:15px; border-left:3px solid transparent;
+    font-size:calc(var(--fs) - 3px); line-height:1.6; color:var(--ink3);
+  }
+  .stage{font-style:normal;}
+  .stage .dot{color:var(--gold); opacity:.7; margin-right:6px;}
+
+  .q{background:var(--quote); border-radius:4px; padding:0 2px; color:var(--ink);}
+  .ans{color:var(--ink3); font-size:.94em;}
+  .cue{color:var(--ink3); font-size:.94em;}
+
+  /* ── lyrics ── */
+  .lyr{margin:26px 0 0; border-top:1px solid var(--line); padding-top:2px;}
+  .lyrbtn{
+    border:0; background:none; color:var(--ink3); font-size:13.5px; font-weight:600;
+    padding:10px 0; cursor:pointer; letter-spacing:-.01em;
+  }
+  .lyrbtn[aria-expanded="true"]{color:var(--gold);}
+  .lyrpanel{display:none; padding:2px 0 6px;}
+  .lyrpanel.open{display:block;}
+  .lyrmeta{font-size:12px; color:var(--ink3); margin:0 0 12px; font-variant-numeric:tabular-nums;}
+  .lyrblock + .lyrblock{margin-top:12px;}
+  .lyrlabel{font-size:11.5px; font-weight:800; letter-spacing:.06em; color:var(--gold); margin:0 0 2px;}
+  .lyrlabel .nt{color:var(--ink3); font-weight:600; letter-spacing:0;}
+  .lyrlines{font-size:calc(var(--fs) - 1px); line-height:1.85; color:var(--ink2);}
+  .lyrlines p{margin:0;}
+  .lyrorder{font-size:12.5px; color:var(--ink3); margin-top:10px; line-height:1.6;}
+
+  /* ── player dock ── */
+  .dock{flex:none; padding:10px 18px 4px; border-top:1px solid var(--line); background:var(--bg);}
+  .dock[hidden]{display:none;}
+  .playrow{display:flex; gap:8px; max-width:33em; margin:0 auto;}
+  .play{
+    flex:1; min-height:60px; border:0; border-radius:15px;
+    background:linear-gradient(180deg,#f7d078 0%, #eeb13d 100%);
+    color:#1b1508; font-size:19px; font-weight:800; letter-spacing:-.01em; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  @media (prefers-color-scheme: light){
+    .play{background:linear-gradient(180deg,#f0bd54 0%, #e2a227 100%); color:#fff;}
+  }
+  .play:active{transform:scale(.995);}
+  .jump{
+    flex:none; min-height:60px; padding:0 15px; border-radius:15px; border:1px solid var(--line);
+    background:transparent; color:var(--ink2); font-size:14.5px; font-weight:700; cursor:pointer;
+    white-space:nowrap;
+  }
+  .jump:active{background:var(--btnhi);}
+  .barwrap{display:flex; align-items:center; gap:10px; padding:9px 2px 2px; max-width:33em; margin:0 auto;}
+  .bar{flex:1; height:4px; border-radius:2px; background:var(--track); overflow:hidden; cursor:pointer; padding:0;}
+  .fill{height:100%; width:0; background:var(--gold); border-radius:2px;}
+  .times{font-size:11.5px; color:var(--ink3); font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .alt{
+    display:block; margin:2px auto 0; border:0; background:none; color:var(--ink3);
+    font-size:12.5px; padding:6px 0; cursor:pointer; text-decoration:underline;
+    text-underline-offset:3px; text-decoration-color:var(--line);
+  }
+  .alt[hidden]{display:none;}
+
+  /* ── prev / next ── */
+  .navrow{
+    flex:none; display:grid; grid-template-columns:1fr 1fr; gap:8px;
+    padding:6px 18px calc(9px + env(safe-area-inset-bottom)); background:var(--bg);
+    max-width:33em; margin:0 auto; width:100%;
+  }
+  .nav{
+    min-height:54px; border-radius:15px; border:1px solid var(--line); background:var(--btn);
+    color:var(--ink); font-size:17px; font-weight:700; letter-spacing:-.01em; cursor:pointer;
+  }
+  .nav:active{background:var(--btnhi);}
+  .nav[disabled]{opacity:.32;}
+
+  /* ── wide (tablet / desktop) ── */
+  @media (min-width:900px){
+    :root{--fs:22px;}
+    header{padding:14px 26px 8px;}
+    .tab{font-size:15px; padding:9px 18px;}
+    .pos{font-size:14px;}
+    main{grid-template-columns:286px 1fr;}
+    .list{
+      display:block; overflow-y:auto; border-right:1px solid var(--line);
+      padding:8px 10px 24px; -webkit-overflow-scrolling:touch;
+    }
+    .li{
+      display:flex; gap:10px; align-items:baseline; width:100%; text-align:left;
+      border:0; background:none; color:var(--ink2); font-size:15px; line-height:1.4;
+      padding:11px 11px; border-radius:10px; cursor:pointer; letter-spacing:-.02em;
+    }
+    .li .n{flex:none; min-width:24px; font-size:12px; font-weight:800; color:var(--ink3); font-variant-numeric:tabular-nums; padding-top:2px;}
+    .li .t{font-weight:650;}
+    .li[aria-current="true"]{background:var(--sel); color:var(--ink);}
+    .li[aria-current="true"] .n{color:var(--gold);}
+    .li:active{background:var(--btnhi);}
+    .stagehead{padding:6px 34px 0;}
+    #cueTitle{font-size:24px;}
+    .script{padding:18px 34px 28px;}
+    .dock{padding:14px 34px 6px;}
+    .navrow{padding:10px 34px calc(14px + env(safe-area-inset-bottom)); max-width:calc(33em + 68px);}
+    .play{min-height:64px; font-size:20px;}
+    .jump{min-height:64px; font-size:15px;}
+    .nav{min-height:56px; font-size:18px;}
+  }
+  @media (min-width:900px) and (min-height:800px){
+    :root{--fs:23px;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="tabs" role="tablist" aria-label="부서 선택">
+      <button class="tab" role="tab" data-dept="goodnews" aria-selected="true">새소식반용</button>
+      <button class="tab" role="tab" data-dept="kindergarten" aria-selected="false">유치원용</button>
+    </div>
+    <div class="hmeta">
+      <span class="pos" id="pos">1 / 12</span>
+      <button class="reset" id="reset" type="button">처음부터</button>
+    </div>
+  </header>
+
+  <main>
+    <nav class="list" id="list" aria-label="진행 순서"></nav>
+
+    <section class="stage">
+      <div class="stagehead"><h1 id="cueTitle"></h1></div>
+      <div class="script" id="script"></div>
+
+      <div class="dock" id="dock" hidden>
+        <div class="playrow">
+          <button class="play" id="play" type="button">▶ 음원 틀기</button>
+          <button class="jump" id="jump" type="button" hidden></button>
+        </div>
+        <div class="barwrap">
+          <div class="bar" id="bar" role="slider" aria-label="재생 위치" tabindex="0"><div class="fill" id="fill"></div></div>
+          <span class="times" id="times">0:00 / 0:00</span>
+        </div>
+        <button class="alt" id="alt" type="button" hidden></button>
+      </div>
+
+      <div class="navrow">
+        <button class="nav" id="prev" type="button">◀ 이전</button>
+        <button class="nav" id="next" type="button">다음 ▶</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<audio id="audio" preload="metadata" playsinline></audio>
+<script>var DATA = {"tracks": {"t1": {"file": "audio-01.mp3", "dur": 90}, "t2": {"file": "audio-02.mp3", "dur": 267}, "t3": {"file": "audio-03.mp3", "dur": 224}, "t4": {"file": "audio-04.mp3", "dur": 166}, "t5": {"file": "audio-05.mp3", "dur": 59}, "t6": {"file": "audio-06.mp3", "dur": 228}, "t7": {"file": "audio-07.mp3", "dur": 39}, "t8": {"file": "audio-08.mp3", "dur": 129}}, "lyrics": {"white": {"meta": "음원 1 · 노래 0:13~1:27", "blocks": [{"label": "1절", "lines": "흰 눈 사이로 썰매를 타고\n달리는 기분 상쾌도 하다\n종이 울려서 장단 맞추니\n흥겨워서 소리 높여 노래 부른다"}, {"label": "후렴", "note": "첫 후렴 앞에만 “헤이!”", "lines": "종소리 울려라 종소리 울려\n우리 썰매 빨리 달려 종소리 울려라\n종소리 울려라 종소리 울려\n기쁜 노래 부르면서 빨리 달리자"}], "order": "1절 → 후렴 → “○○야! 메리 크리스마스!” → 1절 → 후렴 → 마지막 줄 두 번"}, "window": {"meta": "음원 2 · 노래 0:16~2:15", "blocks": [{"lines": "창밖을 보라 창밖을 보라 흰 눈이 내린다\n창밖을 보라 창밖을 보라 찬 겨울이 왔다"}, {"lines": "썰매를 타는 어린애들은 해가는 줄도 모르고\n눈길 위에다 썰매를 깔고 즐겁게 달린다"}, {"lines": "긴긴 해가 다 가고 어둠이 오면\n오색 빛이 찬란한 거리거리에 성탄빛"}, {"lines": "추운 겨울이 다 가기 전에 마음껏 즐기라\n맑고 흰 눈이 새 봄빛 속에 사라지기 전에"}], "order": "가사 한 바퀴 → 간주 15초 → 같은 가사 한 바퀴"}, "magi": {"meta": "음원 3 · 노래 1:56~3:37", "blocks": [{"label": "1절", "lines": "동방박사 세 사람 이상한 별 보고서\n예수님이 나신 걸 알고 기뻐하였네\n뚜벅 뚜벅 뚜벅 뚜벅\n낙타 타고 예수님을 찾아서 간대\n뚜벅 뚜벅 뚜벅 뚜벅\n이상한 별 따라서 간대"}], "order": "1절 한 바퀴 → 간주 → 1절 다시 → “낙타 타고 …”·“이상한 별 따라서 …”가 번갈아 → “뚜벅 뚜벅”으로 끝"}, "birthday": {"meta": "음원 7 · 노래 0:06~0:38", "blocks": [{"lines": "생일 축하합니다\n생일 축하합니다\n사랑하는 예수님\n생일 축하합니다"}], "order": "네 마디 → 간주 → “생일 축하합니다” 두 번 → “사랑하는 예수님 / 생일 축하합니다”"}, "happy": {"meta": "음원 8 · 노래 0:13~2:01", "blocks": [{"lines": "해피 해피 크리스마스 아름다운 크리스마스\n아기 예수님이 태어나신 날\n메리 메리 크리스마스 기다려요 크리스마스\n찬양 소리 크게 울려 퍼지네"}], "order": "1절 네 번 → “찬양 소리 크게 울려 퍼지네” 세 번"}}, "depts": {"goodnews": {"label": "새소식반용", "cues": [{"id": "gn0", "no": "준비", "title": "시작 전 게임 · 컵 트리에 사탕 넣기", "blocks": [{"k": "live", "sp": "진행자", "t": "우리 친구들 모두 모였나요? 그럼 신나게 게임 해 볼까요? 앞에 보이는 컵 트리에 사탕을 던져서 컵에 들어가면 여러분의 것이 되는 거예요. 그런데 보너스 선물이 있어요. 그건 빨간색이 있는 컵에 사탕을 넣으면 하나 더! 사탕을 받아 갈 수 있습니다. 친구들 모두 나오세요."}, {"k": "live", "sp": "진행자", "t": "사탕 3개씩 받고 첫 번째 친구부터 시작해 보겠어요(게임 진행한다)."}], "track": "t8", "start": 0, "loop": true}, {"id": "gn1", "no": "1", "title": "1. 환영", "blocks": [{"k": "live", "sp": "", "t": "와~ 친구들 재미있게 게임을 아주 잘했어요. 우리 함께 크리스마스 캐롤 “흰 눈 사이로”를 불러 봐요. - 함께 손뼉을 치며 부른다."}], "track": "t1", "lyr": "white"}, {"id": "gn2", "no": "2", "title": "2. 인형들과 함께 캐럴 부르기", "blocks": [], "track": "t2", "start": 0, "end": 140, "jump": {"label": "2:20부터", "at": 140}, "lyr": "window"}, {"id": "gn3", "no": "3", "title": "3. 인형 혹은 시각 도입", "blocks": [{"k": "rec", "sp": "민수", "t": "룰루룰루루~ 랄라랄라라~ 야 ~ 생각만 해도 신난다~"}, {"k": "rec", "sp": "수진", "t": "민수야, 무슨 기분 좋은 일 있어?"}, {"k": "rec", "sp": "민수", "t": "하하 수진아, 크리스마스가 다가오고 있잖아! 그래서 난 요즘 기분이 좋아"}, {"k": "rec", "sp": "수진", "t": "아~ 크리스마스? 나도 알지! 크리스마스가 되면 언제나 신나잖아."}, {"k": "rec", "sp": "민수", "t": "그렇지? 수진이 너도 나처럼 기분이 좋지?"}, {"k": "rec", "sp": "수진", "t": "그럼~ 민수야, 그런데 넌 왜 크리스마스가 좋은 거야?"}, {"k": "rec", "sp": "민수", "t": "에이~ 수진아~~ 큰 선물을 받는 날이잖아. 어린이날, 내 생일, 그리고 크리스마스! 하하하 이번엔 무슨 선물 받게 될까? 생각만 해도 기분이 좋아!"}, {"k": "rec", "sp": "수진", "t": "선물? 그것도 좋지만...민수야, 크리스마스의 진짜 주인공이 있는데... 혹시 알고 있니?"}, {"k": "rec", "sp": "민수", "t": "뭐? 진짜 주인공? 선물 받고 파티 하는 날 아니었어?"}, {"k": "rec", "sp": "수진", "t": "히히. 민수야, 오~래 전 태어난 한 아기가 바로 크리스마스의 주인공이야."}, {"k": "rec", "sp": "민수", "t": "아기? 그 아기가 누군데? 왜 그 아기가 크리스마스의 주인공이야?"}, {"k": "rec", "sp": "수진", "t": "오늘 이야기를 통해서 알 수 있어. 같이 들어 볼래? 친구들도 같이 들어 볼까요?"}], "track": "t2", "start": 140}, {"id": "gn4a", "no": "4-1", "title": "4-1. 큰 별 이야기 · 박사들의 여행", "blocks": [{"k": "live", "sp": "해설자", "t": "어두운 밤하늘에 이상한 별 하나가 나타났어요. 그 별은 어디에서 떠올랐는지 알 수 없었지만, 다른 별들과는 달리 아주 크고 빛나는 별이었지요. 그 별은 움직이고 있었어요. 날마다 별을 연구하던 동쪽 나라의 박사들은 이상한 큰 별을 보고서 그 별을 따라가게 되는데 아주 길고 먼~ 여행이었어요."}, {"k": "rec", "sp": "박사 1", "t": "자네들, 모두 여행을 떠날 준비는 됐겠지?"}, {"k": "rec", "sp": "박사 2", "t": "그럼, 아주 긴~여행이 될 테니 우리가 먹을 충분한 음식을 준비했고 낙타들도 배불리 먹여두었지."}, {"k": "rec", "sp": "박사 3", "t": "아주 잘했어. 난 추위로부터 지켜줄 두꺼운 옷을 준비했어."}, {"k": "rec", "sp": "박사 1", "t": "자, 다들 알고 있겠지만 저 별은 우리가 전에 본 적이 없는 이상한 별이야. 예로부터 이런 큰 별이 뜨면 특별한 왕이 태어난다고 했었어."}, {"k": "rec", "sp": "박사 2", "t": "그래, 자네 말이 맞아! 이 특별한 왕을 만날 생각에 너무 기쁘고 떨려서 잠도 안 오더군. 자, 여행을 떠날 준비가 됐으면 어서들 왕께 경배하러 가자고."}, {"k": "rec", "sp": "박사 3", "t": "참, 그런데 자네들 왕께 드릴 선물은 무얼 준비했나? 난 말이지, 특별한 왕께 황금을 드릴 거야."}, {"k": "rec", "sp": "박사 1", "t": "난 특별한 향이 있는 귀한 유향을 가져왔지. 왕께 유향을 드릴 거야."}, {"k": "rec", "sp": "박사 2", "t": "허허, 나도 귀한 것을 준비했지. 바로 아픈 곳을 치료하는 몰약이라네."}, {"k": "rec", "sp": "박사 3", "t": "좋아, 모든 것이 준비된 것 같군. 자, 그럼 어서들 가자고. 저 별을 따라가세."}, {"k": "stage", "sp": "박사 1,2,3", "t": "(서로 가자고 손짓한다.)"}], "track": "t3", "start": 0, "end": 94, "jump": {"label": "1:34부터", "at": 94}}, {"id": "gn4b", "no": "4-2", "title": "4-2. 세 사람 노래·율동 · 하나님의 사랑", "blocks": [{"k": "live", "sp": "해설자", "t": "그런데 여러분! 하늘의 별들은 누가 만드셨을까요? 바로 하나님이 만드셨어요. 하나님은 별뿐만 아니라 온 세상 모든 자연을 만드셨어요. 동물과 물고기도 만드셨고 맛있는 과일과 예쁜 꽃들도 하나님이 만드셨어요. 그리고 사람도 하나님이 만드셨어요."}, {"k": "live", "sp": "해설자", "t": "여러분이 부모님을 통해 이 세상에 태어나게 하신 분이 바로 하나님이세요. 그리고 하나님은 여러분을 무척 사랑하세요. 하나님의 말씀 렘 31:3 “내가 영원한 사랑으로 너를 사랑하기에…” 라고 말씀해요. 하나님은 끝이 없는 사랑으로 여러분을 사랑하세요."}, {"k": "live", "sp": "해설자", "t": "죄가 없고 완전하신 하나님은 하나님이 사시는 아름답고 행복한 하늘나라에 우리의 집도 준비해 두셨어요."}], "track": "t3", "start": 94, "lyr": "magi"}, {"id": "gn4c", "no": "4-3", "title": "4-3. 인형들의 메시지 · 구세주 예수님", "blocks": [{"k": "live", "sp": "해설자", "t": "이렇게 위대하신 하나님이 만드신 큰 별을 따라 동방박사들은 유대 나라로 갔어요. 그리고 그들은 왕궁으로 가서 온 세상을 구원할 구세주이신 왕이 어디서 태어났는지 물어봤어요. 헤롯왕과 신하들은 구세주가 어디서 태어날 것인지 하나님의 말씀인 성경에서 그 답을 찾았어요. 그곳은 바로 베들레헴이었어요."}, {"k": "live", "sp": "해설자", "t": "그런데 친구들, 동방박사들이 찾고 있던 특별한 왕, 구세주는 무슨 뜻일까요? 우리 수진이와 민수를 불러 봐요. 수진아~ 민수야~"}, {"k": "rec", "sp": "민수", "t": "수진아, 난 구세주라는 말이 너무 어려워. 처음 들어봤어."}, {"k": "rec", "sp": "수진", "t": "그래? 내가 설명해 줄게. 구세주는 온 세상 사람들을 자신의 잘못에서 구해 주실 분이라는 말이야."}, {"k": "rec", "sp": "민수", "t": "뭐? 잘못…?? 난 그럼 구세주가 필요하지 않아. 난 잘못한 적 없어. 난 착한 어린이야."}, {"k": "rec", "sp": "수진", "t": "민수야, 잘못한 적 없다고? 너 혹시 친구를 미워하거나 동생이랑 싸우거나 엄마한테 혼난 적 없어?"}, {"k": "rec", "sp": "민수", "t": "음...사실은 수진아, 나 오늘 아침에도 밥 먹기 싫다고 막 떼쓰다가 엄마한테 엄청 혼났어."}, {"k": "rec", "sp": "수진", "t": "그랬구나. 민수야, 우리 모두는 잘못을 해. 이 잘못한 것 때문에 하늘나라에 갈 수 없고 벌을 받아야 해."}, {"k": "rec", "sp": "민수", "t": "뭐라고? 나는 잘못한 건 맞는데… 나 벌 받기는 싫어."}, {"k": "rec", "sp": "수진", "t": "걱정 마, 민수야. 하나님은 우리를 너무나 사랑하셔서 하나님의 아들 예수님을 구세주로 보내주셨어. 한 번도 잘못한 적 없는 예수님이 우리의 잘못을 대신해서 십자가에서 벌 받으셨지."}, {"k": "rec", "sp": "민수", "t": "정말? 예수님이 나를 대신해서 벌 받으셨다고?"}, {"k": "rec", "sp": "수진", "t": "그래. 하지만 예수님은 죽으시고 3일 만에 다시 살아나셨어!"}, {"k": "rec", "sp": "민수", "t": "진짜로? 예수님이 다시 살아나셨어?"}, {"k": "rec", "sp": "수진", "t": "그럼~! 예수님은 지금 하늘나라에 계셔. 예수님을 진심으로 믿으면 우리는 모든 잘못을 용서받고 하늘나라 갈 수 있어. 예수님이 온 세상을 구원하실 구세주, 바로 진짜 왕이야!"}, {"k": "live", "sp": "해설자", "t": "수진이가 말한 것처럼 잘못 즉 죄는 하나님이 기뻐하시지 않는 우리의 생각, 말, 행동이에요. 내 마음대로 안 된다고 짜증내고 나쁜 말을 하고 부모님 말씀에 불순종하고 친구를 미워하고 싸우는 것 등이 죄예요. 우리는 모두 태어날 때부터 죄를 짓고 싶어 하는 마음을 가지고 태어나 자기도 모르게 죄를 지어요."}, {"k": "live", "sp": "해설자", "t": "이 죄를 용서받지 못하면 우리는 영원히 하나님과 멀어져 벌 받는 지옥으로 가게 돼요. 하지만, 우리를 사랑하시는 하나님은 우리 죄를 용서해 주시기 위해 아들 예수님을 보내셨고 우리 대신 십자가에서 벌 받게 하셨어요."}, {"k": "live", "sp": "해설자", "t": "하나님의 말씀 요일 1:7 “그 아들 예수의 피가 우리를 모든 죄에서 깨끗하게 하실 것이요”라고 말씀하고 있어요. 한 번도 죄 짓지 않으신 예수님이 우리 죄 대신 피 흘려 죽어 주셨기 때문에 우리는 죄를 깨끗하게 용서받을 방법이 생긴 거예요."}, {"k": "live", "sp": "해설자", "t": "하나님의 말씀 요 3:36 “아들을 믿는 자에게는 영생이 있고...” 하나님의 아들 예수님이 우리 죄를 위해 죽으시고 다시 살아나신 것을 진심으로 믿으면 하나님은 우리 죄를 용서해 주시고 영원히 하늘나라에서 살 수 있는 영생을 주신다는 말씀이에요. 여러분, 오늘 예수님을 믿을 수 있어요."}, {"k": "live", "sp": "해설자", "t": "모두 눈을 감고 고개를 숙이세요. 예수님을 믿어 죄 용서받고 싶은 친구가 있다면 조용히 손을 들어주세요. 모두 눈을 떠주세요. 손을 든 친구들은 모든 시간이 끝나고 앞으로 나와 선생님을 만나주세요. 어떻게 예수님 믿고 죄 용서받을 수 있는지 하나님의 말씀을 통해 알려주겠습니다."}], "track": "t4", "start": 0}, {"id": "gn4d", "no": "4-4", "title": "4-4. 베들레헴에서 · 경배와 퇴장", "blocks": [{"k": "live", "sp": "해설자", "t": "친구들, 그럼 이제 동방박사들은 어디로 갔을까요? 헤롯왕이 알려준 대로 박사들은 베들레헴으로 떠났어요."}, {"k": "rec", "sp": "박사 1", "t": "어, 우리가 따라갔던 그 별이 다시 나타났어! 어서 따라가 보세."}, {"k": "rec", "sp": "박사 2", "t": "저 별을 따라가면 특별한 왕을 만날 수 있을 거야."}, {"k": "rec", "sp": "박사 3", "t": "얼른 따라가 보자고 [[CUE]]행동: (박사들 걷기, 음향 후렴만)[[/CUE]]"}, {"k": "rec", "sp": "박사 3", "t": "우와~ 저기 봐. 별이 멈췄어!"}, {"k": "rec", "sp": "박사 1", "t": "바로 저곳에 특별한 왕이 계실 거야."}, {"k": "rec", "sp": "박사 2", "t": "그럼 어서 왕께 경배하러 들어가 보세."}, {"k": "live", "sp": "해설자", "t": "그곳에는 아기 예수님이 부모님과 함께 있었어요. 예수님을 만난 동방박사들은 얼마나 기뻤을까요? 동방박사들은 자신들이 준비한 선물인 황금과 유향과 몰약을 예수님께 드렸어요.[[CUE]]행동: (선물드림)[[/CUE]] 박사들은 드디어 구세주로 오신 특별한 왕, 예수님을 만난 거예요!"}, {"k": "live", "sp": "해설자", "t": "박사들은 꿈에 지시를 받아 고향으로 돌아갔어요.[[CUE]]행동: (박사들 퇴장)[[/CUE]] 이 이야기는 예수님이 태어나신 첫 번째 크리스마스에 있었던 이야기예요. 이제 크리스마스의 주인공인 예수님 생일 축하 노래를 불러 봐요."}], "track": "t5", "start": 0}, {"id": "gn5", "no": "5", "title": "5. 예수님 생일축하", "blocks": [{"k": "live", "sp": "", "t": "잘했어요. 이제 선생님이 예수님의 생일을 축하하기 위해 멋진 공연단을 데리고 왔어요. 신나고 멋진 공연을 보게 될 텐데 같이 박수치면서 예수님 생일 축하 공연을 보도록 하겠습니다!"}], "track": "t7", "lyr": "birthday", "alt": {"label": "산타 대사 포함 버전 (음원 6)으로 틀기", "track": "t6", "start": 0}}, {"id": "gn6", "no": "6", "title": "6. 탬버린 축하 공연", "blocks": [{"k": "stage", "sp": "", "t": "시범영상의 노래와 율동에 맞춰 동작을 연습하세요."}], "track": "t8", "lyr": "happy"}, {"id": "gn7", "no": "7", "title": "7. 복습게임", "blocks": [{"k": "live", "sp": "", "t": "신나고 즐거운 복습게임 시간이 돌아왔습니다. 규칙이 있는데 바로 엉!저!삐! 규칙입니다. 엉(엉덩이 떼지 않고), 저(저요 저요 하지 않고), 삐(안 시켰다고 삐지지 않는 거예요) 선생님이 하는 행동을 가장 빨리 따라하는 친구에게 정답을 말할 기회를 주겠어요."}, {"k": "live", "sp": "", "t": "정답을 맞춘 친구는 성탄 케이크를 꾸미고 선물을 받아요."}, {"k": "live", "sp": "", "t": "1) 동방박사들은 무엇을 따라 긴~ 여행을 떠나게 되었나요?(정답: 별)"}, {"k": "live", "sp": "", "t": "2) 우리의 모든 죄로부터 구원해 주실 분이라는 뜻의 단어는?(정답: 구세주)"}, {"k": "live", "sp": "", "t": "3) 그 구세주는 어디에서 태어난다고 하나님의 말씀에 약속되어 있었나요?"}, {"k": "live", "sp": "", "t": "(정답: 베들레헴)"}, {"k": "live", "sp": "", "t": "4) 동방박사들이 아기 예수님께 드린 선물 3가지는? 객관식입니다."}, {"k": "live", "sp": "", "t": "⓵황금과 진주와 반지 ⓶황금과 몰약과 우유 ⓷황금과 유향과 몰약 (정답: 3번)"}, {"k": "live", "sp": "", "t": "★ 오늘 예수님을 믿고 싶다고 손든 친구들은 꼭 선생님을 만나세요!"}, {"k": "live", "sp": "", "t": "5) 우리의 죄를 용서받기 위해서는 누구를 믿어야 하나요?(정답: 예수님)"}]}, {"id": "gn8", "no": "8", "title": "8. 구원상담", "blocks": [{"k": "note", "sp": "", "t": "초청에 응한 어린이들은 반드시 구원 상담을 해 주세요."}, {"k": "note", "sp": "", "t": "도움이 필요하면 전도협회로 문의해 주세요."}, {"k": "note", "sp": "", "t": "간증·사진 나눔과 전도 보고는 어린이전도협회 밴드와 안내받은 전도 보고 구글폼을 이용해 주세요."}]}]}, "kindergarten": {"label": "유치원용", "cues": [{"id": "kg1", "no": "1", "title": "1. 환영 · 흰 눈 사이로", "blocks": [{"k": "live", "sp": "진행", "t": "우리 함께 크리스마스 캐럴을 불러 볼까요? 함께 손뼉을 치며 부른다."}], "track": "t1", "lyr": "white"}, {"id": "kg2", "no": "2", "title": "2. 해피 해피 크리스마스", "blocks": [{"k": "note", "sp": "진행", "t": "미리 부르고 익히면 공연 때 호응이 좋아짐."}], "track": "t8", "lyr": "happy"}, {"id": "kg3", "no": "3", "title": "3. 인형들과 함께 · 창밖을 보라", "blocks": [{"k": "stage", "sp": "", "t": "시범영상의 노래와 율동에 맞춰 동작을 연습하세요."}], "track": "t2", "start": 0, "end": 140, "jump": {"label": "2:20부터", "at": 140}, "lyr": "window"}, {"id": "kg4", "no": "4", "title": "4. 인형 도입 · 민수와 수진", "blocks": [{"k": "rec", "sp": "민수", "t": "룰루룰루루~ 랄랄랄라~ 야~ 생각만 해도 신난다~"}, {"k": "rec", "sp": "수진", "t": "민수야, 무슨 기분 좋은 일 있어?"}, {"k": "rec", "sp": "민수", "t": "하하~ 수진아, 크리스마스가 다가오고 있잖아! 그래서 난 요즘 기분이 좋아."}, {"k": "rec", "sp": "수진", "t": "아~ 크리스마스? 나도 알지! 크리스마스가 되면 언제나 신나잖아."}, {"k": "rec", "sp": "민수", "t": "그렇지? 수진이 너도 나처럼 기분이 좋지?"}, {"k": "rec", "sp": "수진", "t": "그럼~ 민수야, 그런데 넌 왜 크리스마스가 좋은 거야?"}, {"k": "rec", "sp": "민수", "t": "에이~ 수진아~~~ 큰 선물을 받는 날이잖아. 어린이날, 내 생일, 그리고 크리스마스! 하하하. 이번엔 무슨 선물 받게 될까? 생각만 해도 기분이 좋아!"}, {"k": "rec", "sp": "수진", "t": "선물? 그것도 좋지만… 민수야, 크리스마스의 진짜 주인공이 있는데… 혹시 알고 있니?"}, {"k": "rec", "sp": "민수", "t": "뭐? 진짜 주인공? 선물 받고 파티 하는 날 아니었어?"}, {"k": "rec", "sp": "수진", "t": "히히, 민수야, 오래 전 태어난 한 아기가 바로 크리스마스의 주인공이야."}, {"k": "rec", "sp": "민수", "t": "아기? 그 아기가 누군데? 왜 그 아기가 크리스마스의 주인공이야?"}, {"k": "rec", "sp": "수진", "t": "오늘 이야기를 통해서 알 수 있어. 같이 들어 볼래? 친구들도 같이 들어 볼까요?"}], "track": "t2", "start": 140}, {"id": "kg5", "no": "5", "title": "5. 크리스마스 이야기 · 큰 별", "blocks": [{"k": "live", "sp": "해설자", "t": "어두운 밤하늘에 이상한 별 하나가 나타났어요. 그 별은 어디에서 떠올랐는지 알 수 없었지만, 다른 별들과는 달리 아주 크고 빛나는 별이었지요. 그 별은 움직이고 있었어요. 밤마다 별을 연구하던 동쪽 나라의 박사들은 이상한 큰 별을 보고서 그 별을 따라가게 되는데 아주 길고 먼~ 여행이었어요."}]}, {"id": "kg6", "no": "6", "title": "6. 동방박사 대화 · 여행 준비", "blocks": [{"k": "rec", "sp": "박사1", "t": "자네들, 모두 여행을 떠날 준비는 되셨겠지?"}, {"k": "rec", "sp": "박사2", "t": "그럼, 아주 긴~ 여행이 될 테니 우리가 먹을 충분한 음식을 준비했고 낙타들도 배불리 먹여 두었지."}, {"k": "rec", "sp": "박사3", "t": "아주 잘했어. 난 추위로부터 지켜줄 두꺼운 옷을 준비했어."}, {"k": "rec", "sp": "박사1", "t": "자, 다들 알고 있겠지만, 저 별은 우리가 전에 본 적이 없는 이상한 별이야. 예로부터 이런 큰 별이 뜨면 특별한 왕이 태어난다고 했었어."}, {"k": "rec", "sp": "박사2", "t": "그래, 자네 말이 맞아. 이 특별한 왕을 만날 생각에 너무 기쁘고 떨려서 잠도 안 오더군. 자, 여행을 떠날 준비가 됐으면 어서들 왕께 경배하러 가자고."}, {"k": "rec", "sp": "박사3", "t": "그런데 자네들 왕께 드릴 선물은 무얼 준비했나? 난 말이야, 특별한 왕께 황금을 드릴 거야."}, {"k": "rec", "sp": "박사1", "t": "난 특별한 향이 있는 귀한 유향을 가져왔지. 왕께 유향을 드릴 거야."}, {"k": "rec", "sp": "박사2", "t": "허허, 나도 귀한 것을 준비했지. 바로 아픈 곳을 치료하는 몰약이라네."}, {"k": "rec", "sp": "박사3", "t": "좋아. 모두 선물이 준비된 것 같군. 자, 그럼 어서들 가자고. 저 별을 따라가세."}, {"k": "stage", "sp": "박사1·박사2·박사3", "t": "서로 가자고 손짓한다."}], "track": "t3", "start": 0, "end": 94, "jump": {"label": "1:34부터", "at": 94}}, {"id": "kg7", "no": "7", "title": "7. 동방박사 세 사람 · 노래와 율동", "blocks": [{"k": "stage", "sp": "", "t": "시범영상의 노래와 율동에 맞춰 동작을 연습하세요."}], "track": "t3", "start": 94, "lyr": "magi"}, {"id": "kg8", "no": "8", "title": "8. 하나님의 사랑 · 구세주 이야기", "blocks": [{"k": "live", "sp": "해설자", "t": "그런데 여러분! 반짝반짝 빛나는 하늘의 별들은 누가 만드셨을까요? 바로 하나님이 만드셨어요. 하나님은 별뿐 아니라 온 세상 모든 자연을 만드셨어요. 동물들과 물고기도 만드셨고 맛있는 과일과 예쁜 꽃들도 하나님이 만드셨어요. 그리고 사람도 하나님이 만드셨어요. 여러분이 부모님을 통해 이 세상에 태어나게 하신 분이 바로 하나님이세요. 그리고 하나님은 여러분을 무척 사랑하세요. 우리를 너무 사랑하셔서 하나님이 사시는 아름답고 행복한 하늘나라에 우리의 집도 준비해 두셨어요."}, {"k": "live", "sp": "해설자", "t": "이렇게 위대하신 하나님이 만드신 큰 별을 따라 동방박사들은 유대 나라로 갔어요. 그 당시 유대 나라의 왕이었던 헤롯왕을 만나서 물어보기로 했지요. 동방박사들은 왕께 나아가 온 세상을 구원할 구세주이신 왕이 어디서 태어났는지 물어보았어요. 헤롯왕과 신하들은 구세주가 어디서 태어날 것인지 하나님의 말씀인 성경에서 그 답을 찾았어요. 그곳은 바로 베들레헴이었어요. 그런데 친구들, 동방박사들이 찾고 있는 특별한 왕, 구세주는 무슨 뜻일까요? 우리 수진이와 민수를 불러 봐요. 하나, 둘, 셋! 수진아~ 민수야~"}]}, {"id": "kg9", "no": "9", "title": "9. 인형 메시지 · 구세주 예수님", "blocks": [{"k": "rec", "sp": "민수", "t": "수진아, 난 구세주라는 말이 너무 어려워. 처음 들어봤어."}, {"k": "rec", "sp": "수진", "t": "그래? 내가 설명해 줄게. 구세주는 온 세상 사람들을 자신의 잘못에서 구해 주실 분이라는 뜻이야."}, {"k": "rec", "sp": "민수", "t": "뭐? 잘못? 난 그럼 구세주가 필요하지 않아. 난 잘못한 적 없어. 난 착한 어린이야."}, {"k": "rec", "sp": "수진", "t": "민수야, 잘못한 적 없다고? 너 혹시 친구를 미워하거나 동생이랑 싸우거나 엄마한테 혼난 적 없어?"}, {"k": "rec", "sp": "민수", "t": "음… 사실은 수진아, 나 아침에도 밥 먹기 싫다고 막 떼쓰다가 엄마한테 엄청 혼났어."}, {"k": "rec", "sp": "수진", "t": "그랬구나, 우리는 모두 잘못을 한단다. 하나님은 우리의 잘못한 것 때문에 하늘나라에 갈 수 없고 벌을 받아야 해."}, {"k": "rec", "sp": "민수", "t": "뭐라고? 내가 잘못한 건 맞는데, 나 벌 받기는 싫어."}, {"k": "rec", "sp": "수진", "t": "걱정 마, 민수야. 하나님은 우리를 너무나 사랑하셔서 하나님의 아들 예수님을 구세주로 보내주셨어. 한 번도 잘못한 적 없는 예수님이 우리의 잘못을 대신해서 십자가에서 벌 받으셨지."}, {"k": "rec", "sp": "민수", "t": "정말? 예수님이 나를 대신해서 벌 받으셨다고?"}, {"k": "rec", "sp": "수진", "t": "그래, 하지만 예수님은 죽으시고 3일 만에 다시 살아나셨어!"}, {"k": "rec", "sp": "민수", "t": "진짜로? 예수님이 다시 살아나셨어?"}, {"k": "rec", "sp": "수진", "t": "그럼~! 예수님은 지금 하늘나라에 계셔. 예수님을 진심으로 믿으면 우리는 모든 잘못을 용서받고 하늘나라에 갈 수 있어. 예수님이 온 세상을 구원하신 구세주, 바로 진짜 왕이야!"}, {"k": "live", "sp": "해설자", "t": "그래요. 친구들, 예수님이 우리의 잘못을 대신하여 벌 받아 죽으시고 다시 살아나셨어요. 예수님을 진심으로 마음에 믿으면, 우리의 마음에 오셔서 우리의 모든 잘못을 용서해 주시고 우리의 마음을 바꿔 주세요. 그리고 언젠가 아름답고 행복한 하늘나라에 갈 수 있어요. 오늘 예수님을 믿고 마음에 모시고 싶은 친구 있나요? 예수님 믿고 싶은 친구는 두 손을 가슴에 모아주세요. 그리고 선생님을 따라 기도해요."}, {"k": "live", "sp": "기도", "t": "하나님, 저는 잘못을 했어요. 예수님, 나를 위해 벌 받으시고 살아나신 것 믿어요. 내 마음에 오셔서 나의 잘못을 용서해 주세요. 예수님의 이름으로 기도합니다. 아멘."}, {"k": "live", "sp": "해설자", "t": "친구들, 이제 동방박사들은 어디로 갔을까요? 헤롯왕이 알려준 대로 별을 따라 베들레헴에 갔어요."}], "track": "t4", "start": 0}, {"id": "kg10", "no": "10", "title": "10. 동방박사의 경배", "blocks": [{"k": "rec", "sp": "박사1", "t": "아, 우리가 따라갔던 별이 나타났어! 어서 따라가 보세."}, {"k": "rec", "sp": "박사2", "t": "저 별을 따라가면 특별한 왕을 만날 수 있을 거야."}, {"k": "rec", "sp": "박사3", "t": "얼른 가보자고! 박사들 걷기, 음향 후렴만."}, {"k": "rec", "sp": "박사3", "t": "우와~ 저기! 봐, 별이 멈췄어!"}, {"k": "rec", "sp": "박사1", "t": "바로 저곳에 특별한 왕이 계실 거야."}, {"k": "rec", "sp": "박사2", "t": "그럼 어서 함께 경배하러 들어가 보세."}, {"k": "live", "sp": "해설자", "t": "그곳에는 아기 예수님이 부모님과 함께 있었어요. 예수님을 만난 동방박사들은 얼마나 기뻤을까요? 동방박사들은 자신들이 준비한 선물인 황금과 유향과 몰약을 예수님께 드렸어요."}, {"k": "stage", "sp": "진행", "t": "선물 드림."}, {"k": "live", "sp": "해설자", "t": "박사들은 드디어 구세주로 오신 특별한 왕, 예수님을 만난 거예요! 박사들은 천사들의 지시를 받아 고향으로 돌아갔어요."}, {"k": "stage", "sp": "진행", "t": "박사들 퇴장."}, {"k": "live", "sp": "해설자", "t": "이 이야기는 예수님이 태어나신 첫 번째 크리스마스에 있었던 이야기예요."}], "track": "t5", "start": 0}, {"id": "kg11", "no": "11", "title": "11. 예수님 생일 축하 · 산타", "blocks": [{"k": "live", "sp": "해설자", "t": "이제 크리스마스의 주인공인 예수님 생일 축하 노래를 불러 봐요. 자, 그럼 아주 특별한 손님이 오실 거예요."}, {"k": "stage", "sp": "진행", "t": "산타가 케이크를 들고 등장한다."}, {"k": "rec", "sp": "산타", "t": "하하하하 하하 우리 친구들 만나서 반가워요. 크리스마스는 누구의 생일이라고요? 오~ 멋져요. 산타 할아버지 생일 아니고 예수님 생일이에요."}, {"k": "rec", "sp": "산타", "t": "산타 할아버지도 예수님 정말 사랑해요. 예수님 믿어요. 예수님 사랑이 너무나 감사해서 크리스마스에 선물을 나누어 주는 거예요. 크리스마스의 주인공은 바로 예수님이라는 사실을 잊어버리지 마세요. 산타 할아버지가 오면서 예수님 생일을 축하하고 싶어서 멋진 공연단을 데리고 왔답니다. 우리 친구들, 신나고 멋진 공연을 보게 될 텐데 같이 박수 치면서 예수님 생일 축하 공연을 보도록 하겠습니다!"}], "track": "t6", "start": 0, "lyr": "birthday", "alt": {"label": "산타 없이 노래만 (음원 7)로 틀기", "track": "t7", "start": 0}}, {"id": "kg12", "no": "12", "title": "12. 탬버린 축하 공연", "blocks": [{"k": "stage", "sp": "", "t": "시범영상의 노래와 율동에 맞춰 동작을 연습하세요."}], "track": "t8", "lyr": "happy"}, {"id": "kg13", "no": "13", "title": "13. 인사 · 사진 촬영 안내", "blocks": [{"k": "live", "sp": "해설자", "t": "우리 친구들, 멋진 공연을 보여준 우리 선생님들께 박수~~!! 선생님이 시작하면 옆 친구들에게 “메리 크리스마스”라고 인사해요."}, {"k": "live", "sp": "진행", "t": "시작 “메리 크리스마스”, 선생님에게도 시작 “메리 크리스마스”."}, {"k": "live", "sp": "진행", "t": "이제 공연을 마쳤습니다. 선생님들의 인도를 받아 사진을 찍겠습니다!"}]}]}}};</script>
+<script>
+(function(){
+  "use strict";
+
+  var A = document.getElementById("audio");
+  var listEl = document.getElementById("list");
+  var scriptEl = document.getElementById("script");
+  var titleEl = document.getElementById("cueTitle");
+  var posEl = document.getElementById("pos");
+  var resetEl = document.getElementById("reset");
+  var dockEl = document.getElementById("dock");
+  var playEl = document.getElementById("play");
+  var jumpEl = document.getElementById("jump");
+  var altEl = document.getElementById("alt");
+  var barEl = document.getElementById("bar");
+  var fillEl = document.getElementById("fill");
+  var timesEl = document.getElementById("times");
+  var prevEl = document.getElementById("prev");
+  var nextEl = document.getElementById("next");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+
+  var depts = DATA.depts;
+  var state = { dept: "goodnews", idx: 0 };
+  var curSrc = null;
+  var curTrackKey = null;
+
+  function cues(){ return depts[state.dept].cues; }
+  function curCue(){ return cues()[state.idx]; }
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function fmt(t){
+    t = Math.max(0, t || 0);
+    var m = Math.floor(t / 60), s = Math.floor(t % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+  /* ── 본문 렌더 ── */
+  function deco(s){
+    s = esc(s);
+    s = s.replace(/“([^”]*)”/g, '<span class="q">“$1”</span>');
+    s = s.replace(/\(정답:[^)]*\)/g, '<span class="ans">$&</span>');
+    return s;
+  }
+  function inline(t){
+    var out = "", last = 0, m;
+    var re = /\[\[CUE\]\]([\s\S]*?)\[\[\/CUE\]\]/g;
+    while((m = re.exec(t))){
+      out += deco(t.slice(last, m.index));
+      out += '<span class="cue">' + esc(m[1]) + '</span>';
+      last = re.lastIndex;
+    }
+    out += deco(t.slice(last));
+    return out;
+  }
+
+  function blockHtml(b){
+    if(b.k === "live" || b.k === "rec"){
+      return '<div class="blk"><div class="ln ' + b.k + '">'
+           + (b.sp ? '<div class="who">' + esc(b.sp) + '</div>' : '')
+           + '<p>' + inline(b.t) + '</p></div></div>';
+    }
+    var body = inline(b.t);
+    if(b.k === "stage"){
+      var head = "행동 지시" + (b.sp ? " · " + esc(b.sp) : "") + " ";
+      return '<div class="blk"><div class="stage"><span class="dot">▸</span>' + head + body + '</div></div>';
+    }
+    return '<div class="blk"><div class="note">' + body + '</div></div>';
+  }
+
+  function lyricsHtml(id){
+    var L = DATA.lyrics[id];
+    if(!L) return "";
+    var h = '<div class="lyr"><button class="lyrbtn" id="lyrbtn" type="button" aria-expanded="false">가사 보기</button>'
+          + '<div class="lyrpanel" id="lyrpanel">'
+          + '<div class="lyrmeta">' + esc(L.meta) + '</div>';
+    L.blocks.forEach(function(bl){
+      h += '<div class="lyrblock">';
+      if(bl.label){
+        h += '<div class="lyrlabel">' + esc(bl.label)
+           + (bl.note ? ' <span class="nt">· ' + esc(bl.note) + '</span>' : '') + '</div>';
+      }
+      h += '<div class="lyrlines">'
+         + bl.lines.split("\n").map(function(x){ return "<p>" + esc(x) + "</p>"; }).join("")
+         + '</div></div>';
+    });
+    if(L.order) h += '<div class="lyrorder">↻ ' + esc(L.order) + '</div>';
+    h += '</div></div>';
+    return h;
+  }
+
+  function renderList(){
+    var h = "";
+    cues().forEach(function(c, i){
+      h += '<button class="li" type="button" data-i="' + i + '" aria-current="' + (i === state.idx) + '">'
+         + '<span class="n">' + esc(c.no) + '</span>'
+         + '<span class="t">' + esc(c.title) + '</span></button>';
+    });
+    listEl.innerHTML = h;
+    var active = listEl.querySelector('[aria-current="true"]');
+    if(active && active.scrollIntoView){
+      try{ active.scrollIntoView({block:"nearest"}); }catch(e){}
+    }
+  }
+
+  function render(){
+    var c = curCue();
+    posEl.textContent = (state.idx + 1) + " / " + cues().length;
+    titleEl.textContent = c.title;
+
+    var prevSp = null, html = "";
+    c.blocks.forEach(function(b){
+      if(b.k === "live" || b.k === "rec"){
+        if(b.sp){
+          if(b.sp === prevSp){ b = {k:b.k, sp:"", t:b.t}; }
+          prevSp = b.sp || prevSp;
+        }
+      } else {
+        prevSp = null;
+      }
+      html += blockHtml(b);
+    });
+    if(c.lyr) html += lyricsHtml(c.lyr);
+    scriptEl.innerHTML = '<div class="inner">' + html + '</div>';
+    scriptEl.scrollTop = 0;
+
+    var lb = document.getElementById("lyrbtn");
+    if(lb){
+      lb.addEventListener("click", function(){
+        var open = lb.getAttribute("aria-expanded") !== "true";
+        lb.setAttribute("aria-expanded", open ? "true" : "false");
+        lb.textContent = open ? "가사 접기" : "가사 보기";
+        document.getElementById("lyrpanel").classList.toggle("open", open);
+      });
+    }
+
+    renderList();
+    renderDock(c);
+    prevEl.disabled = state.idx <= 0;
+    nextEl.disabled = state.idx >= cues().length - 1;
+  }
+
+  function renderDock(c){
+    if(!c.track){
+      dockEl.hidden = true;
+      return;
+    }
+    dockEl.hidden = false;
+    if(c.jump){
+      jumpEl.hidden = false;
+      jumpEl.textContent = c.jump.label;
+    } else {
+      jumpEl.hidden = true;
+    }
+    if(c.alt){
+      altEl.hidden = false;
+      altEl.textContent = c.alt.label;
+    } else {
+      altEl.hidden = true;
+    }
+    syncPlay();
+    syncTime();
+  }
+
+  /* ── 재생 ── */
+  var trkFor = function(key){ return DATA.tracks[key]; };
+
+  function loadAt(file, sec, loop, key){
+    A.loop = !!loop;
+    curTrackKey = key || curTrackKey;
+    if(A.getAttribute("src") !== file){
+      A.src = file;
+      A.load();
+    }
+    curSrc = file;
+    var go = function(){
+      try{ A.currentTime = Math.max(0, sec || 0); }catch(e){}
+      var p = A.play();
+      if(p && p.catch) p.catch(function(){});
+    };
+    if(A.readyState >= 1) go();
+    else A.addEventListener("loadedmetadata", go, {once:true});
+    syncPlay();
+  }
+
+  function startCue(){
+    var c = curCue();
+    if(!c.track) return;
+    var trk = trkFor(c.track);
+    loadAt(trk.file, c.start || 0, c.loop, c.track);
+  }
+
+  function syncPlay(){
+    var playing = A.src && !A.paused;
+    playEl.textContent = playing ? "⏸ 정지" : "▶ 음원 틀기";
+  }
+
+  function syncTime(){
+    var c = curCue();
+    var key = curTrackKey || (c && c.track) || null;
+    var trk = key ? DATA.tracks[key] : null;
+    var same = !!(trk && curSrc === trk.file);
+    var d = (same && isFinite(A.duration) && A.duration > 0) ? A.duration : (trk ? (trk.dur || 0) : 0);
+    var cur = same ? (A.currentTime || 0) : 0;
+    fillEl.style.width = (d > 0 ? (cur / d) * 100 : 0) + "%";
+    timesEl.textContent = fmt(cur) + " / " + fmt(d);
+  }
+
+  playEl.addEventListener("click", function(){
+    var c = curCue();
+    if(!c.track) return;
+    if(A.src && !A.paused){
+      A.pause();
+      syncPlay();
+      return;
+    }
+    var finished = A.ended || (c.end && A.currentTime >= c.end - 0.5);
+    if(A.src && !finished && curSrc === trkFor(c.track).file && A.currentTime > 0.3){
+      var p = A.play();
+      if(p && p.catch) p.catch(function(){});
+      syncPlay();
+      return;
+    }
+    startCue();
+  });
+
+  jumpEl.addEventListener("click", function(){
+    var c = curCue();
+    if(!c.track || !c.jump) return;
+    var target = -1;
+    cues().forEach(function(x, i){
+      if(x.track === c.track && (x.start || 0) === c.jump.at) target = i;
+    });
+    if(target >= 0){
+      var go = function(){ startCue(); };
+      if(target !== state.idx){
+        state.idx = target;
+        lsSet("xmas_pos_" + state.dept, String(target));
+        render();
+      }
+      go();
+      return;
+    }
+    loadAt(trkFor(c.track).file, c.jump.at, c.loop, c.track);
+  });
+
+  altEl.addEventListener("click", function(){
+    var c = curCue();
+    if(!c.alt) return;
+    loadAt(trkFor(c.alt.track).file, c.alt.start || 0, false, c.alt.track);
+  });
+
+  barEl.addEventListener("click", function(e){
+    if(!isFinite(A.duration) || A.duration <= 0) return;
+    var r = barEl.getBoundingClientRect();
+    var ratio = (e.clientX - r.left) / r.width;
+    ratio = Math.min(1, Math.max(0, ratio));
+    try{ A.currentTime = ratio * A.duration; }catch(err){}
+    syncTime();
+  });
+  barEl.addEventListener("keydown", function(e){
+    if(!isFinite(A.duration)) return;
+    if(e.key === "ArrowRight"){ e.preventDefault(); A.currentTime = Math.min(A.duration, A.currentTime + 5); }
+    if(e.key === "ArrowLeft"){ e.preventDefault(); A.currentTime = Math.max(0, A.currentTime - 5); }
+  });
+
+  A.addEventListener("timeupdate", function(){
+    var c = curCue();
+    if(c && c.end && A.currentTime >= c.end){
+      A.pause();
+    }
+    syncTime();
+  });
+  A.addEventListener("play", syncPlay);
+  A.addEventListener("pause", syncPlay);
+  A.addEventListener("ended", syncPlay);
+  A.addEventListener("loadedmetadata", syncTime);
+
+  /* ── 이동 ── */
+  function stop(){ A.pause(); }
+
+  function select(i, save){
+    if(i < 0 || i >= cues().length || i === state.idx) {
+      if(i === state.idx) return;
+      return;
+    }
+    stop();
+    curTrackKey = null;
+    state.idx = i;
+    if(save !== false) lsSet("xmas_pos_" + state.dept, String(i));
+    render();
+  }
+
+  function setDept(d){
+    if(d === state.dept) return;
+    stop();
+    curTrackKey = null;
+    state.dept = d;
+    lsSet("xmas_dept", d);
+    var saved = parseInt(lsGet("xmas_pos_" + d), 10);
+    state.idx = (isFinite(saved) && saved >= 0 && saved < depts[d].cues.length) ? saved : 0;
+    tabs.forEach(function(t){ t.setAttribute("aria-selected", String(t.dataset.dept === d)); });
+    render();
+  }
+
+  listEl.addEventListener("click", function(e){
+    var li = e.target.closest(".li");
+    if(!li) return;
+    select(parseInt(li.dataset.i, 10));
+  });
+
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){ setDept(t.dataset.dept); });
+  });
+
+  prevEl.addEventListener("click", function(){ select(state.idx - 1); });
+  nextEl.addEventListener("click", function(){ select(state.idx + 1); });
+
+  /* ── 처음부터 (3초 안에 두 번) ── */
+  var armTimer = null;
+  resetEl.addEventListener("click", function(){
+    if(resetEl.dataset.armed !== "1"){
+      resetEl.dataset.armed = "1";
+      resetEl.textContent = "한 번 더 누르면 처음으로";
+      clearTimeout(armTimer);
+      armTimer = setTimeout(function(){
+        resetEl.dataset.armed = "0";
+        resetEl.textContent = "처음부터";
+      }, 3000);
+      return;
+    }
+    clearTimeout(armTimer);
+    resetEl.dataset.armed = "0";
+    resetEl.textContent = "처음부터";
+    stop();
+    try{ A.currentTime = 0; }catch(e){}
+    lsDel("xmas_pos_" + state.dept);
+    state.idx = 0;
+    render();
+  });
+
+  /* ── 시작 ── */
+  var savedDept = lsGet("xmas_dept");
+  if(savedDept && depts[savedDept]) state.dept = savedDept;
+  tabs.forEach(function(t){ t.setAttribute("aria-selected", String(t.dataset.dept === state.dept)); });
+  var savedPos = parseInt(lsGet("xmas_pos_" + state.dept), 10);
+  state.idx = (isFinite(savedPos) && savedPos >= 0 && savedPos < cues().length) ? savedPos : 0;
+  render();
+})();
+</script>
+</body>
+</html>
