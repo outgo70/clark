@@ -459,7 +459,8 @@
   function loadAt(file, sec, loop, key){
     A.loop = !!loop;
     curTrackKey = key || curTrackKey;
-    if(A.getAttribute("src") !== file){
+    /* 한 번 로드에 실패한 음원(A.error)은 소스가 같아도 다시 받아 온다. */
+    if(A.getAttribute("src") !== file || A.error){
       A.src = file;
       A.load();
     }
@@ -483,12 +484,13 @@
     A.pause();
     A.loop = !!c.loop;
     curTrackKey = c.track;
-    if(A.getAttribute("src") !== file){
+    if(A.getAttribute("src") !== file || A.error){
       A.src = file;
       A.load();
     }
     curSrc = file;
-    var set = function(){ seekTo(cueStart(c)); syncPlay(); };
+    /* 메타데이터가 들어온 뒤에도 한 번 더 멈춰 둔다(앞서 실패한 재생 요청이 살아나지 않게). */
+    var set = function(){ A.pause(); seekTo(cueStart(c)); syncPlay(); syncTime(); };
     if(A.readyState >= 1) set();
     else A.addEventListener("loadedmetadata", set, {once:true});
     seekTarget = cueStart(c);
@@ -532,7 +534,7 @@
     if(!c.track) return;
     if(A.src && !A.paused){ A.pause(); syncPlay(); syncTime(); return; }
     var trk = trkFor(c.track);
-    var same = (curSrc === trk.file && A.readyState >= 1);
+    var same = (curSrc === trk.file && A.readyState >= 1 && !A.error);
     var atEnd = !!(c.end && same && A.currentTime >= c.end - 0.05);
     if(same && !atEnd && !A.ended){
       /* 멈춘 위치에서 이어서 재생 */
@@ -558,7 +560,7 @@
     var c = curCue();
     if(!c || !c.track) return;
     var trk = trkFor(c.track);
-    var same = (curSrc === trk.file && A.readyState >= 1);
+    var same = (curSrc === trk.file && A.readyState >= 1 && !A.error);
     var lo = cueStart(c);
     var hi = (same && isFinite(A.duration) && A.duration > 0) ? A.duration : (trk.dur || 0);
     if(c.end && c.end > 0) hi = hi > 0 ? Math.min(hi, c.end) : c.end;
@@ -569,9 +571,9 @@
       A.pause();
       A.loop = !!c.loop;
       curTrackKey = c.track;
-      if(A.getAttribute("src") !== trk.file){ A.src = trk.file; A.load(); }
+      if(A.getAttribute("src") !== trk.file || A.error){ A.src = trk.file; A.load(); }
       curSrc = trk.file;
-      var place = function(){ seekTo(target); syncPlay(); syncTime(); };
+      var place = function(){ A.pause(); seekTo(target); syncPlay(); syncTime(); };
       if(A.readyState >= 1) place();
       else A.addEventListener("loadedmetadata", place, {once:true});
       syncPlay();
