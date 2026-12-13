@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>금곡성결교회 2027년 예산안 (당회 참고용)</title>
+<meta name="theme-color" content="#12224a">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --ink:#111521; --ink2:#3c4354; --gray:#5d6475; --line:#dde1ea; --bg:#eef1f6;
+    --navy:#12224a; --navy2:#1d3468;
+    --up:#a81f16; --up-bg:#fdeae7; --down:#1347ad; --down-bg:#e6eefc;
+    --new:#0f6b2c; --new-bg:#e3f5e8; --same:#5b6472; --same-bg:#eceef3;
+    --fs-name:18px; --fs-amt:21px; --fs-old:15px; --fs-sub:13px; --fs-band:16px;
+    --fs-badge:14px; --fs-total:26px;
+  }
+  body.big{
+    --fs-name:23px; --fs-amt:27px; --fs-old:18px; --fs-sub:16px; --fs-band:21px;
+    --fs-badge:17px; --fs-total:33px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.5; letter-spacing:-0.01em; word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:600px; margin:0 auto; padding:0 0 calc(30px + env(safe-area-inset-bottom));}
+
+  /* ── 상단 고정 바 ── */
+  .top{position:sticky; top:0; z-index:20; background:var(--navy); box-shadow:0 2px 10px rgba(10,20,45,.22);}
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:8px;
+    max-width:600px; margin:0 auto; padding:10px 14px 8px;}
+  .church{color:#fff; font-size:15px; font-weight:800; letter-spacing:-0.02em;}
+  .church small{display:block; color:#c8d4f0; font-size:12px; font-weight:600;}
+  body.big .church{font-size:18px}
+  body.big .church small{font-size:14px}
+  .fsbtn{flex:0 0 auto; border:2px solid #ffd66b; background:#ffd66b; color:#1a2338;
+    font-family:inherit; font-size:15px; font-weight:900; padding:9px 13px; border-radius:12px;
+    cursor:pointer; line-height:1.1; min-height:44px;}
+  .fsbtn:active{transform:scale(.97)}
+  body.big .fsbtn{background:#fff3d1; border-color:#fff3d1}
+
+  .tabs{display:grid; grid-template-columns:repeat(4,1fr); gap:6px;
+    max-width:600px; margin:0 auto; padding:0 10px 10px;}
+  .tabbtn{font-family:inherit; font-size:15px; font-weight:900; letter-spacing:-0.03em;
+    color:#dbe4f7; background:rgba(255,255,255,.10); border:2px solid transparent;
+    border-radius:12px; padding:12px 2px; min-height:48px; cursor:pointer; line-height:1.2;}
+  .tabbtn.on{background:#fff; color:var(--navy); border-color:#fff; box-shadow:0 2px 0 rgba(0,0,0,.15)}
+  body.big .tabbtn{font-size:18px; padding:12px 2px}
+
+  main{max-width:600px; margin:0 auto; padding:14px 12px 74px;}
+  .panel{display:none}
+  .panel.on{display:block}
+  h1{font-size:26px; line-height:1.28; font-weight:900; letter-spacing:-0.04em; margin:6px 0 6px}
+  body.big h1{font-size:32px}
+  .lead{margin:0 0 14px; color:var(--ink2); font-size:15px; font-weight:600}
+  body.big .lead{font-size:18px}
+  h2{font-size:19px; font-weight:900; letter-spacing:-0.03em; margin:26px 0 10px;
+    padding-left:11px; border-left:6px solid var(--navy); line-height:1.3}
+  body.big h2{font-size:24px}
+
+  /* ── 총괄 큰 카드 ── */
+  .big2{display:grid; gap:10px}
+  .bcard{background:#fff; border:1px solid var(--line); border-radius:18px; padding:16px 16px 14px;
+    box-shadow:0 1px 2px rgba(15,25,50,.06)}
+  .bcard .bt{font-size:17px; font-weight:900; color:var(--navy); margin-bottom:8px}
+  body.big .bcard .bt{font-size:21px}
+  .bcard .line{display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 8px}
+  .bcard .from{font-size:16px; color:var(--gray); font-weight:700; text-decoration:line-through}
+  body.big .bcard .from{font-size:19px}
+  .bcard .to{font-size:26px; font-weight:900; letter-spacing:-0.03em}
+  body.big .bcard .to{font-size:32px}
+  .bcard .arw2{font-size:18px; color:var(--gray); font-weight:800}
+  .bcard .btm{margin-top:8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .bal{font-size:13.5px; color:var(--gray); font-weight:700}
+  body.big .bal{font-size:16px}
+
+  /* ── 달라지는 항목 ── */
+  .key{background:#fff; border:1px solid var(--line); border-left:7px solid var(--navy2);
+    border-radius:14px; padding:13px 14px; margin-bottom:9px}
+  .key .krow1{display:flex; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap}
+  .tag{font-size:12.5px; font-weight:900; padding:3px 9px; border-radius:8px; letter-spacing:-0.01em}
+  body.big .tag{font-size:15px}
+  .tag-in{background:#e6eefc; color:#1347ad}
+  .tag-out{background:#fdeae7; color:#a81f16}
+  .key .kname{font-size:18px; font-weight:900; letter-spacing:-0.03em}
+  body.big .key .kname{font-size:23px}
+  .key .kmain{font-size:24px; font-weight:900; letter-spacing:-0.03em; margin:2px 0 3px}
+  body.big .key .kmain{font-size:30px}
+  .key .ksub{font-size:13.5px; color:var(--gray); font-weight:600; line-height:1.45}
+  body.big .key .ksub{font-size:16px}
+
+  /* ── 항목 카드 ── */
+  .note{font-size:13px; color:var(--gray); font-weight:600; margin:2px 2px 10px; line-height:1.5}
+  body.big .note{font-size:15.5px}
+  .item{background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:11px 13px 10px; margin-bottom:7px}
+  .row1{display:flex; align-items:flex-start; justify-content:space-between; gap:8px}
+  .name{font-size:var(--fs-name); font-weight:800; letter-spacing:-0.03em; line-height:1.32;
+    flex:1 1 auto; min-width:0}
+  .badge{flex:0 0 auto; font-size:var(--fs-badge); font-weight:900; letter-spacing:-0.02em;
+    padding:3px 9px; border-radius:9px; white-space:nowrap; margin-top:1px}
+  .badge.up{background:var(--up-bg); color:var(--up)}
+  .badge.down{background:var(--down-bg); color:var(--down)}
+  .badge.new{background:var(--new-bg); color:var(--new)}
+  .badge.same{background:var(--same-bg); color:var(--same)}
+  .row2{display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 7px; margin-top:5px}
+  .grp{display:inline-flex; align-items:baseline; gap:5px; white-space:nowrap}
+  .lbl{font-size:calc(var(--fs-old) - 1px); color:var(--gray); font-weight:800}
+  .old{font-size:var(--fs-old); color:#4a5164; font-weight:700; letter-spacing:-0.02em;
+    text-decoration:line-through; text-decoration-color:#b9bfcc}
+  .arw{font-size:var(--fs-old); color:#8b93a6; font-weight:900}
+  .new{font-size:var(--fs-amt); font-weight:900; letter-spacing:-0.03em; color:#0d1120}
+  .row3{font-size:var(--fs-sub); color:var(--gray); font-weight:600; margin-top:4px; letter-spacing:-0.01em}
+  .band{display:flex; align-items:center; justify-content:space-between; gap:8px;
+    background:#dfe6f3; border-radius:11px; padding:9px 13px; margin:16px 0 8px}
+  .band:first-child{margin-top:4px}
+  .bname{font-size:var(--fs-band); font-weight:900; color:var(--navy); letter-spacing:-0.03em}
+
+  /* ── 합계 카드 ── */
+  .total{background:linear-gradient(160deg,#1b3468,#12224a); color:#fff; border-radius:18px;
+    padding:16px 16px 14px; margin-top:18px; box-shadow:0 3px 10px rgba(12,25,55,.22)}
+  .total .trow1{font-size:17px; font-weight:900; color:#ffe08a; letter-spacing:-0.02em}
+  body.big .total .trow1{font-size:21px}
+  .total .trow2{margin-top:6px}
+  .total .trow3{margin-top:2px}
+  .total .lbl2{font-size:14px; font-weight:800; color:#c3d0ec; margin-right:7px}
+  body.big .total .lbl2{font-size:17px}
+  .total .told{font-size:16px; font-weight:700; color:#c3d0ec; text-decoration:line-through}
+  body.big .total .told{font-size:19px}
+  .total .tnew{font-size:var(--fs-total); font-weight:900; letter-spacing:-0.03em}
+  .total .tsub{margin-top:7px; font-size:13.5px; font-weight:700; color:#c3d0ec}
+  body.big .total .tsub{font-size:16px}
+
+  /* ── 달라진 항목만 보기 스위치 ── */
+  .toolbar{position:sticky; top:var(--stick,104px); z-index:10; background:var(--bg);
+    padding:9px 12px 9px; margin:0 -12px 6px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    box-shadow:0 8px 10px -8px rgba(15,25,50,.25); border-bottom:1px solid #e2e6ef}
+  .switch{display:inline-flex; align-items:center; gap:9px; font-family:inherit;
+    background:#fff; border:2px solid var(--navy); color:var(--navy);
+    font-size:15px; font-weight:900; letter-spacing:-0.02em; padding:10px 14px;
+    border-radius:13px; min-height:48px; cursor:pointer}
+  body.big .switch{font-size:18px}
+  .switch .knob{width:44px; height:26px; border-radius:99px; background:#c3c9d6; position:relative; transition:background .15s}
+  .switch .knob::after{content:""; position:absolute; top:3px; left:3px; width:20px; height:20px;
+    border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.3); transition:left .15s}
+  .switch[aria-pressed="true"]{background:var(--navy); color:#fff}
+  .switch[aria-pressed="true"] .knob{background:#ffd66b}
+  .switch[aria-pressed="true"] .knob::after{left:21px}
+  .cnt{font-size:13px; font-weight:800; color:var(--gray)}
+  body.big .cnt{font-size:16px}
+  #expPanel.diffonly .item.same{display:none}
+  #expPanel.diffonly .band.all-same{display:none}
+  #expPanel.diffonly .item{border-left:5px solid #c9d2e5}
+
+  .foot{margin:22px 2px 0; font-size:12.5px; color:var(--gray); line-height:1.55; font-weight:600}
+  body.big .foot{font-size:15px}
+  #toTop{position:fixed; right:14px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:15;
+    display:none; font-family:inherit; font-size:14px; font-weight:900; color:#fff;
+    background:rgba(18,34,74,.92); border:none; border-radius:99px; padding:12px 16px;
+    min-height:46px; box-shadow:0 3px 10px rgba(10,20,45,.3); cursor:pointer}
+  #toTop.show{display:block}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="topbar">
+    <div class="church">금곡성결교회 2027년 예산안<small>당회 참고용 · 단위: 원</small></div>
+    <button class="fsbtn" id="fsBtn" type="button" aria-pressed="false">글씨 더 크게</button>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="예산안 보기">
+    <button class="tabbtn on" type="button" role="tab" aria-selected="true" data-panel="p-summary">핵심 요약</button>
+    <button class="tabbtn" type="button" role="tab" aria-selected="false" data-panel="p-income">일반 수입</button>
+    <button class="tabbtn" type="button" role="tab" aria-selected="false" data-panel="p-expense">일반 지출</button>
+    <button class="tabbtn" type="button" role="tab" aria-selected="false" data-panel="p-special">특별회계</button>
+  </nav>
+</div>
+
+<main>
+  <section class="panel on" id="p-summary" role="tabpanel">
+    <h1>2027년 예산안<br>한눈에 보기</h1>
+    <p class="lead">2026년 예산과 비교해 무엇이 달라졌는지 큰 글씨로 정리했습니다.</p>
+
+    <div class="big2">
+      <div class="bcard">
+        <div class="bt">일반회계</div>
+        <div class="line"><span class="from">5억6,000만</span><span class="arw2">→</span><span class="to">6억</span></div>
+        <div class="btm"><span class="badge up">+4,000만</span><span class="bal">수입 = 지출 (균형 예산)</span></div>
+      </div>
+      <div class="bcard">
+        <div class="bt">특별회계</div>
+        <div class="line"><span class="from">4억</span><span class="arw2">→</span><span class="to">1억6,400만</span></div>
+        <div class="btm"><span class="badge down">−2억3,600만</span><span class="bal">수입 = 지출 (균형 예산)</span></div>
+      </div>
+    </div>
+
+    <h2>2027년, 이것이 달라집니다</h2>
+      <div class="key">
+        <div class="krow1"><span class="tag tag-in">수입</span><span class="kname">십일조</span></div>
+        <div class="kmain">+3,000만</div>
+        <div class="ksub">3억 → 3억3,000만 · 26년 실적 271,148,200원(90.4%)</div>
+      </div>
+      <div class="key">
+        <div class="krow1"><span class="tag tag-in">수입</span><span class="kname">감사헌금</span></div>
+        <div class="kmain">+2,000만</div>
+        <div class="ksub">8,000만 → 1억 · 26년 실적 83,720,000원(104.7%)</div>
+      </div>
+      <div class="key">
+        <div class="krow1"><span class="tag tag-in">수입</span><span class="kname">주일중식헌금</span></div>
+        <div class="kmain">700만 신설</div>
+        <div class="ksub">26년 예산 없음 → 700만 · 26년 실적 650만</div>
+      </div>
+      <div class="key">
+        <div class="krow1"><span class="tag tag-out">지출</span><span class="kname">교역자 처우 조정</span></div>
+        <div class="kmain">+1,316만</div>
+        <div class="ksub">명절사례금 신설(담임 680만·부목사 60만 등) · 부목사 사례비 +348만 · 전임전도사 +288만 · 담임 −120만</div>
+      </div>
+      <div class="key">
+        <div class="krow1"><span class="tag tag-out">지출</span><span class="kname">사회보험금(전담사역자)</span></div>
+        <div class="kmain">+456만</div>
+        <div class="ksub">744만 → 1,200만 · 26년 실적 6,144,190원(82.6%)</div>
+      </div>
+      <div class="key">
+        <div class="krow1"><span class="tag tag-out">지출</span><span class="kname">장학금</span></div>
+        <div class="kmain">800만 신설</div>
+        <div class="ksub">특별회계 · 26년 예산 없음 → 800만</div>
+      </div>
+      <div class="key">
+        <div class="krow1"><span class="tag tag-out">지출</span><span class="kname">차입금 상환</span></div>
+        <div class="kmain">−2억1,300만</div>
+        <div class="ksub">3억1,300만 → 1억 · 26년 실적 26,436,523원(8.4%)</div>
+      </div>
+
+    <p class="foot">· 특별회계가 줄어든 것은 건축헌금을 3억3,000만에서 5,000만으로 낮추고 차입금 상환을 3억1,300만에서 1억으로 줄인 데 따른 것입니다.<br>
+    · 일반회계 수입에서 특별회계 전입금은 4,200만에서 0으로, 특별회계 지출에서 일반회계 전출금도 4,200만에서 0으로 바뀌었습니다.<br>
+    · 26년 실적은 26년 예산 대비 실제 수입·지출이며, 괄호 안은 사용률입니다.</p>
+  </section>
+
+  <section class="panel" id="p-income" role="tabpanel">
+    <h2>일반회계 수입</h2>
+    <p class="note">18개 항목 · 2026년 5억6,000만 → 2027년 6억 원</p>
+      <div class="item same">
+        <div class="row1"><span class="name">전년이월</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">15,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">15,000,000</strong></span></div>
+        <div class="row3">26년 실적 10,869,066 · 사용률 72.5%</div>
+      </div>
+      <div class="item up">
+        <div class="row1"><span class="name">주일헌금</span><span class="badge up">+900만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">35,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">44,000,000</strong></span></div>
+        <div class="row3">26년 실적 34,101,000 · 사용률 97.4%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">유치부(꿈목장)</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">1,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">1,000,000</strong></span></div>
+        <div class="row3">26년 실적 667,000 · 사용률 66.7%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">유초등부(디모데목장)</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">1,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">1,000,000</strong></span></div>
+        <div class="row3">26년 실적 1,053,000 · 사용률 105.3%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">중고등부(요셉)</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">1,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">1,000,000</strong></span></div>
+        <div class="row3">26년 실적 846,000 · 사용률 84.6%</div>
+      </div>
+      <div class="item new">
+        <div class="row1"><span class="name">청년부(다니엘)</span><span class="badge new">신설</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">1,000,000</strong></span></div>
+        <div class="row3">26년 실적 177,500</div>
+      </div>
+      <div class="item up">
+        <div class="row1"><span class="name">십일조</span><span class="badge up">+3,000만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">300,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">330,000,000</strong></span></div>
+        <div class="row3">26년 실적 271,148,200 · 사용률 90.4%</div>
+      </div>
+      <div class="item up">
+        <div class="row1"><span class="name">감사헌금</span><span class="badge up">+2,000만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">80,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">100,000,000</strong></span></div>
+        <div class="row3">26년 실적 83,720,000 · 사용률 104.7%</div>
+      </div>
+      <div class="item up">
+        <div class="row1"><span class="name">부활절감사헌금</span><span class="badge up">+100만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">9,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">10,000,000</strong></span></div>
+        <div class="row3">26년 실적 8,830,000 · 사용률 98.1%</div>
+      </div>
+      <div class="item up">
+        <div class="row1"><span class="name">맥추감사헌금</span><span class="badge up">+200만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">8,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">10,000,000</strong></span></div>
+        <div class="row3">26년 실적 8,415,000 · 사용률 105.2%</div>
+      </div>
+      <div class="item up">
+        <div class="row1"><span class="name">추수감사헌금</span><span class="badge up">+100만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">15,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">16,000,000</strong></span></div>
+        <div class="row3">26년 실적 12,156,000 · 사용률 81.0%</div>
+      </div>
+      <div class="item up">
+        <div class="row1"><span class="name">성탄감사헌금</span><span class="badge up">+200만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">10,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">12,000,000</strong></span></div>
+        <div class="row3">26년 실적 10,000 · 사용률 0.1%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">선교헌금</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">15,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">15,000,000</strong></span></div>
+        <div class="row3">26년 실적 12,638,000 · 사용률 84.3%</div>
+      </div>
+      <div class="item new">
+        <div class="row1"><span class="name">헌신예배헌금</span><span class="badge new">신설</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">2,000,000</strong></span></div>
+        <div class="row3">26년 실적 1,097,000</div>
+      </div>
+      <div class="item new">
+        <div class="row1"><span class="name">주일중식헌금</span><span class="badge new">신설</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">7,000,000</strong></span></div>
+        <div class="row3">26년 실적 6,500,000</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">잡수익</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">5,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">5,000,000</strong></span></div>
+        <div class="row3">26년 실적 2,953,873 · 사용률 59.1%</div>
+      </div>
+      <div class="item up">
+        <div class="row1"><span class="name">구역헌금</span><span class="badge up">+700만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">23,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">30,000,000</strong></span></div>
+        <div class="row3">26년 실적 24,819,000 · 사용률 107.9%</div>
+      </div>
+      <div class="item down">
+        <div class="row1"><span class="name">전입금(특별회계)</span><span class="badge down">−4,200만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">42,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">0</strong></span></div>
+        <div class="row3">26년 실적 25,000,000 · 사용률 59.5%</div>
+      </div>
+      <div class="total">
+        <div class="trow1"><span>수입계</span></div>
+        <div class="trow2"><span class="lbl2">26년 예산</span><span class="told">560,000,000</span></div>
+        <div class="trow3"><span class="lbl2">27년 예산</span><strong class="tnew">600,000,000</strong></div>
+        <div class="tsub">26년 실적 505,000,639 · 사용률 90.2%</div>
+      </div>
+    <p class="foot">· 26년 실적은 26년 예산 대비 실제 수입 금액이고, 사용률은 실적 ÷ 26년 예산입니다.</p>
+  </section>
+
+  <section class="panel" id="p-expense" role="tabpanel">
+    <h2>일반회계 지출</h2>
+    <div class="toolbar">
+      <button class="switch" id="diffSwitch" type="button" aria-pressed="false">
+        <span class="knob" aria-hidden="true"></span><span class="swlabel">달라진 항목만 보기</span>
+      </button>
+      <span class="cnt" id="diffCnt">바뀐 항목 34개</span>
+    </div>
+    <div id="expPanel">
+      <div class="band"><span class="bname">교역비</span><span class="badge up">+1,316만</span></div>
+      <div class="item down">
+        <div class="row1"><span class="name">담임목사 사례비</span><span class="badge down">−120만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">46,800,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">45,600,000</strong></span></div>
+        <div class="row3">26년 실적 42,836,810 · 사용률 91.5%</div>
+      </div>
+      <div class="item new">
+        <div class="row1"><span class="name">담임목사 명절사례금</span><span class="badge new">신설</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">6,800,000</strong></span></div>
+        <div class="row3">26년 실적 –</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">담임목사 휴가비</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">1,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">1,000,000</strong></span></div>
+        <div class="row3">26년 실적 1,000,000 · 사용률 100.0%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">담임목사 목회연구비</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">6,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">6,000,000</strong></span></div>
+        <div class="row3">26년 실적 5,500,000 · 사용률 91.7%</div>
+      </div>
+      <div class="item up">
+        <div class="row1"><span class="name">부목사 사례비</span><span class="badge up">+348만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">28,920,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">32,400,000</strong></span></div>
+        <div class="row3">26년 실적 24,765,690 · 사용률 85.6%</div>
+      </div>
+      <div class="item new">
+        <div class="row1"><span class="name">부목사 명절사례금</span><span class="badge new">신설</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">600,000</strong></span></div>
+        <div class="row3">26년 실적 –</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">부목사 휴가비</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">200,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">200,000</strong></span></div>
+        <div class="row3">26년 실적 200,000 · 사용률 100.0%</div>
+      </div>
+      <div class="item up">
+        <div class="row1"><span class="name">전임전도사 사례비</span><span class="badge up">+288만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">25,920,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">28,800,000</strong></span></div>
+        <div class="row3">26년 실적 22,264,170 · 사용률 85.9%</div>
+      </div>
+      <div class="item new">
+        <div class="row1"><span class="name">전임전도사 명절사례금</span><span class="badge new">신설</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">400,000</strong></span></div>
+        <div class="row3">26년 실적 –</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">전임전도사 휴가비</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">200,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">200,000</strong></span></div>
+        <div class="row3">26년 실적 200,000 · 사용률 100.0%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">전도사 유초등부</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">18,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">18,000,000</strong></span></div>
+        <div class="row3">26년 실적 16,500,000 · 사용률 91.7%</div>
+      </div>
+      <div class="item new">
+        <div class="row1"><span class="name">전도사 유초등부 명절사례금</span><span class="badge new">신설</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">200,000</strong></span></div>
+        <div class="row3">26년 실적 –</div>
+      </div>
+      <div class="band"><span class="bname">예배부</span><span class="badge up">+20만</span></div>
+      <div class="item same">
+        <div class="row1"><span class="name">유치부 담당사역자</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">3,600,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">3,600,000</strong></span></div>
+        <div class="row3">26년 실적 3,300,000 · 사용률 91.7%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">원로목사</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">24,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">24,000,000</strong></span></div>
+        <div class="row3">26년 실적 22,000,000 · 사용률 91.7%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">심방전도사 담당사역자</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">12,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">12,000,000</strong></span></div>
+        <div class="row3">26년 실적 11,000,000 · 사용률 91.7%</div>
+      </div>
+      <div class="item new">
+        <div class="row1"><span class="name">심방전도사 명절사례금</span><span class="badge new">신설</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">200,000</strong></span></div>
+        <div class="row3">26년 실적 –</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">기관보조비(남·여전도회)</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">2,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">2,000,000</strong></span></div>
+        <div class="row3">26년 실적 –</div>
+      </div>
+      <div class="band"><span class="bname">음악부</span><span class="badge up">+960만</span></div>
+      <div class="item same">
+        <div class="row1"><span class="name">음악부 보조비</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">8,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">8,000,000</strong></span></div>
+        <div class="row3">26년 실적 2,429,960 · 사용률 30.4%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">지휘자 시온찬양대</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">8,400,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">8,400,000</strong></span></div>
+        <div class="row3">26년 실적 7,700,000 · 사용률 91.7%</div>
+      </div>
+      <div class="item new">
+        <div class="row1"><span class="name">지휘자 카리스찬양대</span><span class="badge new">신설</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">4,800,000</strong></span></div>
+        <div class="row3">26년 실적 –</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">반주자 2부예배</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">4,800,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">4,800,000</strong></span></div>
+        <div class="row3">26년 실적 4,400,000 · 사용률 91.7%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">반주자 1·2·3부 오르간</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">6,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">6,000,000</strong></span></div>
+        <div class="row3">26년 실적 5,500,000 · 사용률 91.7%</div>
+      </div>
+      <div class="item up">
+        <div class="row1"><span class="name">반주자 2부 찬양</span><span class="badge up">+120만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">1,200,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">2,400,000</strong></span></div>
+        <div class="row3">26년 실적 1,100,000 · 사용률 91.7%</div>
+      </div>
+      <div class="item up">
+        <div class="row1"><span class="name">반주자 수요예배</span><span class="badge up">+120만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">1,200,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">2,400,000</strong></span></div>
+        <div class="row3">26년 실적 1,100,000 · 사용률 91.7%</div>
+      </div>
+      <div class="item up">
+        <div class="row1"><span class="name">반주자 새벽기도회</span><span class="badge up">+120만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">2,400,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">3,600,000</strong></span></div>
+        <div class="row3">26년 실적 2,200,000 · 사용률 91.7%</div>
+      </div>
+      <div class="item up">
+        <div class="row1"><span class="name">반주자 1부</span><span class="badge up">+120만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">1,200,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">2,400,000</strong></span></div>
+        <div class="row3">26년 실적 1,100,000 · 사용률 91.7%</div>
+      </div>
+      <div class="band"><span class="bname">교육부</span><span class="badge up">+100만</span></div>
+      <div class="item same">
+        <div class="row1"><span class="name">교육부보조비 유치부</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">5,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">5,000,000</strong></span></div>
+        <div class="row3">26년 실적 4,000,000 · 사용률 80.0%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">교육부보조비 유초등부</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">8,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">8,000,000</strong></span></div>
+        <div class="row3">26년 실적 6,500,000 · 사용률 81.3%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">교육부보조비 중고등부</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">4,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">4,000,000</strong></span></div>
+        <div class="row3">26년 실적 4,000,000 · 사용률 100.0%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">교육부보조비 청년부</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">4,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">4,000,000</strong></span></div>
+        <div class="row3">26년 실적 3,050,000 · 사용률 76.3%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">교사교육비</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">2,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">2,000,000</strong></span></div>
+        <div class="row3">26년 실적 677,000 · 사용률 33.9%</div>
+      </div>
+      <div class="item up">
+        <div class="row1"><span class="name">노인대학 운영비·강사비</span><span class="badge up">+100만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">4,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">5,000,000</strong></span></div>
+        <div class="row3">26년 실적 4,000,000 · 사용률 100.0%</div>
+      </div>
+      <div class="band"><span class="bname">친교행사부</span><span class="badge up">+200만</span></div>
+      <div class="item up">
+        <div class="row1"><span class="name">행사팀 행사비</span><span class="badge up">+200만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">18,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">20,000,000</strong></span></div>
+        <div class="row3">26년 실적 20,455,420 · 사용률 113.6%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">새신자양육팀 교육비</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">2,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">2,000,000</strong></span></div>
+        <div class="row3">26년 실적 1,000,000 · 사용률 50.0%</div>
+      </div>
+      <div class="band all-same"><span class="bname">봉사구제부</span><span class="badge same">동일</span></div>
+      <div class="item same">
+        <div class="row1"><span class="name">주방팀 조리원</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">9,600,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">9,600,000</strong></span></div>
+        <div class="row3">26년 실적 6,270,000 · 사용률 65.3%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">봉사부보조비 운영비</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">2,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">2,000,000</strong></span></div>
+        <div class="row3">26년 실적 –</div>
+      </div>
+      <div class="band"><span class="bname">사무비</span><span class="badge up">+120만</span></div>
+      <div class="item same">
+        <div class="row1"><span class="name">도서광고비</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">2,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">2,000,000</strong></span></div>
+        <div class="row3">26년 실적 –</div>
+      </div>
+      <div class="item up">
+        <div class="row1"><span class="name">회계원</span><span class="badge up">+120만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">2,400,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">3,600,000</strong></span></div>
+        <div class="row3">26년 실적 2,200,000 · 사용률 91.7%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">사무비</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">10,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">10,000,000</strong></span></div>
+        <div class="row3">26년 실적 8,544,815 · 사용률 85.4%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">인쇄비</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">3,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">3,000,000</strong></span></div>
+        <div class="row3">26년 실적 1,020,000 · 사용률 34.0%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">활동비(담임목사)</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">6,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">6,000,000</strong></span></div>
+        <div class="row3">26년 실적 4,503,256 · 사용률 75.1%</div>
+      </div>
+      <div class="band all-same"><span class="bname">교역자 연금</span><span class="badge same">동일</span></div>
+      <div class="item same">
+        <div class="row1"><span class="name">담임목사</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">1,008,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">1,008,000</strong></span></div>
+        <div class="row3">26년 실적 814,000 · 사용률 80.8%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">부목사</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">888,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">888,000</strong></span></div>
+        <div class="row3">26년 실적 770,000 · 사용률 86.7%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">전임전도사</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">624,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">624,000</strong></span></div>
+        <div class="row3">26년 실적 517,000 · 사용률 82.9%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">퇴직적립금(전담사역자)</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">10,800,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">10,800,000</strong></span></div>
+        <div class="row3">26년 실적 9,350,880 · 사용률 86.6%</div>
+      </div>
+      <div class="item up">
+        <div class="row1"><span class="name">사회보험금(전담사역자)</span><span class="badge up">+456만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">7,440,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">12,000,000</strong></span></div>
+        <div class="row3">26년 실적 6,144,190 · 사용률 82.6%</div>
+      </div>
+      <div class="band all-same"><span class="bname">식대비</span><span class="badge same">동일</span></div>
+      <div class="item same">
+        <div class="row1"><span class="name">교역자 / 봉사자</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">10,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">10,000,000</strong></span></div>
+        <div class="row3">26년 실적 7,766,360 · 사용률 77.7%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">주일식대·노인대학</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">15,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">15,000,000</strong></span></div>
+        <div class="row3">26년 실적 15,363,420 · 사용률 102.4%</div>
+      </div>
+      <div class="band"><span class="bname">사택임차료</span><span class="badge down">−600만</span></div>
+      <div class="item up">
+        <div class="row1"><span class="name">담임목사</span><span class="badge up">+240만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">16,800,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">19,200,000</strong></span></div>
+        <div class="row3">26년 실적 15,800,000 · 사용률 94.0%</div>
+      </div>
+      <div class="item down">
+        <div class="row1"><span class="name">부목사</span><span class="badge down">−120만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">8,400,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">7,200,000</strong></span></div>
+        <div class="row3">26년 실적 6,359,101 · 사용률 75.7%</div>
+      </div>
+      <div class="item down">
+        <div class="row1"><span class="name">전임전도사</span><span class="badge down">−720만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">7,200,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">0</strong></span></div>
+        <div class="row3">26년 실적 6,600,000 · 사용률 91.7%</div>
+      </div>
+      <div class="band"><span class="bname">사택관리비</span><span class="badge down">−240만</span></div>
+      <div class="item same">
+        <div class="row1"><span class="name">담임목사</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">4,200,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">4,200,000</strong></span></div>
+        <div class="row3">26년 실적 3,339,670 · 사용률 79.5%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">부목사</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">3,600,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">3,600,000</strong></span></div>
+        <div class="row3">26년 실적 3,300,000 · 사용률 91.7%</div>
+      </div>
+      <div class="item down">
+        <div class="row1"><span class="name">전임전도사</span><span class="badge down">−240만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">2,400,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">0</strong></span></div>
+        <div class="row3">26년 실적 2,200,000 · 사용률 91.7%</div>
+      </div>
+      <div class="band"><span class="bname">차량유지비</span><span class="badge up">+152만</span></div>
+      <div class="item up">
+        <div class="row1"><span class="name">유류대</span><span class="badge up">+200만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">8,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">10,000,000</strong></span></div>
+        <div class="row3">26년 실적 8,320,074 · 사용률 104.0%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">수리비</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">3,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">3,000,000</strong></span></div>
+        <div class="row3">26년 실적 2,813,500 · 사용률 93.8%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">차량보험료</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">4,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">4,000,000</strong></span></div>
+        <div class="row3">26년 실적 3,532,110 · 사용률 88.3%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">통행료</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">1,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">1,000,000</strong></span></div>
+        <div class="row3">26년 실적 916,300 · 사용률 91.6%</div>
+      </div>
+      <div class="item down">
+        <div class="row1"><span class="name">차량할부금(카니발)</span><span class="badge down">−48만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">8,520,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">8,040,000</strong></span></div>
+        <div class="row3">26년 실적 7,385,510 · 사용률 86.7%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">주차료</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">200,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">200,000</strong></span></div>
+        <div class="row3">26년 실적 55,800 · 사용률 27.9%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">수선비</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">10,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">10,000,000</strong></span></div>
+        <div class="row3">26년 실적 9,129,000 · 사용률 91.3%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">비품비</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">10,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">10,000,000</strong></span></div>
+        <div class="row3">26년 실적 5,270,910 · 사용률 52.7%</div>
+      </div>
+      <div class="band all-same"><span class="bname">소모품비</span><span class="badge same">동일</span></div>
+      <div class="item same">
+        <div class="row1"><span class="name">소모품비</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">8,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">8,000,000</strong></span></div>
+        <div class="row3">26년 실적 5,888,728 · 사용률 73.6%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">등유비</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">1,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">1,000,000</strong></span></div>
+        <div class="row3">26년 실적 203,000 · 사용률 20.3%</div>
+      </div>
+      <div class="band all-same"><span class="bname">시설관리비</span><span class="badge same">동일</span></div>
+      <div class="item same">
+        <div class="row1"><span class="name">엘리베이터관리비</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">1,320,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">1,320,000</strong></span></div>
+        <div class="row3">26년 실적 1,352,120 · 사용률 102.4%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">소방안전관리비</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">1,560,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">1,560,000</strong></span></div>
+        <div class="row3">26년 실적 1,430,000 · 사용률 91.7%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">청소용역</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">4,800,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">4,800,000</strong></span></div>
+        <div class="row3">26년 실적 498,000 · 사용률 10.4%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">화재보험료</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">8,400,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">8,400,000</strong></span></div>
+        <div class="row3">26년 실적 7,700,000 · 사용률 91.7%</div>
+      </div>
+      <div class="band"><span class="bname">공과금</span><span class="badge up">+180만</span></div>
+      <div class="item same">
+        <div class="row1"><span class="name">상하수도료</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">1,200,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">1,200,000</strong></span></div>
+        <div class="row3">26년 실적 1,379,340 · 사용률 114.9%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">케이블·인터넷·전화</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">2,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">2,000,000</strong></span></div>
+        <div class="row3">26년 실적 725,426 · 사용률 36.3%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">국세·지방세</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">2,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">2,000,000</strong></span></div>
+        <div class="row3">26년 실적 1,576,460 · 사용률 78.8%</div>
+      </div>
+      <div class="item up">
+        <div class="row1"><span class="name">기기임차료</span><span class="badge up">+30만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">3,400,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">3,700,000</strong></span></div>
+        <div class="row3">26년 실적 3,079,075 · 사용률 90.6%</div>
+      </div>
+      <div class="item up">
+        <div class="row1"><span class="name">이동전화</span><span class="badge up">+10만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">1,700,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">1,800,000</strong></span></div>
+        <div class="row3">26년 실적 1,512,030 · 사용률 88.9%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">도시가스비</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">8,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">8,000,000</strong></span></div>
+        <div class="row3">26년 실적 4,063,510 · 사용률 50.8%</div>
+      </div>
+      <div class="item up">
+        <div class="row1"><span class="name">전기료</span><span class="badge up">+140만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">14,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">15,400,000</strong></span></div>
+        <div class="row3">26년 실적 15,243,480 · 사용률 108.9%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">강사비(초청강사)</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">5,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">5,000,000</strong></span></div>
+        <div class="row3">26년 실적 2,000,000 · 사용률 40.0%</div>
+      </div>
+      <div class="band all-same"><span class="bname">전도부</span><span class="badge same">동일</span></div>
+      <div class="item same">
+        <div class="row1"><span class="name">운영비</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">2,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">2,000,000</strong></span></div>
+        <div class="row3">26년 실적 1,427,000 · 사용률 71.4%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">새소식반</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">4,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">4,000,000</strong></span></div>
+        <div class="row3">26년 실적 3,145,500 · 사용률 78.6%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">심방팀(개업·이사·병원 심방비)</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">5,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">5,000,000</strong></span></div>
+        <div class="row3">26년 실적 1,851,000 · 사용률 37.0%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">경조팀(결혼·출산·장례)</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">5,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">5,000,000</strong></span></div>
+        <div class="row3">26년 실적 3,600,000 · 사용률 72.0%</div>
+      </div>
+      <div class="band"><span class="bname">국내선교비</span><span class="badge up">+300만</span></div>
+      <div class="item down">
+        <div class="row1"><span class="name">경목회·아주선교</span><span class="badge down">−60만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">1,800,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">1,200,000</strong></span></div>
+        <div class="row3">26년 실적 1,650,000 · 사용률 91.7%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">활천사</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">540,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">540,000</strong></span></div>
+        <div class="row3">26년 실적 315,000 · 사용률 58.3%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">외국인선교회</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">1,200,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">1,200,000</strong></span></div>
+        <div class="row3">26년 실적 1,100,000 · 사용률 91.7%</div>
+      </div>
+      <div class="item new">
+        <div class="row1"><span class="name">어린이전도협회</span><span class="badge new">신설</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">1,200,000</strong></span></div>
+        <div class="row3">26년 실적 –</div>
+      </div>
+      <div class="item new">
+        <div class="row1"><span class="name">조은교회</span><span class="badge new">신설</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">1,200,000</strong></span></div>
+        <div class="row3">26년 실적 –</div>
+      </div>
+      <div class="item new">
+        <div class="row1"><span class="name">만남교회</span><span class="badge new">신설</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">1,200,000</strong></span></div>
+        <div class="row3">26년 실적 –</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">미단시티교회</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">1,200,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">1,200,000</strong></span></div>
+        <div class="row3">26년 실적 1,100,000 · 사용률 91.7%</div>
+      </div>
+      <div class="band"><span class="bname">해외선교비</span><span class="badge up">+60만</span></div>
+      <div class="item same">
+        <div class="row1"><span class="name">베트남·시드니·인도네시아</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">6,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">6,000,000</strong></span></div>
+        <div class="row3">26년 실적 4,928,800 · 사용률 82.1%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">베트남미래선교</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">1,200,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">1,200,000</strong></span></div>
+        <div class="row3">26년 실적 1,100,000 · 사용률 91.7%</div>
+      </div>
+      <div class="item new">
+        <div class="row1"><span class="name">베트남선교(조성옥목사)</span><span class="badge new">신설</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">600,000</strong></span></div>
+        <div class="row3">26년 실적 –</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">김주현선교사</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">1,200,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">1,200,000</strong></span></div>
+        <div class="row3">26년 실적 1,100,000 · 사용률 91.7%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">선교후원금(서지방회·교단총회 외)</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">8,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">8,000,000</strong></span></div>
+        <div class="row3">26년 실적 5,109,720 · 사용률 63.9%</div>
+      </div>
+      <div class="band"><span class="bname">상회비</span><span class="badge up">+70만</span></div>
+      <div class="item up">
+        <div class="row1"><span class="name">교단총회비</span><span class="badge up">+70만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">14,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">14,700,000</strong></span></div>
+        <div class="row3">26년 실적 12,944,000 · 사용률 92.5%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">인천서지방회비</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">6,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">6,000,000</strong></span></div>
+        <div class="row3">26년 실적 10,008,000 · 사용률 166.8%</div>
+      </div>
+      <div class="item down">
+        <div class="row1"><span class="name">예비비</span><span class="badge down">−294만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">23,560,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">20,620,000</strong></span></div>
+        <div class="row3">26년 실적 21,242,400 · 사용률 90.2%</div>
+      </div>
+      <div class="item new">
+        <div class="row1"><span class="name">전출금(특별회계)</span><span class="badge new">신설</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">12,000,000</strong></span></div>
+        <div class="row3">26년 실적 13,000,000</div>
+      </div>
+    </div>
+      <div class="total">
+        <div class="trow1"><span>지출계</span></div>
+        <div class="trow2"><span class="lbl2">26년 예산</span><span class="told">560,000,000</span></div>
+        <div class="trow3"><span class="lbl2">27년 예산</span><strong class="tnew">600,000,000</strong></div>
+        <div class="tsub">26년 실적 487,337,535 · 사용률 87.0%</div>
+      </div>
+    <p class="foot">· 과목(교역비·음악부 등)별로 묶었고, 과목 이름 옆 표시는 그 과목 합계의 증감입니다.<br>
+    · 26년 실적은 26년 예산 대비 실제 지출 금액이고, 사용률은 실적 ÷ 26년 예산입니다.</p>
+  </section>
+
+  <section class="panel" id="p-special" role="tabpanel">
+    <h2>특별회계 수입</h2>
+    <p class="note">17개 항목 · 2026년 4억 → 2027년 1억6,400만 원</p>
+      <div class="item down">
+        <div class="row1"><span class="name">전년이월</span><span class="badge down">−600만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">19,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">13,000,000</strong></span></div>
+        <div class="row3">26년 실적 2,454,593 · 사용률 12.9%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">목적헌금</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">10,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">10,000,000</strong></span></div>
+        <div class="row3">26년 실적 13,945,000 · 사용률 139.5%</div>
+      </div>
+      <div class="item new">
+        <div class="row1"><span class="name">부흥회헌금</span><span class="badge new">신설</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">8,000,000</strong></span></div>
+        <div class="row3">26년 실적 –</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">신년헌금</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">10,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">10,000,000</strong></span></div>
+        <div class="row3">26년 실적 7,669,000 · 사용률 76.7%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">심방헌금</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">5,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">5,000,000</strong></span></div>
+        <div class="row3">26년 실적 5,880,000 · 사용률 117.6%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">일천번제</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">6,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">6,000,000</strong></span></div>
+        <div class="row3">26년 실적 6,360,000 · 사용률 106.0%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">임직헌금</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">0</strong></span></div>
+        <div class="row3">26년 실적 –</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">잡수입</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">0</strong></span></div>
+        <div class="row3">26년 실적 1,549</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">장학구제헌금</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">5,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">5,000,000</strong></span></div>
+        <div class="row3">26년 실적 3,286,000 · 사용률 65.7%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">창립감사헌금</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">5,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">5,000,000</strong></span></div>
+        <div class="row3">26년 실적 4,732,000 · 사용률 94.6%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">요양원후원헌금</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">10,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">10,000,000</strong></span></div>
+        <div class="row3">26년 실적 458,000 · 사용률 4.6%</div>
+      </div>
+      <div class="item new">
+        <div class="row1"><span class="name">전입금(일반회계)</span><span class="badge new">신설</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">12,000,000</strong></span></div>
+        <div class="row3">26년 실적 28,000,000</div>
+      </div>
+      <div class="item down">
+        <div class="row1"><span class="name">건축헌금(리모델링 작정헌금)</span><span class="badge down">−2억8,000만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">330,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">50,000,000</strong></span></div>
+        <div class="row3">26년 실적 38,589,000 · 사용률 11.7%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">대출금(2025-리모델링)</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">0</strong></span></div>
+        <div class="row3">26년 실적 –</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">대출금(2024)</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">0</strong></span></div>
+        <div class="row3">26년 실적 –</div>
+      </div>
+      <div class="item new">
+        <div class="row1"><span class="name">오병이어헌금</span><span class="badge new">신설</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">30,000,000</strong></span></div>
+        <div class="row3">26년 실적 14,981,000</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">교단환입금</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">0</strong></span></div>
+        <div class="row3">26년 실적 –</div>
+      </div>
+      <div class="total">
+        <div class="trow1"><span>수입계</span></div>
+        <div class="trow2"><span class="lbl2">26년 예산</span><span class="told">400,000,000</span></div>
+        <div class="trow3"><span class="lbl2">27년 예산</span><strong class="tnew">164,000,000</strong></div>
+        <div class="tsub">26년 실적 126,356,142</div>
+      </div>
+    <h2>특별회계 지출</h2>
+    <p class="note">12개 항목 · 2026년 4억 → 2027년 1억6,400만 원 (구제비 360만 반영)</p>
+      <div class="item down">
+        <div class="row1"><span class="name">차입금 상환</span><span class="badge down">−2억1,300만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">313,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">100,000,000</strong></span></div>
+        <div class="row3">26년 실적 26,436,523 · 사용률 8.4%</div>
+      </div>
+      <div class="item up">
+        <div class="row1"><span class="name">차입금 이자</span><span class="badge up">+20만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">25,200,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">25,400,000</strong></span></div>
+        <div class="row3">26년 실적 18,432,129 · 사용률 73.1%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">목적헌금</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">10,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">10,000,000</strong></span></div>
+        <div class="row3">26년 실적 6,800,000 · 사용률 68.0%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">장학헌금</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">5,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">5,000,000</strong></span></div>
+        <div class="row3">26년 실적 3,186,000 · 사용률 63.7%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">비전센터 수리비</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">0</strong></span></div>
+        <div class="row3">26년 실적 –</div>
+      </div>
+      <div class="item down">
+        <div class="row1"><span class="name">전출금(일반회계로)</span><span class="badge down">−4,200만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">42,000,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">0</strong></span></div>
+        <div class="row3">26년 실적 25,000,000 · 사용률 59.5%</div>
+      </div>
+      <div class="item new">
+        <div class="row1"><span class="name">전출금(장학헌금통장으로)</span><span class="badge new">신설</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">12,000,000</strong></span></div>
+        <div class="row3">26년 실적 –</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">교회수리비(성전개보수비)</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">0</strong></span></div>
+        <div class="row3">26년 실적 31,121,000</div>
+      </div>
+      <div class="item new">
+        <div class="row1"><span class="name">장학금</span><span class="badge new">신설</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">8,000,000</strong></span></div>
+        <div class="row3">26년 실적 –</div>
+      </div>
+      <div class="item down">
+        <div class="row1"><span class="name">구제비</span><span class="badge down">−120만</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">4,800,000</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">3,600,000</strong></span></div>
+        <div class="row3">26년 실적 3,300,000 · 사용률 68.8%</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">구제헌금</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">0</strong></span></div>
+        <div class="row3">26년 실적 300,000</div>
+      </div>
+      <div class="item same">
+        <div class="row1"><span class="name">지급수수료</span><span class="badge same">동일</span></div>
+        <div class="row2"><span class="grp"><span class="lbl">26년</span><span class="old">0</span></span><span class="arw">→</span><span class="grp"><span class="lbl">27년</span><strong class="new">0</strong></span></div>
+        <div class="row3">26년 실적 1,054,980</div>
+      </div>
+      <div class="total">
+        <div class="trow1"><span>지출계</span></div>
+        <div class="trow2"><span class="lbl2">26년 예산</span><span class="told">400,000,000</span></div>
+        <div class="trow3"><span class="lbl2">27년 예산</span><strong class="tnew">164,000,000</strong></div>
+        <div class="tsub">26년 실적 115,630,632</div>
+      </div>
+    <p class="foot">· 특별회계는 2027년 수입과 지출이 1억6,400만 원으로 같습니다(구제비 360만 원 포함).<br>
+    · 26년 실적은 26년 예산 대비 실제 수입·지출 금액입니다.</p>
+  </section>
+</main>
+<button id="toTop" type="button">↑ 맨 위로</button>
+
+<script>
+(function () {
+  var body = document.body;
+  var fsBtn = document.getElementById('fsBtn');
+  var top = document.querySelector('.top');
+
+  function setStick() {
+    document.documentElement.style.setProperty('--stick', top.offsetHeight + 'px');
+  }
+  setStick();
+  window.addEventListener('resize', setStick);
+
+  fsBtn.addEventListener('click', function () {
+    var on = !body.classList.contains('big');
+    body.classList.toggle('big', on);
+    fsBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    fsBtn.textContent = on ? '글씨 원래대로' : '글씨 더 크게';
+    setStick();
+  });
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabbtn'));
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+        document.getElementById(x.getAttribute('data-panel')).classList.toggle('on', on);
+      });
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'auto' : 'auto' });
+    });
+  });
+
+  var sw = document.getElementById('diffSwitch');
+  var label = sw.querySelector('.swlabel');
+  var panel = document.getElementById('expPanel');
+  sw.addEventListener('click', function () {
+    var on = sw.getAttribute('aria-pressed') !== 'true';
+    sw.setAttribute('aria-pressed', on ? 'true' : 'false');
+    panel.classList.toggle('diffonly', on);
+    label.textContent = on ? '전체 항목 보기' : '달라진 항목만 보기';
+  });
+
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function () {
+    toTop.classList.toggle('show', window.scrollY > 700);
+  }, { passive: true });
+  toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+})();
+</script>
+</body>
+</html>
+
