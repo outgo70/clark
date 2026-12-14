@@ -55,8 +55,7 @@
   .tabs {
     position: sticky; top: 0; z-index: 30;
     display: flex; gap: 6px; padding: 8px 0 9px; margin: 0 0 6px;
-    background: rgba(253,252,248,0.96);
-    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    background: var(--bg);
     border-bottom: 1px solid var(--line);
   }
   .tab {
@@ -127,20 +126,21 @@
   .sent {
     border: 0; background: none; font: inherit; font-size: 16px; font-weight: 700;
     color: #7a847e; padding: 8px 2px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    display: inline-flex; align-items: center;
   }
-  .sent .box { font-size: 18px; margin-right: 2px; }
+  .sent .box { font-size: 19px; margin-right: 7px; line-height: 1; }
   .card.done-card { opacity: 0.62; }
   .card.done-card .sent { color: var(--green); }
 
-  .pv { flex: 1; min-width: 0; }
-  .pv summary {
-    list-style: none; cursor: pointer; text-align: right;
-    font-size: 16px; font-weight: 700; color: var(--green-dark); padding: 8px 2px;
+  .pv-btn {
+    border: 0; background: none; font: inherit; font-size: 16px; font-weight: 700;
+    color: var(--green-dark); padding: 8px 2px; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
-  .pv summary::-webkit-details-marker { display: none; }
-  .pv summary::after { content: " ▾"; font-size: 14px; }
-  .pv[open] summary::after { content: " ▴"; }
-  .pv pre {
+  .pv-btn .car { font-size: 13px; }
+  .pv-body { margin-top: 4px; }
+  .pv-body[hidden] { display: none; }
+  .pv-body pre {
     white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere;
     margin: 8px 0 2px; padding: 13px 13px; border-radius: 11px;
     background: #f6f7f5; border: 1px solid var(--line);
@@ -201,15 +201,15 @@
       </div>
       <div class="foot-row">
         <button class="sent" type="button" data-idx="0"><span class="box">☐</span><span class="lbl">보냄 표시</span></button>
-        <details class="pv">
-          <summary>보낼 문구 보기</summary>
-          <pre>안녕하세요. 원장님, 저는 어린이전도협회에서 성탄 파티하기로 한 12조 조장입니다. 저희 공연팀은 무료로 자원 봉사하는 팀입니다.
+        <button class="pv-btn" type="button" data-idx="0" aria-expanded="false" aria-controls="pv0">보낼 문구 보기 <span class="car">▾</span></button>
+      </div>
+      <div class="pv-body" id="pv0" hidden>
+        <pre>안녕하세요. 원장님, 저는 어린이전도협회에서 성탄 파티하기로 한 12조 조장입니다. 저희 공연팀은 무료로 자원 봉사하는 팀입니다.
 12월 21일 월요일 오전 10시에 저희가 공연하기로 했는데 저희 팀 5명이 40분 전까지 가겠습니다. 저희가 현수막과 인형극 무대로 기본 장식은 합니다. 혹시 더 장식하기 원하시면 양쪽 사이드로 해주세요.
 공연을 1타임 하기로 했는데 맞으시지요? 공연은 25분~30분 정도 소요됩니다.
 마치고 공연팀과 반별 단체 사진 촬영을 하시면 됩니다. 사진 촬영은 담임 선생님들께서 협조하시면 무리 없이 잘 진행할 수 있어요. 아이들이 어릴 경우는 산타하고 개인 사진을 찍는 것보다 저희 공연팀과 함께 찍는 것이 훨씬 사진도 예쁘고 아이들이 좋아했어요.
 혹시 다른 질문이 있으시면 지금 이 번호로 연락 주세요.
 그리고 주차할 공간이 있을까요? 주차 안내를 부탁드립니다. 감사합니다.</pre>
-        </details>
       </div>
     </article>
     <article class="card" data-idx="1" data-date="21">
@@ -224,15 +224,15 @@
       </div>
       <div class="foot-row">
         <button class="sent" type="button" data-idx="1"><span class="box">☐</span><span class="lbl">보냄 표시</span></button>
-        <details class="pv">
-          <summary>보낼 문구 보기</summary>
-          <pre>안녕하세요. 원장님, 저는 어린이전도협회에서 성탄 파티하기로 한 12조 조장입니다. 저희 공연팀은 무료로 자원 봉사하는 팀입니다.
+        <button class="pv-btn" type="button" data-idx="1" aria-expanded="false" aria-controls="pv1">보낼 문구 보기 <span class="car">▾</span></button>
+      </div>
+      <div class="pv-body" id="pv1" hidden>
+        <pre>안녕하세요. 원장님, 저는 어린이전도협회에서 성탄 파티하기로 한 12조 조장입니다. 저희 공연팀은 무료로 자원 봉사하는 팀입니다.
 12월 21일 월요일 오전 11시 10분에 저희가 공연하기로 했는데 저희 팀 5명이 40분 전까지 가겠습니다. 저희가 현수막과 인형극 무대로 기본 장식은 합니다. 혹시 더 장식하기 원하시면 양쪽 사이드로 해주세요.
 공연을 1타임 하기로 했는데 맞으시지요? 공연은 25분~30분 정도 소요됩니다.
 마치고 공연팀과 반별 단체 사진 촬영을 하시면 됩니다. 사진 촬영은 담임 선생님들께서 협조하시면 무리 없이 잘 진행할 수 있어요. 아이들이 어릴 경우는 산타하고 개인 사진을 찍는 것보다 저희 공연팀과 함께 찍는 것이 훨씬 사진도 예쁘고 아이들이 좋아했어요.
 혹시 다른 질문이 있으시면 지금 이 번호로 연락 주세요.
 그리고 주차할 공간이 있을까요? 주차 안내를 부탁드립니다. 감사합니다.</pre>
-        </details>
       </div>
     </article>
   </section>
@@ -250,15 +250,15 @@
       </div>
       <div class="foot-row">
         <button class="sent" type="button" data-idx="2"><span class="box">☐</span><span class="lbl">보냄 표시</span></button>
-        <details class="pv">
-          <summary>보낼 문구 보기</summary>
-          <pre>안녕하세요. 원장님, 저는 어린이전도협회에서 성탄 파티하기로 한 12조 조장입니다. 저희 공연팀은 무료로 자원 봉사하는 팀입니다.
+        <button class="pv-btn" type="button" data-idx="2" aria-expanded="false" aria-controls="pv2">보낼 문구 보기 <span class="car">▾</span></button>
+      </div>
+      <div class="pv-body" id="pv2" hidden>
+        <pre>안녕하세요. 원장님, 저는 어린이전도협회에서 성탄 파티하기로 한 12조 조장입니다. 저희 공연팀은 무료로 자원 봉사하는 팀입니다.
 12월 22일 화요일 오전 10시에 저희가 공연하기로 했는데 저희 팀 5명이 40분 전까지 가겠습니다. 저희가 현수막과 인형극 무대로 기본 장식은 합니다. 혹시 더 장식하기 원하시면 양쪽 사이드로 해주세요.
 공연을 1타임 하기로 했는데 맞으시지요? 공연은 25분~30분 정도 소요됩니다.
 마치고 공연팀과 반별 단체 사진 촬영을 하시면 됩니다. 사진 촬영은 담임 선생님들께서 협조하시면 무리 없이 잘 진행할 수 있어요. 아이들이 어릴 경우는 산타하고 개인 사진을 찍는 것보다 저희 공연팀과 함께 찍는 것이 훨씬 사진도 예쁘고 아이들이 좋아했어요.
 혹시 다른 질문이 있으시면 지금 이 번호로 연락 주세요.
 그리고 주차할 공간이 있을까요? 주차 안내를 부탁드립니다. 감사합니다.</pre>
-        </details>
       </div>
     </article>
     <article class="card" data-idx="3" data-date="22">
@@ -273,15 +273,15 @@
       </div>
       <div class="foot-row">
         <button class="sent" type="button" data-idx="3"><span class="box">☐</span><span class="lbl">보냄 표시</span></button>
-        <details class="pv">
-          <summary>보낼 문구 보기</summary>
-          <pre>안녕하세요. 원장님, 저는 어린이전도협회에서 성탄 파티하기로 한 12조 조장입니다. 저희 공연팀은 무료로 자원 봉사하는 팀입니다.
+        <button class="pv-btn" type="button" data-idx="3" aria-expanded="false" aria-controls="pv3">보낼 문구 보기 <span class="car">▾</span></button>
+      </div>
+      <div class="pv-body" id="pv3" hidden>
+        <pre>안녕하세요. 원장님, 저는 어린이전도협회에서 성탄 파티하기로 한 12조 조장입니다. 저희 공연팀은 무료로 자원 봉사하는 팀입니다.
 12월 22일 화요일 오전 11시 10분에 저희가 공연하기로 했는데 저희 팀 5명이 40분 전까지 가겠습니다. 저희가 현수막과 인형극 무대로 기본 장식은 합니다. 혹시 더 장식하기 원하시면 양쪽 사이드로 해주세요.
 공연을 1타임 하기로 했는데 맞으시지요? 공연은 25분~30분 정도 소요됩니다.
 마치고 공연팀과 반별 단체 사진 촬영을 하시면 됩니다. 사진 촬영은 담임 선생님들께서 협조하시면 무리 없이 잘 진행할 수 있어요. 아이들이 어릴 경우는 산타하고 개인 사진을 찍는 것보다 저희 공연팀과 함께 찍는 것이 훨씬 사진도 예쁘고 아이들이 좋아했어요.
 혹시 다른 질문이 있으시면 지금 이 번호로 연락 주세요.
 그리고 주차할 공간이 있을까요? 주차 안내를 부탁드립니다. 감사합니다.</pre>
-        </details>
       </div>
     </article>
   </section>
@@ -299,15 +299,15 @@
       </div>
       <div class="foot-row">
         <button class="sent" type="button" data-idx="4"><span class="box">☐</span><span class="lbl">보냄 표시</span></button>
-        <details class="pv">
-          <summary>보낼 문구 보기</summary>
-          <pre>안녕하세요. 원장님, 저는 어린이전도협회에서 성탄 파티하기로 한 12조 조장입니다. 저희 공연팀은 무료로 자원 봉사하는 팀입니다.
+        <button class="pv-btn" type="button" data-idx="4" aria-expanded="false" aria-controls="pv4">보낼 문구 보기 <span class="car">▾</span></button>
+      </div>
+      <div class="pv-body" id="pv4" hidden>
+        <pre>안녕하세요. 원장님, 저는 어린이전도협회에서 성탄 파티하기로 한 12조 조장입니다. 저희 공연팀은 무료로 자원 봉사하는 팀입니다.
 12월 23일 수요일 오전 10시 30분에 저희가 공연하기로 했는데 저희 팀 5명이 40분 전까지 가겠습니다. 저희가 현수막과 인형극 무대로 기본 장식은 합니다. 혹시 더 장식하기 원하시면 양쪽 사이드로 해주세요.
 공연을 1타임 하기로 했는데 맞으시지요? 공연은 25분~30분 정도 소요됩니다.
 마치고 공연팀과 반별 단체 사진 촬영을 하시면 됩니다. 사진 촬영은 담임 선생님들께서 협조하시면 무리 없이 잘 진행할 수 있어요. 아이들이 어릴 경우는 산타하고 개인 사진을 찍는 것보다 저희 공연팀과 함께 찍는 것이 훨씬 사진도 예쁘고 아이들이 좋아했어요.
 혹시 다른 질문이 있으시면 지금 이 번호로 연락 주세요.
 그리고 주차할 공간이 있을까요? 주차 안내를 부탁드립니다. 감사합니다.</pre>
-        </details>
       </div>
     </article>
   </section>
@@ -325,15 +325,15 @@
       </div>
       <div class="foot-row">
         <button class="sent" type="button" data-idx="5"><span class="box">☐</span><span class="lbl">보냄 표시</span></button>
-        <details class="pv">
-          <summary>보낼 문구 보기</summary>
-          <pre>안녕하세요. 원장님, 저는 어린이전도협회에서 성탄 파티하기로 한 12조 조장입니다. 저희 공연팀은 무료로 자원 봉사하는 팀입니다.
+        <button class="pv-btn" type="button" data-idx="5" aria-expanded="false" aria-controls="pv5">보낼 문구 보기 <span class="car">▾</span></button>
+      </div>
+      <div class="pv-body" id="pv5" hidden>
+        <pre>안녕하세요. 원장님, 저는 어린이전도협회에서 성탄 파티하기로 한 12조 조장입니다. 저희 공연팀은 무료로 자원 봉사하는 팀입니다.
 12월 24일 목요일 오전 10시 30분과 11시 30분에 저희가 공연하기로 했는데 저희 팀 5명이 40분 전까지 가겠습니다. 저희가 현수막과 인형극 무대로 기본 장식은 합니다. 혹시 더 장식하기 원하시면 양쪽 사이드로 해주세요.
 공연을 2타임 하기로 했는데 맞으시지요? 공연은 25분~30분 정도 소요됩니다.
 마치고 공연팀과 반별 단체 사진 및 개별 사진 촬영을 하시면 됩니다. 사진 촬영은 담임 선생님들께서 협조하시면 무리 없이 잘 진행할 수 있어요. 아이들이 어릴 경우는 산타하고 개인 사진을 찍는 것보다 저희 공연팀과 함께 찍는 것이 훨씬 사진도 예쁘고 아이들이 좋아했어요.
 혹시 다른 질문이 있으시면 지금 이 번호로 연락 주세요.
 그리고 주차할 공간이 있을까요? 주차 안내를 부탁드립니다. 감사합니다.</pre>
-        </details>
       </div>
     </article>
   </section>
@@ -419,6 +419,17 @@
     });
   });
 
+  // 보낼 문구 펼치기/접기
+  document.querySelectorAll('button.pv-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var body = document.getElementById('pv' + btn.getAttribute('data-idx'));
+      var open = body.hasAttribute('hidden');
+      if (open) { body.removeAttribute('hidden'); } else { body.setAttribute('hidden', ''); }
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.querySelector('.car').textContent = open ? '▴' : '▾';
+    });
+  });
+
   // 보냄 표시 (이 기기에만 저장)
   var KEY = 'sms12-sent-v1';
   var sent = {};
@@ -455,6 +466,8 @@
   function syncTabs() {
     var y = window.scrollY + 90, active = 0;
     groups.forEach(function (g, i) { if (g && g.offsetTop <= y) active = i; });
+    var atBottom = (window.scrollY + window.innerHeight) >= (document.documentElement.scrollHeight - 4);
+    if (atBottom) active = groups.length - 1;
     tabs.forEach(function (t, i) { t.classList.toggle('on', i === active); });
   }
   window.addEventListener('scroll', syncTabs, { passive: true });
