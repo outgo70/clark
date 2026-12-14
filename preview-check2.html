@@ -11,10 +11,14 @@
 </style>
 </head>
 <body>
-  <figure><figcaption>휴대폰 390×844</figcaption><iframe id="a" src="./cue/index.html?v=9" width="390" height="844"></iframe></figure>
-  <figure><figcaption>휴대폰 390×844 · 전체화면 모드</figcaption><iframe id="b" src="./cue/index.html?v=9" width="390" height="844"></iframe></figure>
-  <figure style="width:718px;height:539px;overflow:hidden"><figcaption>태블릿 가로 1024×768</figcaption><iframe id="c" src="./cue/index.html?v=9" width="1024" height="768" style="transform:scale(.7);transform-origin:top left"></iframe></figure>
+  <figure><figcaption>휴대폰 390×844</figcaption><iframe id="a" class="cueframe" data-src="./cue/index.html" width="390" height="844"></iframe></figure>
+  <figure><figcaption>휴대폰 390×844 · 전체화면 모드</figcaption><iframe id="b" class="cueframe" data-src="./cue/index.html" width="390" height="844"></iframe></figure>
+  <figure style="width:718px;height:539px;overflow:hidden"><figcaption>태블릿 가로 1024×768</figcaption><iframe id="c" class="cueframe" data-src="./cue/index.html" width="1024" height="768" style="transform:scale(.7);transform-origin:top left"></iframe></figure>
 <script>
+  document.querySelectorAll("iframe.cueframe").forEach(function(f){
+    f.src = f.dataset.src + "?t=" + Date.now();
+  });
+
   document.getElementById("b").addEventListener("load", function(){
     try{
       var d = this.contentDocument;
