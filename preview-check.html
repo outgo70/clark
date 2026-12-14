@@ -8,16 +8,24 @@
   figure{margin:0}
   figcaption{font-size:13px;padding:0 0 6px;color:#9aa4ba}
   iframe{border:1px solid #333;display:block;background:#000}
-  .scale{overflow:hidden}
 </style>
 </head>
 <body>
-  <figure><figcaption>휴대폰 390×844</figcaption><iframe id="a" src="./cue/index.html" width="390" height="844"></iframe></figure>
-  <figure><figcaption>휴대폰 390×844 · 전체화면 모드</figcaption><iframe id="b" src="./cue/index.html" width="390" height="844"></iframe></figure>
-  <figure class="scale" style="width:718px;height:539px"><figcaption>태블릿 가로 1024×768</figcaption><iframe id="c" src="./cue/index.html" width="1024" height="768" style="transform:scale(.7);transform-origin:top left"></iframe></figure>
+  <figure><figcaption>휴대폰 390×844</figcaption><iframe id="a" src="./cue/index.html?v=9" width="390" height="844"></iframe></figure>
+  <figure><figcaption>휴대폰 390×844 · 전체화면 모드</figcaption><iframe id="b" src="./cue/index.html?v=9" width="390" height="844"></iframe></figure>
+  <figure style="width:718px;height:539px;overflow:hidden"><figcaption>태블릿 가로 1024×768</figcaption><iframe id="c" src="./cue/index.html?v=9" width="1024" height="768" style="transform:scale(.7);transform-origin:top left"></iframe></figure>
 <script>
   document.getElementById("b").addEventListener("load", function(){
-    try{ this.contentDocument.documentElement.classList.add("fs"); }catch(e){}
+    try{
+      var d = this.contentDocument;
+      d.documentElement.classList.add("fs");
+      d.querySelectorAll(".li").forEach(function(el){ if(/보내기/.test(el.textContent)) el.click(); });
+    }catch(e){}
+  });
+  document.getElementById("a").addEventListener("load", function(){
+    try{
+      this.contentDocument.querySelectorAll(".li").forEach(function(el){ if(/보내기/.test(el.textContent)) el.click(); });
+    }catch(e){}
   });
 </script>
 </body>
