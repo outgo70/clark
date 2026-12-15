@@ -58,8 +58,11 @@
     -webkit-font-smoothing:antialiased;
     word-break:keep-all;
     overflow-wrap:anywhere;
+    touch-action:manipulation;
   }
   button{font-family:inherit;}
+  .row,.tab,.big,.sw2b{-webkit-user-select:none;user-select:none;}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 
   .app{height:100dvh;display:flex;flex-direction:column;max-width:1440px;margin:0 auto;}
 
@@ -173,21 +176,25 @@
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
   .msub{
-    margin-top:2px;display:flex;align-items:center;gap:7px;min-width:0;
+    margin-top:2px;display:flex;align-items:center;gap:7px;min-width:0;min-height:18px;
     font-size:12px;color:var(--ink3);letter-spacing:-.01em;line-height:1.3;
   }
+  .msub[hidden]{display:none;}
   .mtrk{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .malt{
-    flex:none;border:0;background:none;padding:0;cursor:pointer;font:inherit;
-    font-size:12px;color:var(--ink2);
-    text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line);
-    white-space:nowrap;
+  .sw2{display:flex;align-items:center;gap:1px;min-width:0;}
+  .sw2d{opacity:.4;padding:0 2px;}
+  .sw2b{
+    border:0;background:none;padding:5px 3px;margin:-5px 0;cursor:pointer;
+    font:inherit;font-size:12px;font-weight:600;letter-spacing:-.01em;
+    color:var(--ink3);white-space:nowrap;
   }
-  .malt[hidden]{display:none;}
+  .sw2b.on{color:var(--ink);font-weight:740;}
+  .sw2b:active{color:var(--gold);}
   .time{
     flex:none;font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums;
     letter-spacing:0;white-space:nowrap;
   }
+  .time[hidden]{display:none;}
   .time b{font-weight:600;color:var(--ink2);}
   .time .sl{opacity:.5;margin:0 2px;}
 
@@ -229,9 +236,9 @@
         </button>
         <div class="meta">
           <div class="mtitle" id="mtitle"></div>
-          <div class="msub"><span class="mtrk" id="mtrk"></span><button class="malt" id="malt" type="button" hidden></button></div>
+          <div class="msub" id="msub"></div>
         </div>
-        <div class="time"><b id="mtime">0:00</b><span class="sl">/</span><span id="mdur">0:00</span></div>
+        <div class="time" id="mtimebox"><b id="mtime">0:00</b><span class="sl">/</span><span id="mdur">0:00</span></div>
       </div>
     </div>
   </footer>
@@ -248,9 +255,9 @@
   var playEl = document.getElementById("bplay");
   var icoEl = document.getElementById("bico");
   var titleEl = document.getElementById("mtitle");
-  var trkEl = document.getElementById("mtrk");
-  var altEl = document.getElementById("malt");
+  var subEl = document.getElementById("msub");
   var timeEl = document.getElementById("mtime");
+  var timeBox = document.getElementById("mtimebox");
   var durEl = document.getElementById("mdur");
   var barEl = document.getElementById("bar");
   var fillEl = document.getElementById("fill");
@@ -337,14 +344,37 @@
     playEl.disabled = !c.track;
     icoEl.innerHTML = playing ? SVG_PAUSE : SVG_PLAY;
     playEl.setAttribute("aria-label", playing ? "일시정지" : "재생");
-    trkEl.textContent = key ? (DATA.tracks[key].name || "음원") : "음원 없음";
-    if(c.alt && c.track){
-      altEl.hidden = false;
-      altEl.textContent = (curCueId === c.id && usingAlt) ? "기본 음원으로" : (c.alt.label || "다른 음원");
-    } else {
-      altEl.hidden = true;
-    }
+    paintSub(c, key);
     paintProgress();
+  }
+
+  /* 음원 이름 대신 두 가지 중 고르는 순서는 짧은 선택지로 보여 준다 */
+  function shortName(k){
+    if(k === "t6") return "산타 포함";
+    if(k === "t7") return "노래만";
+    var n = (DATA.tracks[k] && DATA.tracks[k].name) || "음원";
+    return n.split(" · ")[0];
+  }
+  function paintSub(c, key){
+    var h = "";
+    if(c.alt && c.track){
+      var altOn = (curCueId === c.id && usingAlt);
+      h = '<span class="sw2">'
+        + '<button type="button" class="sw2b' + (altOn ? "" : " on") + '" data-t="' + c.track + '">' + esc(shortName(c.track)) + '</button>'
+        + '<span class="sw2d">·</span>'
+        + '<button type="button" class="sw2b' + (altOn ? " on" : "") + '" data-t="' + c.alt.track + '">' + esc(shortName(c.alt.track)) + '</button>'
+        + '</span>';
+    } else if(key){
+      var nm = String(DATA.tracks[key].name || "");
+      /* 제목에 이미 노래 이름이 있으면 같은 말을 또 쓰지 않는다 */
+      if(nm && clean(c.title).indexOf(nm.split(" · ")[0]) < 0){
+        h = '<span class="mtrk">' + esc(nm) + '</span>';
+      }
+    } else {
+      h = '<span class="mtrk">음원 없음</span>';
+    }
+    subEl.innerHTML = h;
+    subEl.hidden = !h;
   }
 
   function paintProgress(){
@@ -357,8 +387,10 @@
       knobEl.style.left = "0%";
       timeEl.textContent = "0:00";
       durEl.textContent = "0:00";
+      timeBox.hidden = true;
       return;
     }
+    timeBox.hidden = false;
     barEl.classList.remove("off");
     var pos = 0;
     if(loaded(c, key) && A.readyState >= 1){
@@ -379,6 +411,7 @@
   function render(){ renderList(); paintDock(); }
 
   /* ── 음원 걸기 ── */
+  var pendingSeek = null;
   function loadCue(c, autoplay, alt){
     if(!c || !c.track) return;
     var key = (alt && c.alt) ? c.alt.track : c.track;
@@ -393,16 +426,17 @@
       A.load();
     }
     var g = seg(c, key);
-    var go = function(){
-      try{ A.currentTime = g.s; }catch(e){}
-      if(autoplay){
-        var p = A.play();
-        if(p && p.catch) p.catch(function(){});
-      }
-      render();
-    };
-    if(A.readyState >= 1) go();
-    else A.addEventListener("loadedmetadata", function h(){ A.removeEventListener("loadedmetadata", h); go(); });
+    /* 소리가 준비되기 전이면 그 지점으로 옮기는 일은 metadata가 온 뒤에 맡기고,
+       재생 요청은 지금(손가락이 닿은 순간) 보낸다. */
+    if(A.readyState >= 1){
+      try{ A.currentTime = g.s; }catch(e){ pendingSeek = g.s; }
+    } else {
+      pendingSeek = g.s;
+    }
+    if(autoplay){
+      var p = A.play();
+      if(p && p.catch) p.catch(function(){});
+    }
     paintDock();
     renderList();
   }
@@ -468,6 +502,8 @@
     dragPos = t;
     if(loaded(c, keyOf(c)) && A.readyState >= 1){
       try{ A.currentTime = Math.min(t, Math.max(g.s, (A.duration || g.e) - 0.06)); }catch(e){}
+    } else {
+      pendingSeek = t;
     }
     paintProgress();
   }
@@ -490,12 +526,16 @@
     toggle();
   });
 
-  altEl.addEventListener("click", function(){
+  subEl.addEventListener("click", function(e){
+    var b = e.target.closest(".sw2b");
+    if(!b) return;
     var c = curCue();
     if(!c || !c.alt) return;
+    var want = b.dataset.t;
+    var isAlt = (want === c.alt.track);
+    if(curCueId === c.id && usingAlt === isAlt) return;
     var wasPlaying = (curCueId === c.id && !A.paused);
-    var next = !(curCueId === c.id && usingAlt);
-    loadCue(c, wasPlaying, next);
+    loadCue(c, wasPlaying, isAlt);
   });
 
   barEl.addEventListener("pointerdown", function(e){
@@ -545,7 +585,13 @@
   A.addEventListener("play", function(){ renderList(); paintDock(); });
   A.addEventListener("pause", function(){ renderList(); paintDock(); });
   A.addEventListener("ended", function(){ renderList(); paintDock(); });
-  A.addEventListener("loadedmetadata", paintProgress);
+  A.addEventListener("loadedmetadata", function(){
+    if(pendingSeek != null){
+      try{ A.currentTime = pendingSeek; }catch(e){}
+      pendingSeek = null;
+    }
+    paintProgress();
+  });
   A.addEventListener("timeupdate", function(){
     var c = curCue(), g = seg(c, keyOf(c));
     if(g && loaded(c, keyOf(c)) && c.end && !A.loop && !A.paused && (A.currentTime || 0) >= g.e - 0.05){
