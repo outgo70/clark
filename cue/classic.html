@@ -212,9 +212,20 @@
     white-space:nowrap; letter-spacing:0; font-variant-numeric:tabular-nums;
   }
   .step:active{background:var(--btnhi);}
-  .barwrap{display:flex; align-items:center; gap:8px; padding:6px 2px 0; max-width:33em; margin:0 auto;}
-  .bar{flex:1; height:4px; border-radius:2px; background:var(--track); overflow:hidden; cursor:pointer; padding:0;}
-  .fill{height:100%; width:0; background:var(--gold); border-radius:2px;}
+  .barwrap{display:flex; align-items:center; gap:8px; padding:4px 2px 0; max-width:33em; margin:0 auto;}
+  .slide{
+    position:relative; flex:1; min-width:0; height:32px; display:flex; align-items:center;
+    cursor:pointer; touch-action:none; -webkit-user-select:none; user-select:none;
+  }
+  .rail{position:absolute; left:0; right:0; height:5px; border-radius:3px; background:var(--track); overflow:hidden;}
+  .fill{height:100%; width:0; background:var(--gold); border-radius:3px;}
+  .knob{
+    position:absolute; left:0; top:50%; width:15px; height:15px; margin:-7.5px 0 0 -7.5px;
+    border-radius:50%; background:var(--gold); transform:scale(.82);
+    transition:transform .15s ease; box-shadow:0 0 0 2px var(--bg), 0 1px 4px rgba(0,0,0,.35);
+  }
+  .slide.live .knob,.slide:hover .knob{transform:scale(1.08);}
+  @media (pointer:coarse){ .knob{transform:scale(1);} }
   .times{font-size:11px; color:var(--ink3); font-variant-numeric:tabular-nums; white-space:nowrap;}
   .alt{
     display:block; margin:0 auto; border:0; background:none; color:var(--ink3);
@@ -311,13 +322,13 @@
 
       <div class="dock" id="dock" hidden>
         <div class="playrow">
-          <button class="step" id="back5" type="button" title="5초 뒤로" aria-label="5초 뒤로">◀ 5초</button>
           <button class="play" id="play" type="button">▶ 음원 틀기</button>
-          <button class="step" id="fwd5" type="button" title="5초 앞으로" aria-label="5초 앞으로">5초 ▶</button>
-          <button class="step" id="home" type="button" title="이 순서 처음으로" aria-label="이 순서 처음으로">↺ 처음</button>
         </div>
         <div class="barwrap">
-          <div class="bar" id="bar" role="slider" aria-label="재생 위치" tabindex="0"><div class="fill" id="fill"></div></div>
+          <div class="slide" id="bar" role="slider" aria-label="재생 위치" tabindex="0" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+            <div class="rail"><div class="fill" id="fill"></div></div>
+            <div class="knob" id="knob"></div>
+          </div>
           <span class="times" id="times">0:00 / 0:00</span>
         </div>
         <button class="alt" id="alt" type="button" hidden></button>
@@ -345,12 +356,10 @@
   var resetEl = document.getElementById("reset");
   var dockEl = document.getElementById("dock");
   var playEl = document.getElementById("play");
-  var backEl = document.getElementById("back5");
-  var fwdEl = document.getElementById("fwd5");
-  var homeEl = document.getElementById("home");
   var altEl = document.getElementById("alt");
   var barEl = document.getElementById("bar");
   var fillEl = document.getElementById("fill");
+  var knobEl = document.getElementById("knob");
   var timesEl = document.getElementById("times");
   var prevEl = document.getElementById("prev");
   var nextEl = document.getElementById("next");
@@ -512,6 +521,7 @@
   var trkFor = function(key){ return DATA.tracks[key]; };
   var seekTarget = null;    /* 이동 중인 위치(화면 표시용) */
   var pendingSeek = null;   /* 아직 metadata가 없어 미뤄 둔 이동 위치 */
+  var dragging = false;     /* 진행 막대를 손가락으로 끄는 중인가 */
 
   function cueStart(c){ return Math.max(0, (c && c.start) || 0); }
 
@@ -594,8 +604,18 @@
     } else {
       cur = (c && c.track) ? cueStart(c) : 0;   /* 아직 안 걸었으면 그 순서 시작 지점 */
     }
-    fillEl.style.width = (d > 0 ? (cur / d) * 100 : 0) + "%";
+    /* 진행 막대는 이 순서가 쓰는 구간(seg)을 가득 채운 너비로 본다. */
+    var g = (c && key) ? seg(c, key) : null;
+    var gs = g ? g.s : 0, gd = g ? g.d : d;
+    var pos = Math.max(0, Math.min(gd, cur - gs));
+    var pct = gd > 0 ? (pos / gd) * 100 : 0;
+    fillEl.style.width = pct + "%";
+    knobEl.style.left = pct + "%";
     timesEl.textContent = fmt(cur) + " / " + fmt(d);
+    barEl.setAttribute("aria-valuemin", String(Math.round(gs)));
+    barEl.setAttribute("aria-valuemax", String(Math.round(gs + gd)));
+    barEl.setAttribute("aria-valuenow", String(Math.round(cur)));
+    barEl.setAttribute("aria-valuetext", fmt(cur) + " / " + fmt(d));
   }
 
   /* ▶ 음원 틀기 ↔ ⏸ 일시정지: 누른 그 위치에 멈추고, 다시 누르면 그 자리에서 이어서 재생한다. */
@@ -626,44 +646,6 @@
     syncTime();
   });
 
-  /* ↺ 처음: 재생 중이든 멈춰 있든 그 순서 시작 지점으로 돌아가 대기한다. */
-  homeEl.addEventListener("click", function(){
-    var c = curCue();
-    if(!c.track) return;
-    primeCue(c);
-  });
-
-  /* ◀ 5초 / 5초 ▶: 그 순서 시작 지점과 음원(구간) 끝 사이에서만 움직인다. */
-  function nudge(delta){
-    var c = curCue();
-    if(!c || !c.track) return;
-    var key = keyOf(c) || c.track;
-    var trk = trkFor(key);
-    var g = seg(c, key);
-    if(!trk || !g) return;
-    var same = loaded(c, key) && curSrc === trk.file && A.readyState >= 1 && !A.error;
-    var lo = g.s, hi = g.e;
-    var base = same ? (A.currentTime || 0) : lo;
-    var target = base + delta;
-    if(target < lo) target = lo;
-    if(hi > 0 && target > hi) target = hi;
-    if(!same){
-      /* 아직 이 순서 음원이 걸려 있지 않으면 그 지점에 걸어 두고 대기 */
-      var isAlt = (usingAlt && curCueId === c.id && c.alt && key === c.alt.track);
-      A.pause();
-      loadCue(c, false, isAlt);
-      seekTo(target);
-      syncPlay();
-      syncTime();
-      return;
-    }
-    seekTo(target);
-    syncPlay();
-    syncTime();
-  }
-  backEl.addEventListener("click", function(){ nudge(-5); });
-  fwdEl.addEventListener("click", function(){ nudge(5); });
-
   altEl.addEventListener("click", function(){
     var c = curCue();
     if(!c || !c.alt) return;
@@ -671,33 +653,65 @@
     loadCue(c, wasPlaying, true);
   });
 
-  barEl.addEventListener("click", function(e){
-    if(!isFinite(A.duration) || A.duration <= 0) return;
+  /* ── 진행 막대 손으로 끌어 위치 옮기기 ──
+     막대 너비 = 이 순서가 쓰는 구간(g.s ~ g.e). 그 구간 밖으로는 나가지 않는다. */
+  function seekFromX(x){
     var c = curCue();
-    var key = keyOf(c);
+    if(!c || !c.track) return;
+    var key = keyOf(c) || c.track;
     var g = seg(c, key);
-    if(!g) return;
+    if(!g || !(g.d > 0)) return;
     var r = barEl.getBoundingClientRect();
-    var ratio = (e.clientX - r.left) / r.width;
-    ratio = Math.min(1, Math.max(0, ratio));
-    var t = ratio * A.duration;
+    if(!r.width) return;
+    var ratio = Math.min(1, Math.max(0, (x - r.left) / r.width));
+    var t = g.s + ratio * g.d;
+    var hi = g.e - 0.05;
+    if(t > hi) t = hi;
     if(t < g.s) t = g.s;
-    if(g.e > 0 && t > g.e - 0.05) t = g.e - 0.05;
     seekTo(t);
-    syncPlay();
-  });
-  barEl.addEventListener("keydown", function(e){
-    if(!isFinite(A.duration)) return;
+  }
+  barEl.addEventListener("pointerdown", function(e){
     var c = curCue();
-    var key = keyOf(c);
+    if(!c || !c.track) return;
+    if(curCueId !== c.id || !loaded(c, keyOf(c) || c.track)) loadCue(c, false, false);
+    else if(A.error) loadCue(c, false, usingAlt);
+    dragging = true;
+    barEl.classList.add("live");
+    try{ barEl.setPointerCapture(e.pointerId); }catch(err){}
+    if(e.preventDefault) e.preventDefault();
+    seekFromX(e.clientX);
+  });
+  barEl.addEventListener("pointermove", function(e){
+    if(!dragging) return;
+    seekFromX(e.clientX);
+  });
+  function endDrag(){
+    if(!dragging) return;
+    dragging = false;
+    barEl.classList.remove("live");
+    syncTime();
+  }
+  barEl.addEventListener("pointerup", endDrag);
+  barEl.addEventListener("pointercancel", endDrag);
+  barEl.addEventListener("lostpointercapture", endDrag);
+  barEl.addEventListener("keydown", function(e){
+    if(e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    var c = curCue();
+    if(!c || !c.track) return;
+    var key = keyOf(c) || c.track;
     var g = seg(c, key);
     if(!g) return;
-    var cur = (A.currentTime || g.s);
-    if(e.key === "ArrowRight"){ e.preventDefault(); seekTo(Math.min(g.e - 0.05, cur + 5)); }
-    if(e.key === "ArrowLeft"){ e.preventDefault(); seekTo(Math.max(g.s, cur - 5)); }
+    if(curCueId !== c.id) loadCue(c, false, false);
+    var cur = loaded(c, key) ? ((seekTarget != null) ? seekTarget : (A.currentTime || g.s)) : g.s;
+    var t = cur + (e.key === "ArrowRight" ? 5 : -5);
+    if(t > g.e - 0.05) t = g.e - 0.05;
+    if(t < g.s) t = g.s;
+    e.preventDefault();
+    seekTo(t);
   });
 
   A.addEventListener("timeupdate", function(){
+    if(dragging) return;   /* 끄는 동안에는 손가락 위치를 덮어쓰지 않는다 */
     var c = curCue();
     var key = keyOf(c);
     var g = seg(c, key);
@@ -708,7 +722,11 @@
     }
     syncTime();
   });
-  A.addEventListener("seeked", function(){ seekTarget = null; syncTime(); });
+  A.addEventListener("seeked", function(){
+    if(dragging) return;
+    seekTarget = null;
+    syncTime();
+  });
   A.addEventListener("play", syncPlay);
   A.addEventListener("pause", syncPlay);
   A.addEventListener("ended", syncPlay);
