@@ -691,8 +691,10 @@
     if(p && p.catch) p.catch(function(){});
   }
 
-  /* ── 순서 선택 ── */
-  function pick(i){
+  /* ── 순서 선택 ──
+     순서를 옮기기만 하면 이전 음원은 멈추고 새 음원은 시작 지점에 대기만 한다.
+     재생은 ▶ 버튼(하단 큰 버튼·줄 오른쪽 아이콘)이나 이미 고른 줄을 다시 눌렀을 때만. */
+  function pick(i, autoplay){
     if(i < 0 || i >= cues().length) return;
     var c = cues()[i];
     if(i !== state.idx){
@@ -701,7 +703,7 @@
       lsSet("xmas_pos_" + state.dept, String(i));
       dragPos = null;
       if(c.track){
-        loadCue(c, true, false);
+        loadCue(c, !!autoplay, false);
       } else {
         curCueId = null;
         usingAlt = false;
@@ -754,6 +756,16 @@
       e.stopPropagation();
       e.preventDefault();
       openScript(parseInt(sc.dataset.i, 10));
+      return;
+    }
+    /* 줄 오른쪽 ▶(재생) 아이콘을 직접 누르면 그 순서를 바로 튼다 */
+    var act = e.target.closest ? e.target.closest(".act") : null;
+    if(act){
+      if(act.classList.contains("none")) return;
+      e.stopPropagation();
+      e.preventDefault();
+      var actRow = act.closest(".row");
+      if(actRow) pick(parseInt(actRow.dataset.i, 10), true);
       return;
     }
     var row = e.target.closest(".row");
