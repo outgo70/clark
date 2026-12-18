@@ -6,6 +6,10 @@
 <meta name="theme-color" content="#F5F5F7">
 <meta name="format-detection" content="telephone=no">
 <title>복음딱지 · 연습과 실습</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="복음딱지">
 <style>
   :root{
     --bg:#F5F5F7;
@@ -867,6 +871,7 @@
   buildDots();
   goStage(0, false);
 })();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
 </body>
 </html>
