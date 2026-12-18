@@ -52,7 +52,8 @@
   }
   .seg-btn.on{color:var(--ink)}
 
-  .stk{display:flex;justify-content:center;align-items:center;gap:9px;margin-top:10px;height:36px}
+  .stkrow{position:relative;display:flex;align-items:center;justify-content:center;margin-top:10px;height:36px}
+  .stk{display:flex;justify-content:center;align-items:center;gap:9px;height:36px}
   .badge{
     position:relative;width:34px;height:34px;padding:0;border:0;background:none;border-radius:9px;
     opacity:.5;cursor:pointer;
@@ -65,6 +66,35 @@
     line-height:13px;text-align:center
   }
   .badge.on{opacity:1;z-index:3;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--blue)}
+
+  /* ───────── 맨 오른쪽: 초록 음표 하나(노래) 버튼 ───────── */
+  .music{
+    position:absolute;right:0;top:50%;transform:translateY(-50%);
+    width:34px;height:34px;padding:0;border:0;border-radius:11px;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    background:#E8F7EE;color:var(--green);
+    box-shadow:0 1px 2px rgba(0,0,0,.07),inset 0 0 0 1px rgba(0,158,96,.16);
+    transition:background .22s,color .22s,box-shadow .22s,transform .12s ease
+  }
+  .music svg{display:block;width:19px;height:19px}
+  .music:active{transform:translateY(-50%) scale(.92)}
+  .music:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .music.playing{
+    background:var(--green);color:#fff;
+    box-shadow:0 2px 8px rgba(0,158,96,.30);
+    animation:musicPulse 1.8s ease-in-out infinite
+  }
+  @keyframes musicPulse{
+    0%,100%{box-shadow:0 2px 8px rgba(0,158,96,.30),0 0 0 0 rgba(0,158,96,.30)}
+    50%{box-shadow:0 2px 8px rgba(0,158,96,.30),0 0 0 5px rgba(0,158,96,0)}
+  }
+  @media (max-width:374px){
+    .stk{gap:6px}
+  }
+  @media (max-width:349px){
+    .stk{gap:5px}
+    .badge,.badge svg{width:30px;height:30px}
+  }
 
   /* ───────── 화면 ───────── */
   .pane{
@@ -212,7 +242,12 @@
       <button type="button" class="seg-btn on" data-mode="practice" role="tab" aria-selected="true">연습</button>
       <button type="button" class="seg-btn" data-mode="live" role="tab" aria-selected="false">실습</button>
     </div>
-    <div class="stk" id="stk" role="tablist" aria-label="복음딱지 6단계"></div>
+    <div class="stkrow">
+      <div class="stk" id="stk" role="tablist" aria-label="복음딱지 6단계"></div>
+      <button type="button" class="music" id="musicBtn" aria-label="노래 재생" aria-pressed="false" title="복음딱지 노래">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="18" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+      </button>
+    </div>
   </header>
 
   <main id="practicePane" class="pane" aria-label="연습">
@@ -247,6 +282,7 @@
     </div>
   </main>
 </div>
+<audio id="songAudio" src="song.mp3" preload="none"></audio>
 
 <script>
 (function () {
@@ -438,6 +474,7 @@
   var practicePane = $('practicePane'), livePane = $('livePane');
   var pView = $('pview'), pDots = $('pdots'), pPrev = $('pprev'), pNext = $('pnext');
   var cardEl = $('card'), dotsEl = $('dots'), prevBtn = $('prev'), nextBtn = $('next');
+  var songAudio = $('songAudio'), musicBtn = $('musicBtn');
 
   var mode = 'practice';
   var curStage = 0;
@@ -745,6 +782,32 @@
       if (e.key === 'ArrowLeft') goStage(curStage - 1, true);
       else if (e.key === 'ArrowRight') goStage(curStage + 1, true);
     }
+  });
+
+  /* ========== 맨 오른쪽 초록 음표: 누르면 노래, 다시 누르면 멈춤 ========== */
+  function setMusicState(on) {
+    musicBtn.classList.toggle('playing', on);
+    musicBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    musicBtn.setAttribute('aria-label', on ? '노래 멈춤' : '노래 재생');
+  }
+  musicBtn.addEventListener('click', function () {
+    if (songAudio.ended || (songAudio.duration && songAudio.currentTime >= songAudio.duration)) {
+      songAudio.pause();
+      songAudio.currentTime = 0;
+    } else if (!songAudio.paused) {
+      songAudio.pause();
+      return;
+    }
+    var p = songAudio.play();
+    if (p && p.catch) p.catch(function () { setMusicState(false); });
+  });
+  songAudio.addEventListener('play', function () { setMusicState(true); });
+  songAudio.addEventListener('pause', function () { setMusicState(false); });
+  songAudio.addEventListener('ended', function () {
+    /* 끝나면 멈춘 상태로 되돌리고 처음부터 다시 들을 수 있게 한다 */
+    songAudio.pause();
+    try { songAudio.currentTime = 0; } catch (e) {}
+    setMusicState(false);
   });
 
   buildStickers();
