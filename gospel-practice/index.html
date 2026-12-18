@@ -159,6 +159,24 @@
   .lart{width:min(46vw,196px);flex:0 0 auto}
   .lart svg{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 22px rgba(0,0,0,.18))}
 
+  /* 실습 ⑤ 2번째 장(확인질문): 힌트 딱지 넘기기(흰 하트 ↔ 노란 원 ↔ 검은 하트 ↔ 붉은 십자가) */
+  .hint{width:min(68vw,252px);flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:5px}
+  .hrow{display:grid;grid-template-columns:30px 1fr 30px;align-items:center;gap:8px;width:100%}
+  .hview{min-width:0;overflow:hidden;border-radius:14px;touch-action:none}
+  .htrack{display:flex;width:100%;will-change:transform;transition:transform .26s cubic-bezier(.32,.72,0,1)}
+  .hslide{flex:0 0 100%;width:100%;min-width:0}
+  .hslide svg{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.18))}
+  .harr{width:30px;height:30px;padding:0;border:0;border-radius:15px;background:#fff;color:var(--blue);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    box-shadow:0 1px 2px rgba(0,0,0,.07),0 4px 12px rgba(0,0,0,.08);transition:transform .12s ease,opacity .2s}
+  .harr:active{transform:scale(.93)}
+  .harr:disabled{opacity:.22;cursor:default}
+  .harr svg{width:14px;height:14px;display:block}
+  .hdots{display:flex;align-items:center;justify-content:center;gap:5px;height:8px}
+  .hdots i{display:block;width:5px;height:5px;border-radius:2.5px;background:rgba(60,60,67,.22);transition:background .2s,width .2s,height .2s}
+  .hdots i.on{background:var(--ink);width:6px;height:6px}
+  .hname{font-size:13px;line-height:1.3;font-weight:600;color:var(--gray2);letter-spacing:-.1px;min-height:17px;text-align:center}
+
   .lv{
     width:100%;background:#fff;border-radius:16px;padding:13px 16px;
     box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 22px rgba(0,0,0,.05)
@@ -413,7 +431,7 @@
       lines: ['인정하고 · 믿고 · 마음에 모시면', '하나님의 자녀가 되는 권세'],
       q: '예수님이 너의 죄를 위해 죽으시고 다시 사신 것을 믿기 원하니?' },
 
-    { s: 4, art: 'heartW',
+    { s: 4, art: 'heartW', hints: true,
       lines: ['① 하나님은 어떤 분이셔?',
               '② 왜 꼭 예수님만? 죄의 벌은?',
               '③ 예수님이 어떤 일을 해주셨니?',
@@ -439,6 +457,16 @@
       lines: ['① 교회·새소식반 ② 성경 읽고 기도', '③ 말씀에 순종 ④ 전도'],
       bridge: '감사기도 · 축복기도 · 전도지와 연락처 주기' }
   ];
+
+  /* ========== 실습 ⑤ 2번째 장(확인질문)의 힌트 딱지 4장 ========== */
+  var HINTS = [
+    { art: 'heartW', name: '흰 하트' },
+    { art: 'circle', name: '노란 원 · 하나님' },
+    { art: 'heartB', name: '검은 하트 · 죄' },
+    { art: 'cross', name: '붉은 십자가 · 예수님' }
+  ];
+  var CHEV_L = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5 8.5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var CHEV_R = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   /* ========== DOM ========== */
   var $ = function (id) { return document.getElementById(id); };
@@ -581,7 +609,25 @@
   /* ========== 실습: 12장면 ========== */
   function liveHTML(c) {
     var h = '<div class="lwrap">';
-    h += '<div class="lart">' + stickerSVG(c.art, '복음딱지') + '</div>';
+    if (c.hints) {
+      h += '<div class="hint" id="hint" aria-label="힌트 딱지 넘기기">'
+        + '<div class="hrow">'
+        + '<button type="button" class="harr" id="hprev" aria-label="이전 힌트 딱지">' + CHEV_L + '</button>'
+        + '<div class="hview"><div class="htrack" id="htrack">';
+      for (var hi = 0; hi < HINTS.length; hi++) {
+        h += '<div class="hslide">' + stickerSVG(HINTS[hi].art, HINTS[hi].name) + '</div>';
+      }
+      h += '</div></div>'
+        + '<button type="button" class="harr" id="hnext" aria-label="다음 힌트 딱지">' + CHEV_R + '</button>'
+        + '</div>'
+        + '<div class="hdots" id="hdots" aria-hidden="true">';
+      for (var hj = 0; hj < HINTS.length; hj++) h += '<i></i>';
+      h += '</div>'
+        + '<div class="hname" id="hname">' + HINTS[0].name + '</div>'
+        + '</div>';
+    } else {
+      h += '<div class="lart">' + stickerSVG(c.art, '복음딱지') + '</div>';
+    }
     if (c.lead) h += '<p class="lead">' + c.lead + '</p>';
     if (c.verses) {
       for (var v = 0; v < c.verses.length; v++) {
@@ -607,10 +653,62 @@
     dotsEl.innerHTML = h;
   }
 
+  /* ---------- 힌트 딱지 4장 넘기기 ---------- */
+  var hintIdx = 0;
+  function applyHint(animate) {
+    var track = $('htrack');
+    if (!track) return;
+    if (!animate) {
+      track.style.transition = 'none';
+      track.style.transform = 'translateX(' + (-hintIdx * 100) + '%)';
+      void track.offsetWidth;
+      track.style.transition = '';
+    } else {
+      track.style.transition = '';
+      track.style.transform = 'translateX(' + (-hintIdx * 100) + '%)';
+    }
+    var ds = $('hdots').children;
+    for (var i = 0; i < ds.length; i++) ds[i].classList.toggle('on', i === hintIdx);
+    $('hname').textContent = HINTS[hintIdx].name;
+    $('hprev').disabled = hintIdx === 0;
+    $('hnext').disabled = hintIdx === HINTS.length - 1;
+  }
+  function stepHint(dir) {
+    var n = hintIdx + dir;
+    if (n < 0 || n >= HINTS.length) return;
+    hintIdx = n;
+    applyHint(true);
+  }
+  function setupHint() {
+    var hint = $('hint');
+    if (!hint) return;
+    hintIdx = 0;
+    $('hprev').addEventListener('click', function () { stepHint(-1); });
+    $('hnext').addEventListener('click', function () { stepHint(1); });
+    applyHint(false);
+    /* 딱지 그림 위 스와이프 — 장면 넘김으로 번지지 않게 전파를 막는다 */
+    var sx = 0, sy = 0, on = false;
+    hint.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { on = false; return; }
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; on = true;
+      e.stopPropagation();
+    }, { passive: true });
+    hint.addEventListener('touchend', function (e) {
+      if (!on) return;
+      on = false;
+      e.stopPropagation();
+      var t = e.changedTouches[0];
+      var dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy) * 1.2) stepHint(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    hint.addEventListener('touchcancel', function () { on = false; }, { passive: true });
+  }
+
   function renderCard() {
     var c = CARDS[curCard];
     cardEl.innerHTML = liveHTML(c);
     cardEl.scrollTop = 0;
+    setupHint();
     var ds = dotsEl.children;
     for (var i = 0; i < ds.length; i++) ds[i].classList.toggle('on', i === curCard);
     prevBtn.disabled = curCard === 0;
