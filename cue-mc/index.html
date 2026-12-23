@@ -112,16 +112,9 @@ main{padding:4px 12px calc(150px + env(safe-area-inset-bottom))}
 .say p{margin:0}
 .note{font-size:13px;line-height:1.6;font-weight:500;color:var(--quiet);letter-spacing:-.01em}
 .say .note{margin-top:4px}
-/* 녹음(음성) 재생 구간 — 형광펜 강조 */
-.cue{--hl:#FFE45C;--hl-soft:#FFF0A6;--hl-ink:#1A1500;--cue-line:#E5B800;position:relative;background:linear-gradient(90deg,rgb(255 224 70 / .20),rgb(255 224 70 / .07));border-left:5px solid var(--cue-line);border-radius:6px 12px 12px 6px;padding:11px 13px 12px 13px;font-size:14.5px;line-height:1.62;color:var(--quiet);font-weight:550;letter-spacing:-.01em}
-@media (prefers-color-scheme: dark){
-  .cue{--cue-line:#FFE45C;background:linear-gradient(90deg,rgb(255 228 92 / .17),rgb(255 228 92 / .05))}
-}
-.cue b{display:block;font-size:15px;font-weight:800;line-height:1.5;letter-spacing:-.015em;margin-bottom:5px;color:var(--hl-ink)}
-.cue b span{color:var(--hl-ink);background:linear-gradient(180deg,rgb(255 228 92 / 0) 10%,var(--hl) 10%,var(--hl) 90%,rgb(255 228 92 / 0) 90%);padding:2px 6px 1px;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.cuelast{color:var(--hl-ink);font-weight:700;font-size:15px;line-height:1.6;letter-spacing:-.01em;margin-top:7px}
-.cuelast span{color:var(--hl-ink);background:linear-gradient(180deg,var(--hl-soft) 4%,var(--hl) 92%);padding:3px 7px 2px;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.cue b strong,.cue .cuelast strong{color:inherit}
+.cue{background:var(--fill);border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.66;color:var(--quiet);font-weight:500;letter-spacing:-.01em}
+.cue b{display:block;font-size:12px;font-weight:750;color:var(--quiet);letter-spacing:0;margin-bottom:3px}
+.cuelast{color:var(--text);font-weight:620;font-size:15px;line-height:1.62;margin-top:4px}
 .prayer{background:var(--fill);border-radius:12px;padding:12px 14px 14px}
 .plabel{font-size:12px;font-weight:750;color:var(--quiet);margin-bottom:5px}
 .prayer p{font-size:18.5px;line-height:1.72;font-weight:560;letter-spacing:-.015em;color:var(--text)}
@@ -343,8 +336,8 @@ function blockHtml(b){
     return '<p class="note">※ ' + rich(b.t) + '</p>';
   }
   if(b.k === "cue"){
-    return '<div class="cue"><b><span>' + esc(b.label) + '</span></b>' + rich(b.t)
-         + (b.last ? '<div class="cuelast"><span>' + rich(b.last) + '</span></div>' : '') + '</div>';
+    return '<div class="cue"><b>' + esc(b.label) + '</b>' + rich(b.t)
+         + (b.last ? '<div class="cuelast">' + rich(b.last) + '</div>' : '') + '</div>';
   }
   if(b.k === "stage"){
     return '<div class="stage"><b>행동</b><span>' + rich(b.t) + '</span></div>';
